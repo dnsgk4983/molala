@@ -23,27 +23,19 @@ const image_map = Object.fromEntries(
 const ending_data = {
     true: {
         label: 'TRUE ENDING',
-        title: '공주님과의 약속',
-        description: '수많은 답장 끝에,\n마침내 두 사람의 마음이 닿았습니다.',
-        epilogue: '우리의 이야기는 여기서 끝나지 않을 거예요.',
+        title: '새로운 기사단장',
+        description: '우연히 주운 휴대폰에서 시작된 일곱 날.\n이제는 누군가의 대신이 아닌, 내 이름으로 답장합니다.',
+        epilogue: '오늘부로 코랄기사단장에 임명되었습니다.',
         image: 'ending_true.png'
     },
     normal: {
         label: 'NORMAL ENDING',
-        title: '언제나 웃는 공주님',
-        description: '함께 웃고 떠들었던 일곱 날.\n그 모든 순간이 소중한 추억이 되었습니다.',
-        epilogue: '내일도 함께 웃을 수 있기를.',
+        title: '새로운 코랄단',
+        description: '기사단장으로 보낸 일곱 날은 여기까지.\n이제는 채팅창에서, 내 이름으로 공주님을 만납니다.',
+        epilogue: '산호왕국에 새로운 코랄단이 입국하였습니다.',
         image: 'ending_normal.png'
-    },
-    bad: {
-        label: 'BAD ENDING',
-        title: '별빛 아래의 인연',
-        description: '서로 다른 길을 걷더라도\n함께했던 시간은 사라지지 않습니다.',
-        epilogue: '언젠가 같은 별을 바라볼 수 있기를.',
-        image: 'ending_bad.png'
     }
 };
-
 
 function EndingPage({ on_restart, on_return_title }) {
     const content_ref = useRef(null);
@@ -153,7 +145,7 @@ function EndingPage({ on_restart, on_return_title }) {
 
                 <div className="ending_page__footer">
                     <p className="ending_page__thanks">
-                        모라라 공주님과 함께한 7일
+                        {ending_type === 'true' ? '모라라 공주님과 함께할 모든 날' : '모라라 공주님과 함께한 7일'}
                     </p>
 
                     {ending_type === 'true' && typeof on_restart === 'function' && (

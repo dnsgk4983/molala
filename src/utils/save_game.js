@@ -1,6 +1,6 @@
 
-const save_key = 'molala_save_v1';
-const legacy_save_key = 'morara_save_v1';
+const save_key = 'molala_save_v2';
+const legacy_save_key = 'molala_save_v1';
 
 const default_save = {
     current_page: 'title',
@@ -14,7 +14,7 @@ const default_save = {
 
 export function load_game() {
     try {
-        const saved_data = localStorage.getItem(save_key) || localStorage.getItem(legacy_save_key);
+        const saved_data = localStorage.getItem(save_key);
 
         if (!saved_data) {
             return null;
@@ -62,6 +62,7 @@ export function delete_save() {
     try {
         localStorage.removeItem(save_key);
         localStorage.removeItem(legacy_save_key);
+        localStorage.removeItem('morara_save_v1');
         return true;
     } catch {
         return false;

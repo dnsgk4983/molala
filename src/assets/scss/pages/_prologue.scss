@@ -137,7 +137,7 @@
     &__memo_line {
         margin: 0;
         @include vw(margin-bottom, 22px);
-        @include vw(font-size, 22px);
+        @include vw(font-size, 25px);
         line-height: 1.55;
         animation: molala_memo_line_in 480ms ease-out both;
     }

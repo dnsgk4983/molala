@@ -4,9 +4,9 @@ import profile_sunfish from '../assets/images/profile_sunfish.png';
 import { knight_memo_title, knight_memo_lines } from '../data/knight_memo.js';
 
 const inner_thoughts = [
-    '휴대폰에 메모장이 열려 있다. 코랄기사단장의 의무라니…?',
-    '이걸 적은 사람은 공주님을 정말 소중히 생각하나 보다.',
-    '그런데 이 휴대폰, 주인이 어디에 있는 걸까?'
+    '해변에서 주운 휴대폰. 개복치 키링이 달려 있고, 화면에는 메모장이 열려 있다.',
+    '코랄기사단장? 공주님? 무슨 설정집이라도 되는 건가?',
+    '대체 뭐하는 사람이길래 이런 걸 적어둔 거지?'
 ];
 
 export default function ProloguePage({ on_complete }) {
@@ -48,7 +48,7 @@ export default function ProloguePage({ on_complete }) {
     return (
         <section className="prologue_page prologue_page--full_memo">
             <div className="prologue_page__full_memo">
-                <PhoneStatusBar date_label="1월 4일 · DAY 1" />
+                <PhoneStatusBar date_label="1월 3일 · DAY 1" />
                 <div className="prologue_page__memo_heading">메모</div>
                 <div className="prologue_page__memo_sheet">
                     <h2 className="prologue_page__memo_title">{knight_memo_title}</h2>
@@ -100,9 +100,6 @@ export default function ProloguePage({ on_complete }) {
                                 단장아아앙!! 어디야? 연락이 안 돼서 걱정했잖아!
                             </span>
                         </span>
-                    </button>
-                    <button className="prologue_page__open_chat" type="button" onClick={on_complete}>
-                        메시지 확인하기 <span aria-hidden="true">→</span>
                     </button>
                 </>
             )}

@@ -1,5 +1,5 @@
 import '../assets/scss/components/_phone_status.scss';
-export default function PhoneStatusBar({ date_label = '1월 4일 · DAY 1' }) {
+export default function PhoneStatusBar({ date_label = '1월 3일 · DAY 1' }) {
     return (
         <div className="phone_status_bar" role="group" aria-label="휴대폰 상태 표시줄">
             <span className="phone_status_bar__date">{date_label}</span>

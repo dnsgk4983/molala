@@ -2,7 +2,7 @@ import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { story_data, last_day } from '../data/story_data.js';
+import { story_data, last_day, diaries } from '../data/story_data.js';
 
 const YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/vGSh5jVzS2o';
 
@@ -106,7 +106,7 @@ function get_initial_state() {
 
         if (Array.isArray(saved_data.reply_queue)) {
             saved_reply_queue = saved_data.reply_queue.filter(
-                (text) => typeof text === 'string'
+                (text) => typeof text === 'string' || (text && typeof text.text === 'string')
             );
         } else if (typeof saved_data.pending_reply === 'string') {
             saved_reply_queue = saved_data.pending_reply.split('\n');
@@ -114,6 +114,8 @@ function get_initial_state() {
 
         return {
             day: saved_day,
+            wrong_count: saved_data.wrong_count || 0,
+            day_start_affection: saved_data.day_start_affection || 0,
             step: saved_step,
             messages: saved_messages,
             affection: Number.isFinite(saved_data.affection)
@@ -131,6 +133,8 @@ function get_initial_state() {
 
     return {
         day: 1,
+        wrong_count: 0,
+        day_start_affection: 0,
         step: 0,
         messages: [],
         affection: 0,
@@ -257,6 +261,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         };
     }, [tiara_progress]);
 
+    const is_dead = (game_state.wrong_count || 0) >= 3;
     const is_choice = current_step?.type === 'choice';
     const is_day_complete = !current_step && !choice_pending;
     const is_game_complete = is_day_complete && day === last_day;
@@ -340,7 +345,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
     }, [is_game_complete]);
 
     useEffect(() => {
-        if (is_day_complete) {
+        if (is_day_complete || is_dead) {
             return;
         }
 
@@ -367,8 +372,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                         ...previous.messages,
                         {
                             id: message_id_ref.current++,
-                            sender: 'molala',
-                            text: previous.reply_queue[0],
+                            sender: previous.reply_queue[0]?.sender || 'molala',
+                            text: previous.reply_queue[0]?.text ?? previous.reply_queue[0],
                             day: previous.day
                         }
                     ],
@@ -415,6 +420,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         message_speed,
         current_step,
         is_day_complete,
+        is_dead,
         schedule_action,
         clear_pending,
         update_game
@@ -462,6 +468,22 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
     }, [messages]);
 
     useEffect(() => {
+        if (!is_choice || choice_pending || !scroll_ref.current) {
+            return;
+        }
+
+        const frame_id = window.requestAnimationFrame(() => {
+            const container = scroll_ref.current;
+
+            if (container) {
+                container.scrollTop = container.scrollHeight;
+            }
+        });
+
+        return () => window.cancelAnimationFrame(frame_id);
+    }, [is_choice, choice_pending]);
+
+    useEffect(() => {
         if (!reaction) {
             return;
         }
@@ -477,8 +499,17 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         };
     }, [reaction]);
 
+    useEffect(() => {
+        if (is_day_complete && scroll_ref.current) {
+            scroll_ref.current.scrollTo({
+                top: scroll_ref.current.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+    }, [is_day_complete]);
+
     const handle_skip = () => {
-        if (is_day_complete) {
+        if (is_day_complete || is_dead) {
             return;
         }
 
@@ -501,11 +532,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
             : String(option.reply ?? '').split('\n');
 
         const valid_replies = replies.filter(
-            (text) => typeof text === 'string' && text.length > 0
+            (text) => (typeof text === 'string' && text.length > 0) || Boolean(text?.text)
         );
 
         update_game((previous) => ({
             ...previous,
+            wrong_count: (previous.wrong_count || 0) + (option.affection < 0 ? 1 : 0),
             affection: Math.max(0, previous.affection + (Number(option.affection) || 0)),
             key_choices: option.key_choice
                 ? {
@@ -570,6 +602,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
             update_game((previous) => ({
                 ...previous,
                 day: next_day,
+                wrong_count: 0,
+                day_start_affection: previous.affection,
                 step: 0,
                 reply_queue: [],
                 choice_pending: false,
@@ -578,7 +612,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                     {
                         id: message_id_ref.current++,
                         sender: 'system',
-                        text: `1월 ${next_day + 3}일 DAY ${next_day}`,
+                        text: `1월 ${next_day + 2}일 DAY ${next_day}`,
                         day: next_day
                     }
                 ]
@@ -727,7 +761,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
     return (
         <section className="chat_page" style={{ position: 'relative' }}>
             <header className="chat_page__header">
-                <PhoneStatusBar date_label={`1월 ${day + 3}일 · DAY ${day}`} />
+                <PhoneStatusBar date_label={`1월 ${day + 2}일 · DAY ${day}`} />
                 <div className="chat_page__header_main">
                 <div className="chat_page__avatar_reaction_wrap">
                     <div className="chat_page__avatar">
@@ -821,7 +855,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
             </header>
 
             <div
-                className="chat_page__messages"
+                className={`chat_page__messages${is_choice && !choice_pending ? ' chat_page__messages_has_choices' : ''}`} 
                 ref={scroll_ref}
                 onClick={handle_skip}
             >
@@ -883,9 +917,9 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
 
                 {is_day_complete && !is_game_complete && (
                     <div className="chat_page__end" role="status">
-                        <span className="chat_page__end_label">1월 {day + 3}일 DAY {day} · COMPLETE</span>
-                        <strong className="chat_page__end_title">오늘의 이야기가 끝났어요</strong>
-                        <span className="chat_page__end_description">다음 이야기를 만나볼까요?</span>
+                        <span className="chat_page__end_label">1월 {day + 2}일 DAY {day} · COMPLETE</span>
+                        <strong className="chat_page__end_title">오늘의 일기</strong>
+                        <span className="chat_page__end_description" style={{ whiteSpace: 'pre-line', lineHeight: 1.8 }}>{diaries[day]}</span>
                     </div>
                 )}
             </div>
@@ -912,7 +946,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                         type="button"
                         onClick={handle_next_day}
                     >
-                        1월 {day + 4}일 DAY {day + 1} 시작하기 <span aria-hidden="true">→</span>
+                        1월 {day + 3}일 DAY {day + 1} 시작하기 <span aria-hidden="true">→</span>
                     </button>
                 )}
 
@@ -932,6 +966,32 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                     </div>
                 )}
             </footer>
+
+            {is_dead && (
+                <div className="chat_page__return_overlay" style={{ zIndex: 200 }}>
+                    <div className="chat_page__return_dialog" role="dialog" aria-modal="true">
+                        <strong>개복치 돌연사!</strong>
+                        <p>오늘의 이야기를 다시 시작해 볼까요?</p>
+                        <div className="chat_page__return_actions">
+                        <button type="button" onClick={() => {
+                            clear_pending();
+                            choice_locked_ref.current = false;
+                            set_reaction(null);
+                            set_choice_reaction_pending(false);
+                            update_game((previous) => ({
+                                ...previous,
+                                step: 0,
+                                affection: previous.day_start_affection || 0,
+                                wrong_count: 0,
+                                messages: previous.messages.filter((message) => message.day < previous.day),
+                                reply_queue: [],
+                                choice_pending: false
+                            }));
+                        }}>오늘 다시 시작하기</button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {day_transition && (
                 <div
@@ -958,7 +1018,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                         THE NEXT DAY
                     </span>
                     <strong style={{ fontSize: 'clamp(22px, 5.8vw, 30px)', letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>
-                        1월 {day_transition.day + 3}일 DAY {day_transition.day}
+                        1월 {day_transition.day + 2}일 DAY {day_transition.day}
                     </strong>
                     <span aria-hidden="true" style={{ fontSize: '25px' }}>
                         ✦

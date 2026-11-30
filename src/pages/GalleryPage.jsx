@@ -8,7 +8,6 @@ const images = import.meta.glob('../assets/images/**/*.{png,jpg,jpeg,webp}', {
 
 const image_map = Object.fromEntries(Object.entries(images).map(([path, url]) => [path.split('/').pop(), url]));
 const endings = [
-    { type: 'bad', title: '아쉬운 엔딩', image: 'ending_bad.png' },
     { type: 'normal', title: '노멀 엔딩', image: 'ending_normal.png' },
     { type: 'true', title: '진 엔딩', image: 'ending_true.png' }
 ];

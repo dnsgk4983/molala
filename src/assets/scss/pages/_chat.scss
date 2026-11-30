@@ -319,9 +319,9 @@
     &__narration {
         align-self: center;
         width: 90%;
-        @include vw(margin-top, 18);
-        @include vw(margin-bottom, 18);
-        @include vw(padding, 24);
+        @include vw(margin-top, 3);
+        @include vw(margin-bottom, 3);
+        @include vw(padding, 20);
         @include vw(border-radius, 20);
         font-size: calc(#{fn.vw(22)} * var(--molala_font_scale, 1));
         @include vw(line-height, 36);
@@ -1575,4 +1575,22 @@
     50% {
         transform: translateY(4px);
     }
+}
+
+// Keep the latest dialogue close to the available choices.
+.chat_page__messages_has_choices {
+    @include vw(padding-bottom, 16);
+
+    > :first-child {
+        margin-top: auto;
+    }
+}
+
+.chat_page__messages > * {
+    flex-shrink: 0;
+}
+
+.chat_page__footer:has(.chat_page__choices) {
+    @include vw(padding-top, 12);
+    @include vw(padding-bottom, 16);
 }
