@@ -1,15 +1,13 @@
 @use '../abstracts/mixins' as *;
 
-// Artwork is a single 941 x 1672 coordinate system.
-// Background and transparent frame share the exact same bounds.
+// Artwork: 928 x 1646. Display bounds mapped to the 800px design width.
 .title_phone {
     position: absolute;
     inset: 0;
     z-index: 3;
     overflow: hidden;
 
-    &__background_art,
-    &__frame {
+    &__background_art {
         position: absolute;
         inset: 0;
         display: block;
@@ -20,29 +18,34 @@
         user-select: none;
     }
 
-    &__background_art {
-        z-index: 0;
-    }
-
-    &__frame {
-        z-index: 3;
-    }
-
     &__screen {
         position: absolute;
-        @include vw(top, 170px);
-        @include vw(right, 152px);
-        @include vw(bottom, 214px);
-        @include vw(left, 152px);
+        @include vw(top, 209.1);
+        @include vw(left, 179.31);
+        @include vw(width, 439.66);
+        @include vw(height, 919.34);
+        @include vw(border-radius, 51.72);
+        transform: none;
+        overflow: hidden;
         z-index: 2;
         pointer-events: none;
     }
 
     &__content {
+        position: relative;
         display: flex;
         flex-direction: column;
         width: 100%;
         height: 100%;
+    }
+
+    &__logo {
+        display: block;
+        @include vw(width, 380);
+        @include vw(margin-top, 110);
+        align-self: center;
+        object-fit: contain;
+        user-select: none;
     }
 
     &__sr_only {
@@ -56,9 +59,12 @@
 
     &__bottom {
         position: relative;
-        width: 100%;
+        align-self: stretch;
+        min-width: 0;
+        @include vw(margin-left, 24px);
+        @include vw(margin-right, 24px);
         margin-top: auto;
-        @include vw(margin-bottom, 34px);
+        @include vw(margin-bottom, 48px);
         pointer-events: auto;
     }
 
@@ -66,31 +72,33 @@
         position: relative;
         display: flex;
         align-items: center;
-        width: 100%;
+        box-sizing: border-box;
+        min-width: 0;
         @include vw(height, 76px);
         @include vw(padding, 6px);
-        @include vw(border-radius, 40px);
-        border: 1px solid rgba(255, 242, 252, 0.9);
+        @include vw(border-radius, 38px);
+        border: 0;
         overflow: hidden;
-        background: rgba(64, 37, 115, 0.72);
-        box-shadow: 0 5px 20px rgba(38, 19, 85, 0.25);
-        backdrop-filter: blur(10px);
+        --slide_x: 0px;
+        --slide_progress: 0;
+        --slide_label_opacity: 1;
+        background: #59354f;
     }
 
     &__slide_fill {
         position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        @include vw(border-radius, 40px);
-        background: linear-gradient(90deg, #f6a9d4, #e67dc2 65%, #fff1fb);
-        box-shadow: 0 0 18px rgba(255, 196, 235, 0.65);
-        transition: width 280ms ease-out;
+        inset: 0;
+        background: #80506f;
+        transform: scaleX(var(--slide_progress));
+        transform-origin: left center;
         pointer-events: none;
     }
 
     &__slide_track_complete {
-        box-shadow: 0 0 24px rgba(255, 199, 239, 0.95);
+        .title_phone__slide_label {
+            opacity: 1;
+            color: #ffffff;
+        }
     }
 
     &__slide_label {
@@ -99,29 +107,30 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        @include vw(padding-left, 28px);
-        @include vw(font-size, 19px);
-        font-weight: 800;
-        color: #fff8fc;
+        @include vw(padding-left, 68px);
+        @include vw(padding-right, 12px);
+        @include vw(font-size, 18px);
+        @include vw(letter-spacing, 1px);
+        font-weight: 600;
+        color: #fff5fa;
         pointer-events: none;
-        text-shadow: 0 1px 5px rgba(30, 20, 65, 0.6);
+        opacity: var(--slide_label_opacity);
     }
 
     &__slide_thumb {
         position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        @include vw(gap, 4px);
-        @include vw(width, 62px);
-        @include vw(height, 62px);
-        @include vw(border-radius, 34px);
+        display: grid;
+        place-items: center;
+        @include vw(width, 64px);
+        @include vw(height, 64px);
+        border-radius: 50%;
+        appearance: none;
         border: 0;
-        background: linear-gradient(145deg, #fffdfd, #ffcae6);
-        color: #a45088;
-        @include vw(font-size, 26px);
-        font-weight: 800;
-        box-shadow: 0 3px 12px rgba(36, 15, 74, 0.35);
+        background: #fff4fa;
+        color: #59354f;
+        flex-shrink: 0;
+        padding: 0;
+        transform: translate3d(var(--slide_x), 0, 0);
         cursor: grab;
         touch-action: none;
         user-select: none;
@@ -132,27 +141,44 @@
         }
 
         &:focus-visible {
-            outline: 2px solid #ffffff;
-            outline-offset: 2px;
+            outline: 2px solid #d89bbf;
+            outline-offset: -3px;
         }
     }
 
     &__utilities {
         display: flex;
         @include vw(gap, 18px);
-        @include vw(margin-top, 24px);
+        @include vw(margin-top, 20px);
 
         button {
-            flex: 1;
-            @include vw(min-height, 56px);
-            @include vw(border-radius, 18px);
-            border: 1px solid rgba(255, 245, 253, 0.8);
-            background: rgba(64, 34, 112, 0.68);
-            color: #ffffff;
-            @include vw(font-size, 17px);
-            font-weight: 800;
-            backdrop-filter: blur(8px);
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include vw(gap, 8px);
+            @include vw(min-height, 54px);
+            @include vw(border-radius, 16px);
+            border: 0;
+            background: #fff5fa;
+            color: #59354f;
+            @include vw(font-size, 18px);
+            font-weight: 600;
             cursor: pointer;
+            transition: background 180ms ease, transform 180ms ease;
+
+            &:hover {
+                background: #f2d7e8;
+            }
+
+            &:active {
+                transform: scale(0.97);
+            }
+
+            &:focus-visible {
+                outline: 2px solid #a65d88;
+            }
         }
     }
 
@@ -217,18 +243,3 @@
     }
 }
 
-
-.title_phone {
-    &__slide_thumb {
-        box-shadow: 0 2px 8px rgba(36, 15, 74, 0.25);
-        transition: box-shadow 180ms ease-out;
-
-        &:active {
-            box-shadow: 0 2px 12px rgba(255, 225, 246, 0.7);
-        }
-    }
-
-    &__slide_track_complete {
-        box-shadow: 0 0 12px rgba(255, 199, 239, 0.65);
-    }
-}

@@ -7,7 +7,8 @@ const size_options = [
     { value: 1.3, label: '아주 크게' }
 ];
 
-function StartSettings({ initial_preferences, on_confirm, on_back, on_return_title }) {
+function StartSettings({ initial_preferences, on_confirm, on_back, on_return_title, on_preview }) {
+    const [preview_open, set_preview_open] = useState(false);
     const [message_speed, set_message_speed] = useState(initial_preferences.message_speed);
     const [font_scale, set_font_scale] = useState(initial_preferences.font_scale);
     const [chat_mode, set_chat_mode] = useState(initial_preferences.chat_mode || 'manual');
@@ -33,7 +34,7 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
 
     return (
         <div
-            className="start_settings"
+            className="start_settings ui_dialog_backdrop"
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) {
                     if (show_return_confirm) {
@@ -44,7 +45,7 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                 }
             }}
         >
-            <div className="start_settings__panel" role="dialog" aria-modal="true" aria-label="게임 설정">
+            <div className="start_settings__panel ui_dialog_panel ui_dialog_panel_wide" role="dialog" aria-modal="true" aria-label="게임 설정">
                 <span className="start_settings__eyebrow">GAME SETTINGS</span>
                 <h1>게임 설정</h1>
                 <p className="start_settings__description">편안한 속도와 글씨 크기를 골라주세요.</p>
@@ -117,10 +118,28 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                     </p>
                 </fieldset>
 
-                <div className="start_settings__actions">
+                {on_preview && (
+                    <div className="start_settings__test">
+                        <button className="start_settings__back ui_button" type="button" onClick={() => set_preview_open(!preview_open)} aria-expanded={preview_open}>테스터 도구 · 화면 미리보기</button>
+                        {preview_open && (
+                            <div className="start_settings__test_grid">
+                                {[
+                                    ['prologue', '프롤로그'],
+                                    ...Array.from({ length: 8 }, (_, index) => [`day_${index + 1}`, `DAY ${index + 1}`]),
+                                    ['diary', '일기'], ['death', '개복치 돌연사'],
+                                    ['beach_normal', '노멀 엔딩 대화'], ['beach_true', '진엔딩 대화'],
+                                    ['ending_normal', '노멀 결과'], ['ending_true', '진엔딩 결과'], ['cookie', '쿠키 화면']
+                                ].map(([target, label]) => (
+                                    <button key={target} className="start_settings__option" type="button" onClick={() => on_preview(target)}>{label}</button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                )}
+                <div className="start_settings__actions ui_dialog_actions">
                     <button
                         type="button"
-                        className="start_settings__confirm"
+                        className="start_settings__confirm ui_button ui_button_primary"
                         onClick={() => on_confirm({ message_speed, font_scale, chat_mode })}
                     >
                         설정 저장
@@ -128,21 +147,21 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                     {on_return_title && (
                         <button
                             type="button"
-                            className="start_settings__return_title"
+                            className="start_settings__return_title ui_button"
                             onClick={() => set_show_return_confirm(true)}
                         >
                             메인으로 돌아가기
                         </button>
                     )}
-                    <button type="button" className="start_settings__back" onClick={on_back}>
+                    <button type="button" className="start_settings__back ui_button" onClick={on_back}>
                         닫기
                     </button>
                 </div>
             </div>
             {show_return_confirm && (
-                <div className="start_settings__return_overlay" role="presentation">
+                <div className="start_settings__return_overlay ui_dialog_backdrop" role="presentation">
                     <div
-                        className="start_settings__return_panel"
+                        className="start_settings__return_panel ui_dialog_panel"
                         role="alertdialog"
                         aria-modal="true"
                         aria-labelledby="return_title_heading"
@@ -152,17 +171,17 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                         <p id="return_title_description">
                             현재 진행 기록은 유지됩니다. 메인에서 이어하기로 돌아올 수 있어요.
                         </p>
-                        <div className="start_settings__return_actions">
+                        <div className="start_settings__return_actions ui_dialog_actions">
                             <button
                                 type="button"
-                                className="start_settings__confirm"
+                                className="start_settings__confirm ui_button ui_button_primary"
                                 onClick={on_return_title}
                             >
                                 메인으로 돌아가기
                             </button>
                             <button
                                 type="button"
-                                className="start_settings__back"
+                                className="start_settings__back ui_button"
                                 onClick={() => set_show_return_confirm(false)}
                             >
                                 취소

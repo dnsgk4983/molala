@@ -1,3 +1,5 @@
+import { is_preview } from './save_game.js';
+
 const UNLOCK_KEY = 'molala_gallery_v1';
 
 export function get_unlocks() {
@@ -22,6 +24,8 @@ export function unlock_ending(type) {
         illustrations,
         cookie_unlocked: previous.cookie_unlocked || type === 'true'
     };
-    localStorage.setItem(UNLOCK_KEY, JSON.stringify(next));
+    if (!is_preview()) {
+        localStorage.setItem(UNLOCK_KEY, JSON.stringify(next));
+    }
     return next;
 }

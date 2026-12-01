@@ -1,0 +1,255 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/ui_shared' as ui;
+
+// Shared dialog tokens and primitives. Loaded after page styles.
+$dialog_surface: #fff8fc;
+$dialog_title: #754a6c;
+$dialog_text: #87677d;
+$dialog_primary: #ad5b8a;
+$dialog_border: #e9cfe0;
+
+.ui_dialog_backdrop {
+    @include ui.modal_backdrop;
+    @include vw(padding, 32);
+    box-sizing: border-box;
+    background: rgba(35, 23, 48, 0.58);
+    backdrop-filter: blur(5px);
+    overflow: auto;
+    animation: ui_dialog_fade 180ms ease both;
+}
+
+.ui_dialog_panel {
+    @include ui.modal_panel;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    min-height: 0;
+    max-height: 100%;
+    @include vw(max-width, 590);
+    @include vw(padding, 32);
+    @include vw(gap, 18);
+    @include vw(border-radius, 26);
+    margin: auto;
+    overflow-y: auto;
+    background: $dialog_surface;
+    color: $dialog_text;
+    text-align: center;
+    animation: ui_dialog_enter 240ms cubic-bezier(.2, .75, .25, 1) both;
+
+    > h1,
+    > h2,
+    > strong {
+        margin: 0;
+        @include vw(font-size, 28);
+        font-weight: 800;
+        line-height: 1.4;
+        color: $dialog_title;
+    }
+
+    > p {
+        margin: 0;
+        @include vw(font-size, 20);
+        line-height: 1.6;
+        color: $dialog_text;
+        word-break: keep-all;
+    }
+}
+
+.ui_dialog_panel_wide {
+    @include vw(max-width, 650);
+}
+
+.ui_dialog_panel_media {
+    @include vw(max-width, 650);
+    padding: 0;
+    gap: 0;
+}
+
+.ui_dialog_actions {
+    display: flex;
+    flex-direction: column;
+    @include vw(gap, 10);
+    @include vw(margin-top, 8);
+}
+
+.ui_dialog_panel button.ui_button {
+    @include ui.button_reset;
+    @include ui.center_flex;
+    @include ui.focus_ring;
+    flex: none;
+    width: 100%;
+    @include vw(min-height, 62);
+    @include vw(padding, 10);
+    @include vw(border-radius, 14);
+    @include vw(font-size, 20);
+    font-weight: 700;
+    line-height: 1.35;
+    border: 1px solid $dialog_border;
+    background: #fff;
+    color: $dialog_title;
+    transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+
+    &:hover {
+        background: #f9edf5;
+    }
+
+    &:active {
+        transform: scale(.98);
+    }
+
+    &.ui_button_primary {
+        background: $dialog_primary;
+        border-color: $dialog_primary;
+        color: #fff;
+
+        &:hover {
+            background: #984b78;
+        }
+    }
+
+    &.ui_button_text {
+        background: transparent;
+        border-color: transparent;
+    }
+}
+
+@keyframes ui_dialog_fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ui_dialog_enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui_dialog_backdrop,
+    .ui_dialog_panel {
+        animation: none;
+    }
+
+    .ui_dialog_panel button.ui_button {
+        transition: none;
+    }
+}
+
+.title_phone__modal_backdrop.ui_dialog_backdrop,
+.chat_page__video_overlay.ui_dialog_backdrop {
+    position: absolute;
+}
+
+.chat_page__profile_card.ui_dialog_panel_media {
+    @include vw(max-width, 580);
+    @include vw(padding, 32);
+    @include vw(gap, 20);
+    align-items: center;
+    overflow-y: auto;
+}
+
+.chat_page__return_actions.ui_dialog_actions button.ui_button {
+    flex: none;
+}
+
+.chat_page__moon_dialog.ui_dialog_panel {
+    align-items: center;
+}
+
+.chat_page__profile_overlay.ui_dialog_backdrop {
+    z-index: 250;
+}
+
+.chat_page__profile_card {
+    .chat_page__moon_close {
+        @include ui.center_flex;
+        @include vw(width, 48);
+        @include vw(height, 48);
+        @include vw(border-radius, 24);
+        background: #f4e5ef;
+        color: $dialog_title;
+        transition: background 180ms ease;
+
+        &:hover {
+            background: #ead0e2;
+        }
+    }
+
+    .chat_page__profile_portrait {
+        display: block;
+        flex-shrink: 0;
+        @include vw(width, 250);
+        @include vw(height, 250);
+        @include vw(margin-top, 12);
+        @include vw(border-radius, 125);
+        object-fit: cover;
+        border: 2px solid #e9cfe0;
+        box-sizing: border-box;
+    }
+}
+
+.chat_page__profile_body {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    @include vw(gap, 10);
+
+    h2 {
+        margin: 0;
+        @include vw(font-size, 30);
+        color: $dialog_title;
+        line-height: 1.4;
+    }
+
+    p {
+        margin: 0;
+        @include vw(font-size, 20);
+        line-height: 1.5;
+    }
+}
+
+.chat_page__profile_tag {
+    @include vw(font-size, 15);
+    @include vw(letter-spacing, 3);
+    font-weight: 700;
+    color: #ad779b;
+}
+
+.chat_page__profile_stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    @include vw(margin-top, 14);
+    @include vw(padding, 16);
+    @include vw(border-radius, 18);
+    background: #f6eaf2;
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        @include vw(gap, 8);
+        @include vw(padding, 6);
+
+        & + div {
+            border-left: 1px solid #e9cfe0;
+        }
+    }
+
+    small {
+        @include vw(font-size, 16);
+        color: $dialog_text;
+        word-break: keep-all;
+    }
+
+    strong {
+        @include vw(font-size, 24);
+        color: $dialog_title;
+        line-height: 1.3;
+    }
+}

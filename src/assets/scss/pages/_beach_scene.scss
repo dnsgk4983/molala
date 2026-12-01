@@ -148,6 +148,21 @@
         color: #713f60;
         @include vw(font-size, 24px);
         font-family: inherit;
+        outline: none;
+        transition: border-color 220ms ease, box-shadow 220ms ease;
+
+        &:hover {
+            border-color: #c481aa;
+        }
+
+        &:focus {
+            border-color: #b65d92;
+            box-shadow: 0 0 0 2px rgba(182, 93, 146, 0.24), 0 0 12px rgba(182, 93, 146, 0.30);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
     }
 
     &__name_error {

@@ -204,3 +204,40 @@
         @include vw(gap, 10px);
     }
 }
+
+.start_settings__test {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-width: 0;
+    @include vw(gap, 14);
+}
+
+.start_settings__test_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include vw(gap, 10);
+    @include vw(padding, 16);
+    @include vw(border-radius, 18);
+    background: #f6eaf2;
+
+    .start_settings__option {
+        box-sizing: border-box;
+        @include vw(min-height, 62);
+        @include vw(padding, 10);
+        @include vw(font-size, 19);
+        white-space: normal;
+        word-break: keep-all;
+        cursor: pointer;
+        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+
+        &:hover {
+            background: #f9deec;
+            border-color: #cb83ac;
+        }
+
+        &:active {
+            transform: scale(.98);
+        }
+    }
+}

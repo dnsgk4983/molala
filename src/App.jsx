@@ -8,7 +8,8 @@ import EndingPage from './pages/EndingPage.jsx';
 import BeachScenePage from './pages/BeachScenePage.jsx';
 import CookiePage from './pages/CookiePage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
-import { load_game, delete_save } from './utils/save_game.js';
+import { load_game, delete_save, start_preview, stop_preview, is_preview } from './utils/save_game.js';
+import { story_data } from './data/story_data.js';
 import StartSettings from './components/StartSettings.jsx';
 import { load_preferences, save_preferences } from './utils/preferences.js';
 
@@ -30,6 +31,7 @@ function get_initial_page() {
 function App() {
     const [current_page, set_current_page] = useState(get_initial_page);
     const [preferences, set_preferences] = useState(load_preferences);
+    const [preview_revision, set_preview_revision] = useState(0);
     const [settings_open, set_settings_open] = useState(false);
     const [has_save, set_has_save] = useState(() => load_game() !== null);
     const [show_new_confirm, set_show_new_confirm] = useState(false);
@@ -100,6 +102,7 @@ function App() {
     };
 
     const handle_return_title = () => {
+        stop_preview();
         set_has_save(load_game() !== null);
         set_settings_open(false);
         set_current_page(PAGE.TITLE);
@@ -123,9 +126,34 @@ function App() {
     };
 
     const handle_cookie_complete = () => {
+        if (is_preview()) {
+            handle_return_title();
+            return;
+        }
         delete_save();
         set_has_save(false);
         set_current_page(PAGE.TITLE);
+    };
+
+    const handle_preview = (target) => {
+        const day = target.startsWith('day_') ? Number(target.slice(4)) : 1;
+        const diary = target === 'diary';
+        const death = target === 'death';
+        const ending = target.startsWith('ending_');
+        const beach = target.startsWith('beach_');
+        const preview_day = diary ? 1 : day;
+        start_preview({
+            current_page: 'chat',
+            day: preview_day,
+            step: diary ? story_data[preview_day].length : 0,
+            affection: target.endsWith('_true') ? 100 : 0,
+            wrong_count: death ? 3 : 0,
+            player_name: ending ? '테스터' : '',
+            messages: []
+        });
+        set_settings_open(false);
+        set_preview_revision((previous) => previous + 1);
+        set_current_page(ending ? PAGE.ENDING : beach ? PAGE.BEACH : target === 'cookie' ? PAGE.COOKIE : target === 'prologue' ? PAGE.PROLOGUE : PAGE.CHAT);
     };
 
     const render_page = () => {
@@ -148,13 +176,13 @@ function App() {
                             on_gallery={() => set_current_page(PAGE.GALLERY)}
                         />
                         {show_new_confirm && (
-                            <div className="start_settings" role="presentation">
-                                <div className="start_settings__panel" role="dialog" aria-modal="true" aria-labelledby="new_game_title">
+                            <div className="start_settings ui_dialog_backdrop" role="presentation">
+                                <div className="start_settings__panel ui_dialog_panel" role="dialog" aria-modal="true" aria-labelledby="new_game_title">
                                     <h2 id="new_game_title">새로 시작할까요?</h2>
                                     <p>기존 진행 기록이 삭제되고 처음부터 시작해요.<br />게임 설정은 유지됩니다.</p>
-                                    <div className="start_settings__actions">
-                                        <button className="start_settings__confirm" type="button" onClick={start_new_game}>새로 시작하기</button>
-                                        <button className="start_settings__back" type="button" onClick={() => set_show_new_confirm(false)}>취소</button>
+                                    <div className="start_settings__actions ui_dialog_actions">
+                                        <button className="start_settings__confirm ui_button ui_button_primary" type="button" onClick={start_new_game}>새로 시작하기</button>
+                                        <button className="start_settings__back ui_button" type="button" onClick={() => set_show_new_confirm(false)}>취소</button>
                                     </div>
                                 </div>
                             </div>
@@ -162,6 +190,7 @@ function App() {
                         {settings_open && (
                             <StartSettings
                                 initial_preferences={preferences}
+                                on_preview={handle_preview}
                                 on_confirm={handle_settings_confirm}
                                 on_back={() => set_settings_open(false)}
                             />
@@ -180,6 +209,8 @@ function App() {
                 return (
                     <>
                         <ChatPage
+                            key={preview_revision}
+                            paused={settings_open}
                             on_return_title={handle_return_title}
                             on_enter_ending={handle_enter_ending}
                             on_open_settings={() => set_settings_open(true)}
@@ -189,6 +220,7 @@ function App() {
                         {settings_open && (
                             <StartSettings
                                 initial_preferences={preferences}
+                                on_preview={handle_preview}
                                 on_confirm={handle_settings_confirm}
                                 on_back={() => set_settings_open(false)}
                                 on_return_title={handle_return_title}
@@ -232,7 +264,14 @@ function App() {
         }
     };
 
-    return render_page();
+    return (
+        <>
+            {render_page()}
+            {is_preview() && (
+                <button className="start_settings__preview_exit" type="button" onClick={handle_return_title}>TEST · 종료</button>
+            )}
+        </>
+    );
 }
 
 export default App;

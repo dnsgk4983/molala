@@ -145,7 +145,7 @@ function get_initial_state() {
     };
 }
 
-function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_speed_preference, chat_mode_preference = 'manual' }) {
+function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_speed_preference, chat_mode_preference = 'manual', paused = false }) {
     const initial_state_ref = useRef(null);
 
     if (initial_state_ref.current === null) {
@@ -156,6 +156,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         initial_state_ref.current
     );
 
+    const [show_profile, set_show_profile] = useState(false);
     const [reaction, set_reaction] = useState(null);
     const [choice_reaction_pending, set_choice_reaction_pending] = useState(false);
     const [show_return_confirm, set_show_return_confirm] = useState(false);
@@ -345,7 +346,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
     }, [is_game_complete]);
 
     useEffect(() => {
-        if (is_day_complete || is_dead) {
+        if (day_transition || is_day_complete || is_dead || paused || show_profile || show_tiara_dialog || show_music_video || show_return_confirm) {
             return;
         }
 
@@ -420,7 +421,13 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         message_speed,
         current_step,
         is_day_complete,
+        day_transition,
         is_dead,
+        paused,
+        show_profile,
+        show_tiara_dialog,
+        show_music_video,
+        show_return_confirm,
         schedule_action,
         clear_pending,
         update_game
@@ -492,7 +499,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         const timeout_id = window.setTimeout(() => {
             set_reaction(null);
             set_choice_reaction_pending(false);
-        }, 1150);
+        }, 650);
 
         return () => {
             window.clearTimeout(timeout_id);
@@ -509,7 +516,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
     }, [is_day_complete]);
 
     const handle_skip = () => {
-        if (is_day_complete || is_dead) {
+        if (day_transition || is_day_complete || is_dead || paused || show_profile || show_tiara_dialog || show_music_video || show_return_confirm) {
             return;
         }
 
@@ -518,6 +525,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
 
     const handle_choice = (option) => {
         if (
+            day_transition ||
             choice_locked_ref.current ||
             !is_choice ||
             choice_pending
@@ -537,8 +545,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
 
         update_game((previous) => ({
             ...previous,
-            wrong_count: (previous.wrong_count || 0) + (option.affection < 0 ? 1 : 0),
-            affection: Math.max(0, previous.affection + (Number(option.affection) || 0)),
+            wrong_count: (previous.wrong_count || 0) + (option.choice_kind === 'wrong' ? 1 : 0),
+            affection: Math.min(max_affection, Math.max(0, previous.affection + (Number(option.affection) || 0))),
             key_choices: option.key_choice
                 ? {
                     ...(previous.key_choices || {}),
@@ -561,7 +569,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
         set_choice_reaction_pending(true);
         set_reaction({
             id: message_id_ref.current++,
-            emoji: Number(option.affection || 0) > 0 ? '💗' : Number(option.affection || 0) < 0 ? '😞' : '😐',
+            emoji: ({ correct: '💗', joke: '😆', wrong: '😞', neutral: '✨' })[option.choice_kind] || '✨',
             value: Number(option.affection || 0)
         });
     };
@@ -590,7 +598,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
     };
 
     const handle_next_day = () => {
-        if (day_transition || !is_day_complete || is_game_complete) {
+        if (transition_timer_ref.current.length || day_transition || !is_day_complete || is_game_complete) {
             return;
         }
 
@@ -618,12 +626,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                 ]
             }));
             set_day_transition({ day: next_day, phase: 'leave' });
-        }, 1700);
+        }, 1550);
 
         const finish_timer = window.setTimeout(() => {
             set_day_transition(null);
             transition_timer_ref.current = [];
-        }, 2500);
+        }, 2150);
 
         transition_timer_ref.current = [change_timer, finish_timer];
     };
@@ -764,7 +772,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                 <PhoneStatusBar date_label={`1월 ${day + 2}일 · DAY ${day}`} />
                 <div className="chat_page__header_main">
                 <div className="chat_page__avatar_reaction_wrap">
-                    <div className="chat_page__avatar">
+                    <button type="button" className="chat_page__avatar chat_page__profile_trigger" aria-label="모라라 프로필 보기" onClick={() => set_show_profile(true)}>
                     <img
                         src={get_profile_image(selfie_is_visible)}
                         alt="모라라 공주님♡ 프로필"
@@ -776,7 +784,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                             borderRadius: '50%'
                         }}
                     />
-                    </div>
+                    </button>
                     {reaction && (
                         <div
                             className={`chat_page__choice_effect chat_page__choice_effect_${reaction.value > 0 ? 'positive' : reaction.value < 0 ? 'negative' : 'neutral'}`}
@@ -795,10 +803,10 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                     )}
                 </div>
 
-                <div className="chat_page__profile">
+                <button type="button" className="chat_page__profile chat_page__profile_trigger" onClick={() => set_show_profile(true)}>
                     <strong>모라라 공주님♡</strong>
-
-                </div>
+                    <small>산호왕국 · 프로필 보기</small>
+                </button>
 
                 <button
                     type="button"
@@ -968,12 +976,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
             </footer>
 
             {is_dead && (
-                <div className="chat_page__return_overlay" style={{ zIndex: 200 }}>
-                    <div className="chat_page__return_dialog" role="dialog" aria-modal="true">
+                <div className="chat_page__return_overlay ui_dialog_backdrop" style={{ zIndex: 200 }}>
+                    <div className="chat_page__return_dialog ui_dialog_panel" role="dialog" aria-modal="true">
                         <strong>개복치 돌연사!</strong>
                         <p>오늘의 이야기를 다시 시작해 볼까요?</p>
-                        <div className="chat_page__return_actions">
-                        <button type="button" onClick={() => {
+                        <div className="chat_page__return_actions ui_dialog_actions">
+                        <button className="ui_button ui_button_primary" type="button" onClick={() => {
                             clear_pending();
                             choice_locked_ref.current = false;
                             set_reaction(null);
@@ -995,45 +1003,46 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
 
             {day_transition && (
                 <div
-                    className="chat_page__day_transition"
+                    className={`chat_page__day_transition chat_page__day_transition_${day_transition.phase}`}
                     role="status"
                     aria-live="polite"
-                    style={{
-                        position: 'absolute',
-                        inset: 0,
-                        zIndex: 100,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '14px',
-                        background: 'linear-gradient(160deg, #231c35, #48304e)',
-                        color: '#fff5fa',
-                        opacity: day_transition.phase === 'leave' ? 0 : 1,
-                        transition: 'opacity 0.8s ease',
-                        pointerEvents: 'auto'
-                    }}
                 >
-                    <span style={{ fontSize: '13px', letterSpacing: '0.28em' }}>
-                        THE NEXT DAY
-                    </span>
-                    <strong style={{ fontSize: 'clamp(22px, 5.8vw, 30px)', letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>
-                        1월 {day_transition.day + 2}일 DAY {day_transition.day}
-                    </strong>
-                    <span aria-hidden="true" style={{ fontSize: '25px' }}>
-                        ✦
-                    </span>
+                    <div className="chat_page__day_transition_content">
+                        <span className="chat_page__day_transition_star" aria-hidden="true">✦</span>
+                        <span className="chat_page__day_transition_caption">THE NEXT DAY</span>
+                        <strong className="chat_page__day_transition_title">DAY {day_transition.day}</strong>
+                        <span className="chat_page__day_transition_date">1월 {day_transition.day + 2}일</span>
+                        <span className="chat_page__day_transition_line" aria-hidden="true" />
+                    </div>
                 </div>
             )}
 
+            {show_profile && (
+                <div className="chat_page__profile_overlay ui_dialog_backdrop" onClick={() => set_show_profile(false)}>
+                    <section className="chat_page__profile_card ui_dialog_panel ui_dialog_panel_media" role="dialog" aria-modal="true" aria-label="모라라 프로필" onClick={(event) => event.stopPropagation()}>
+                        <button type="button" className="chat_page__moon_close" aria-label="닫기" onClick={() => set_show_profile(false)}>×</button>
+                        <img className="chat_page__profile_portrait" src={get_profile_image(selfie_is_visible)} alt="모라라 프로필" />
+                        <div className="chat_page__profile_body">
+                            <span className="chat_page__profile_tag">CORAL KINGDOM</span>
+                            <h2>모라라 공주님♡</h2>
+                            <p>산호왕국의 공주님</p>
+                            <div className="chat_page__profile_stats">
+                                <div><small>함께한 시간</small><strong>DAY {day}</strong></div>
+                                <div><small>호감도</small><strong>{affection}점</strong></div>
+                                <div><small>달빛</small><strong>{Math.round(tiara_progress * 100)}%</strong></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            )}
             {show_music_video && (
                 <div
-                    className="chat_page__video_overlay"
+                    className="chat_page__video_overlay ui_dialog_backdrop"
                     role="presentation"
                     onClick={() => set_show_music_video(false)}
                 >
                     <div
-                        className="chat_page__video_dialog"
+                        className="chat_page__video_dialog ui_dialog_panel ui_dialog_panel_media"
                         role="dialog"
                         aria-modal="true"
                         aria-label="백일몽 영상 재생"
@@ -1063,8 +1072,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
             )}
 
             {show_tiara_dialog && (
-                <div className="chat_page__moon_overlay" onClick={() => set_show_tiara_dialog(false)} role="presentation">
-                    <div className="chat_page__moon_dialog" role="dialog" aria-modal="true" aria-labelledby="moon_dialog_title" onClick={(event) => event.stopPropagation()}>
+                <div className="chat_page__moon_overlay ui_dialog_backdrop" onClick={() => set_show_tiara_dialog(false)} role="presentation">
+                    <div className="chat_page__moon_dialog ui_dialog_panel" role="dialog" aria-modal="true" aria-labelledby="moon_dialog_title" onClick={(event) => event.stopPropagation()}>
                         <button className="chat_page__moon_close" type="button" aria-label="닫기" onClick={() => set_show_tiara_dialog(false)}>×</button>
                         <span className="chat_page__moon_eyebrow">MOONLIGHT</span>
                         <h2 id="moon_dialog_title">달빛 충전도</h2>
@@ -1089,13 +1098,13 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
             )}
 
             {show_return_confirm && (
-                <div className="chat_page__return_overlay" role="presentation" onClick={() => set_show_return_confirm(false)}>
-                    <div className="chat_page__return_dialog" role="dialog" aria-modal="true" aria-labelledby="return_title" onClick={(event) => event.stopPropagation()}>
+                <div className="chat_page__return_overlay ui_dialog_backdrop" role="presentation" onClick={() => set_show_return_confirm(false)}>
+                    <div className="chat_page__return_dialog ui_dialog_panel" role="dialog" aria-modal="true" aria-labelledby="return_title" onClick={(event) => event.stopPropagation()}>
                         <strong id="return_title">처음으로 돌아갈까요?</strong>
                         <p>지금까지의 대화는 저장되어 있어요.</p>
-                        <div className="chat_page__return_actions">
-                            <button type="button" onClick={() => set_show_return_confirm(false)}>계속하기</button>
-                            <button type="button" onClick={handle_return_title}>타이틀로</button>
+                        <div className="chat_page__return_actions ui_dialog_actions">
+                            <button className="ui_button" type="button" onClick={() => set_show_return_confirm(false)}>계속하기</button>
+                            <button className="ui_button ui_button_primary" type="button" onClick={handle_return_title}>타이틀로</button>
                         </div>
                     </div>
                 </div>

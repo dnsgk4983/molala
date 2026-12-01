@@ -3,6 +3,7 @@ const save_key = 'molala_save_v2';
 const legacy_save_key = 'molala_save_v1';
 
 const default_save = {
+    affection_version: 100,
     current_page: 'title',
     day: 1,
     step: 0,
@@ -12,7 +13,25 @@ const default_save = {
     message_speed: 'normal'
 };
 
+let preview_save = null;
+let preview_active = false;
+
+export function is_preview() {
+    return preview_active;
+}
+
+export function start_preview(data) {
+    preview_active = true;
+    preview_save = { ...default_save, ...data };
+}
+
+export function stop_preview() {
+    preview_active = false;
+    preview_save = null;
+}
+
 export function load_game() {
+    if (preview_active) return preview_save;
     try {
         const saved_data = localStorage.getItem(save_key);
 
@@ -35,7 +54,10 @@ export function load_game() {
 
         return {
             ...default_save,
-            ...parsed_data
+            ...parsed_data,
+            affection_version: 100,
+            affection: parsed_data.affection_version === 100 ? parsed_data.affection : Math.round(Math.min(42, Math.max(0, Number(parsed_data.affection) || 0)) * 100 / 42),
+            day_start_affection: parsed_data.affection_version === 100 ? parsed_data.day_start_affection : Math.round(Math.min(42, Math.max(0, Number(parsed_data.day_start_affection) || 0)) * 100 / 42)
         };
     } catch {
         return null;
@@ -43,6 +65,10 @@ export function load_game() {
 }
 
 export function save_game(data) {
+    if (preview_active) {
+        preview_save = { ...default_save, ...data };
+        return true;
+    }
     try {
         localStorage.setItem(
             save_key,
@@ -59,6 +85,10 @@ export function save_game(data) {
 }
 
 export function delete_save() {
+    if (preview_active) {
+        preview_save = null;
+        return true;
+    }
     try {
         localStorage.removeItem(save_key);
         localStorage.removeItem(legacy_save_key);

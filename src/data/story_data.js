@@ -35,7 +35,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "연락 좀 안 될 수도 있죠.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -49,11 +49,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "바쁘면 바쁘다고 한마디라도 해주지 그랬어."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "충!성! 공주님의 안전을 위해 해변을 순찰하고 있었습니다!",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -63,11 +64,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "누가 너한테 그렇게까지 하래!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "휴대폰을 잠깐 잃어버렸었어요. 걱정 끼쳐서 죄송해요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -81,7 +83,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "다음부터 폰은 꼭 붙잡고 다녀!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -115,7 +118,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "공주님 생일 아닌가요? 그냥 축하해 드리면 되는 거죠?",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -129,11 +132,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "나랑 같이 준비하기로 했잖아!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "공주님이라니, 진짜 공주였어요?",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -147,11 +151,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "아니 너 맨날 공주님이라고 불렀잖아!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "공주절에는 제가 뭘 하면 되는 거죠?",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -169,7 +174,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "설마 벌써 다 까먹은 거야?"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -303,7 +309,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "공주님이 귀여우셔서 멘트가 귀에 안 들어왔어요.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -333,11 +339,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "처음부터 다시 들어."
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "그럼 티아라를 받기 전까지는 왕권이 없는 가짜 공주님이셨군요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -355,11 +362,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "아니 무슨 국민 투표로 공주가 됐냐고ㅋㅋㅋ"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "은혜 갚는 공주님이군요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -377,7 +385,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "이 정도 공주님이면 어디 가서 못 구한다구."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -436,7 +445,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "뭐, 이 정도면 됐겠죠.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -446,11 +455,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "대충 끝내려고 하지 말."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "티아라 달빛은 보조배터리로 충전 안 되나요?",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -484,11 +494,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "야ㅋㅋㅋㅋㅋ"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "왜 공주절에만 육지로 나갈 수 있는지까지 설명돼서 이해하기 쉬워요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -502,7 +513,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "역시 단장은 보는 눈이 있구만."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -578,7 +590,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "쓰담쓰담. 잘하셨어요, 공주님.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -600,11 +612,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "평범하게 수고했다고 하면 되잖아아악"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "공주님도 노동은 해야 하는 군요.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -622,11 +635,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그럼 너도 부지런히 일하도록 해."
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "오늘도 정말 수고 많으셨어요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -640,7 +654,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "코랄단도 재밌었으면 좋겠구만."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -669,7 +684,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "갑툭튀가 잔뜩 나오는 고어 공포게임!",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -695,11 +710,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "너희가 좋아하는 내 모습을 추천하지 말고!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "메이드가 되어 주인님을 모시는 미연시!",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -725,11 +741,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "절대 안 해!!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "공장 자동화 게임이나 마인크래프트 어때요?",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -747,7 +764,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "역시 내 취향을 좀 아는구만."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -816,7 +834,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "저는 구경할 테니까 공주님이 알아서 지어주세요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -834,11 +852,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "최소한 자재라도 캐 와!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "높이 100블록짜리 모라라 공주 동상.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -864,11 +883,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그리고 누가 보면 내가 지어달라고 한 줄 알 거 아니야!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "코랄단이 다 같이 지낼 수 있는 산호왕국을 만들어요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -890,7 +910,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "오 든든하구만!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -1086,7 +1107,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "스위니 토드요. 공주절에 같이 보고 파이 먹으러 데이트 가실래요?",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1108,11 +1129,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "먹을 거면 공연 보기 전에 먹어!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "레베카 봤어요! 왜 추천하셨는지 알겠더라고요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1134,11 +1156,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "나중에 만나면 제대로 얘기하자!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "줄거리 요약 영상으로 봤어요. 굳이 직접 볼 필요는 없겠던데요?",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1156,7 +1179,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "직접 보고 나서 판단하라구."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -1205,7 +1229,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "산호왕국의 특산물인 산호.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1227,11 +1251,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "딸기 먹었다고 딸기!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "아주 매운 떡볶이!",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1249,11 +1274,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "오늘은 딸기 디저트 먹었어."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "딸기가 들어간 디저트!",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1271,7 +1297,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "역시 단장은 내가 뭘 좋아하는지 아는구만."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -1330,7 +1357,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "음식 사진은 따로 없나요? 공주님 때문에 잘 안 보여요.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1360,11 +1387,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "으아아악!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "사진 한 장 가지고 뭘 그렇게 고민하세요. 그냥 올리세요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1382,11 +1410,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "좀 제대로 봐주면 안 되냐구."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "딸기 자랑하려고 찍은 거 맞아요? 공주님이 더 잘 나왔는데요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1408,7 +1437,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "히히 이걸로 올려야겠다."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -1589,7 +1619,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "해변에서 주운 휴대폰으로 기사단장이 된 건에 대하여.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1619,11 +1649,12 @@ export const story_data = {
                             "sender": "narration",
                             "text": "(…완결이 나면 제가 큰일 날 것 같은데요.)"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "주인공이 게임도 잘하고 얼굴도 잘생겼는데 방송 시작하자마자 구독자 천만 명을 달성하 는 먼치킨 소설.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1645,11 +1676,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "개연성 어디 갔냐고!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "탄탄한 세계관에 인물들의 서사와 복선 회수가 뛰어난 판타지 소설.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1667,7 +1699,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "인물들 서사까지 잘 풀어주면 진짜 맛있지."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -1691,7 +1724,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "새하얀 앞치마에 고양이 귀를 곁들인 메이드복.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1717,11 +1750,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "조사하지 마!!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "허리 라인이 드러나는 크롭티에 숏팬츠, 롱부츠.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1739,11 +1773,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "역시 내 취향을 잘 아는구만."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "커다란 리본에 레이스와 프릴이 잔뜩 달린 원피스.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1761,7 +1796,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "너 혹시 공주라는 이유만으로 고른 거야?"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -1790,7 +1826,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "지금 이야기하고 있는 코디의 실제 착용 영상.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1804,11 +1840,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그렇게 적절한 타이밍에 보내주면 아주 좋아요."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "모라라 공주님의 애교 클립 10시간 연속 재생 영상.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1834,11 +1871,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "너 차단."
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "지금 대화랑은 상관없지만 엄청 웃긴 영상.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -1856,7 +1894,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "타이밍이 중요하다구요."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -1905,7 +1944,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "귀엽다고 놀리지 말라니까 더 귀엽다고 하는 거야?!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "neutral"
                 },
                 {
                     "text": "귀엽다는 표현만으로는 부족합니다.",
@@ -1927,7 +1967,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "누가 조사받는 사람이 조사관을 놀려!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "neutral"
                 },
                 {
                     "text": "귀엽습니다.",
@@ -1941,7 +1982,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "제3조 기억 안 나냐고!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "neutral"
                 }
             ]
         },
@@ -2072,7 +2114,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "오래전 일인데 꼭 기억하고 있어야 하나요?",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2086,11 +2128,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "나는 나름 기억에 남았단 말이야."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "기사단장에게 정당한 급여를 지급할 것!",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2120,11 +2163,12 @@ export const story_data = {
                             "sender": "player",
                             "text": "기약이 없군요."
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "공주님의 방송에 성실히 출석할 것!",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2138,7 +2182,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "바빠도 꼭 생존신고는 해줘야 한다?"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -2332,7 +2377,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "하루에 한 번은 꼭 공주님을 웃게 해드릴 것.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2354,11 +2399,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "내일부터 웃음 참는다 진짜."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "공주님의 귀여운 순간을 매일 기록하여 보고할 것.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2388,11 +2434,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "으아아아악!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "공주님이 어떤 일을 하든 무조건 칭찬할 것.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2410,7 +2457,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그래야 나도 발전하지 않겠어?"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -2681,7 +2729,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "모라라 공주님의 애교 모음집을 리메이크해 주세요.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2707,11 +2755,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "끼야아아악!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "보컬로이드 곡은 어때요?",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2729,11 +2778,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "아 부르고 싶은 노래 생각하니까 또 신나네."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "욕설이 섞인 시끄러운 헤비메탈 곡은 어때요?",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2751,7 +2801,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "기왕이면 내가 부르고 싶어지는 노래였으면 좋겠어!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -2865,7 +2916,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "그리운 마음만큼이나 상대방의 대답을 듣고 싶은 마음이 느껴져요.",
-                    "affection": 2,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2879,11 +2930,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "어떤 대답이 돌아올지는 모르잖아."
                         }
-                    ]
+                    ],
+                    "choice_kind": "neutral"
                 },
                 {
                     "text": "지나간 시간이 그리워지는 노래 같아요.",
-                    "affection": 2,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2897,11 +2949,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "듣는 사람마다 떠오르는 추억도 다를 것 같아."
                         }
-                    ]
+                    ],
+                    "choice_kind": "neutral"
                 },
                 {
                     "text": "다시 만나고 싶은 사람에게 마음을 전하는 노래 같아요.",
-                    "affection": 2,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -2915,7 +2968,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그렇게 생각하면서 다시 들으면 좀 다르게 들릴 수도 있겠다."
                         }
-                    ]
+                    ],
+                    "choice_kind": "neutral"
                 }
             ]
         },
@@ -3074,7 +3128,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "코랄단에게 받은 마음을 돌려주고 싶어서요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3088,11 +3142,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "공주절만큼은 내가 더 많이 해주고 싶어."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "산호왕국의 공주 지지율을 높이기 위해서요.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3114,11 +3169,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "아 조사 다시 해!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "평소보다 많은 시청자를 모을 수 있는 기회니까요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3132,7 +3188,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "평소에 나 보러 와주는 코랄단이 재밌게 즐기는 게 더 중요하거든."
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -3373,7 +3430,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "어차피 코랄단은 뭘 보여줘도 좋아할 텐데요. 적당히 쉬엄쉬엄 해요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3391,11 +3448,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그래야 나도 뿌듯하지 않겠어?"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "산호왕국의 달력을 수정하겠습니다.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3421,11 +3479,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "내가 시간의 신이냐고!!!!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "공주님이 열심히 준비하신 거라면 코랄단도 분명 좋아할 거예요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3451,7 +3510,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "괜히 너무 어렵게 생각하고 있었나 봐."
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
@@ -3510,7 +3570,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "기사단장의 위엄을 갖춘 전신 갑옷.",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3536,11 +3596,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "제발 평범하게 입고 오라고ㅋㅋㅋ"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "흰 티에 가디건, 깔끔한 슬랙스를 입고 갈게요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3558,11 +3619,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "신발도 옷이랑 잘 맞춰서 신고 와!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 },
                 {
                     "text": "평소에 입던 후드티에 츄리닝 바지요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3584,7 +3646,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "아니 내 말은 그런 뜻이 아니잖아ㅋㅋㅋ"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 }
             ]
         },
@@ -3758,7 +3821,7 @@ export const story_data = {
             "options": [
                 {
                     "text": "내일 상황을 보고 갈 수 있으면 갈게요.",
-                    "affection": -1,
+                    "affection": 0,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3772,11 +3835,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "이왕이면 와줬으면 좋겠어!"
                         }
-                    ]
+                    ],
+                    "choice_kind": "wrong"
                 },
                 {
                     "text": "기사단장 공식 출장으로 처리해 주시나요?",
-                    "affection": 1,
+                    "affection": 3,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3798,11 +3862,12 @@ export const story_data = {
                             "sender": "molala",
                             "text": "그래라 그래ㅋㅋㅋ"
                         }
-                    ]
+                    ],
+                    "choice_kind": "joke"
                 },
                 {
                     "text": "당연하죠. 꼭 기다리고 있을게요.",
-                    "affection": 2,
+                    "affection": 5,
                     "reply": [
                         {
                             "sender": "molala",
@@ -3816,7 +3881,8 @@ export const story_data = {
                             "sender": "molala",
                             "text": "재밌겠다 히히"
                         }
-                    ]
+                    ],
+                    "choice_kind": "correct"
                 }
             ]
         },
