@@ -47,6 +47,49 @@ function EndingPage({ on_restart, on_return_title }) {
     }, [ending_type]);
 
     const ending_image = image_map[ending.image];
+    const [share_error, set_share_error] = useState('');
+    const share_result = async () => {
+        try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1440;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#30243f';
+            ctx.fillRect(0, 0, 1080, 1440);
+            const art = new Image();
+            art.src = ending_image;
+            await art.decode();
+            const scale = Math.min(900 / art.width, 880 / art.height);
+            ctx.drawImage(art, (1080 - art.width * scale) / 2, 70, art.width * scale, art.height * scale);
+            const saved = load_game() || {};
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fff0f6';
+            ctx.font = '36px sans-serif';
+            ctx.fillText(ending.label, 540, 1010);
+            ctx.font = 'bold 58px sans-serif';
+            ctx.fillText(ending.title, 540, 1090);
+            ctx.font = '40px sans-serif';
+            ctx.fillText(saved.player_name || '코랄단', 540, 1170);
+            ctx.font = '30px sans-serif';
+            ctx.fillText(ending.epilogue, 540, 1240, 960);
+            ctx.fillText(`호감도 ${saved.affection || 0}점`, 540, 1310);
+            const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+            if (!blob) throw new Error('image');
+            const file = new File([blob], 'molala_ending.png', { type: 'image/png' });
+            if (navigator.canShare?.({ files: [file] })) {
+                await navigator.share({ files: [file], title: ending.title });
+            } else {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = file.name;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+        } catch (error) {
+            if (error.name !== 'AbortError') set_share_error('결과 이미지를 저장하지 못했습니다. 다시 시도해 주세요.');
+        }
+    };
 
     useEffect(() => {
         if (!content_ref.current) {
@@ -144,6 +187,8 @@ function EndingPage({ on_restart, on_return_title }) {
                 </div>
 
                 <div className="ending_page__footer">
+                    <button className="ending_page__restart ending_page__share" type="button" onClick={share_result}>결과 공유하기</button>
+                    {share_error && <p role="alert">{share_error}</p>}
                     <p className="ending_page__thanks">
                         {ending_type === 'true' ? '모라라 공주님과 함께할 모든 날' : '모라라 공주님과 함께한 7일'}
                     </p>

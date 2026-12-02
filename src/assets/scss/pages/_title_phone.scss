@@ -1,11 +1,19 @@
 @use '../abstracts/mixins' as *;
 
-// Artwork: 928 x 1646. Display bounds mapped to the 800px design width.
+.title_page.title_page_phone {
+    display: grid;
+    place-items: center;
+    background: #f5d2bd;
+    container-type: size;
+}
+
 .title_phone {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
+    position: relative;
+    width: min(100cqw, calc(100cqh * 932 / 1688));
+    aspect-ratio: 932 / 1688;
+    container-type: inline-size;
     overflow: hidden;
+    isolation: isolate;
 
     &__background_art {
         position: absolute;
@@ -13,58 +21,50 @@
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: fill;
+        object-fit: contain;
         pointer-events: none;
         user-select: none;
     }
 
     &__screen {
         position: absolute;
-        @include vw(top, 209.1);
-        @include vw(left, 179.31);
-        @include vw(width, 439.66);
-        @include vw(height, 919.34);
-        @include vw(border-radius, 51.72);
-        transform: none;
-        overflow: hidden;
-        z-index: 2;
+        top: 12.7%;
+        left: 17.7%;
+        right: 18.6%;
+        bottom: 16.6%;
         pointer-events: none;
     }
 
     &__content {
-        position: relative;
         display: flex;
         flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
         width: 100%;
         height: 100%;
-    }
-
-    &__logo {
-        display: block;
-        @include vw(width, 380);
-        @include vw(margin-top, 110);
-        align-self: center;
-        object-fit: contain;
-        user-select: none;
+        padding: 3.2cqw 3.1cqw 2.5cqw;
     }
 
     &__sr_only {
         position: absolute;
-        @include vw(width, 1px);
-        @include vw(height, 1px);
+        width: 1px;
+        height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
     }
 
+    &__logo {
+        display: block;
+        width: 100%;
+        max-height: 32%;
+        object-fit: contain;
+        margin-top: 14cqw;
+    }
+
     &__bottom {
-        position: relative;
-        align-self: stretch;
-        min-width: 0;
-        @include vw(margin-left, 24px);
-        @include vw(margin-right, 24px);
         margin-top: auto;
-        @include vw(margin-bottom, 48px);
+        align-self: stretch;
         pointer-events: auto;
     }
 
@@ -73,32 +73,21 @@
         display: flex;
         align-items: center;
         box-sizing: border-box;
-        min-width: 0;
-        @include vw(height, 76px);
-        @include vw(padding, 6px);
-        @include vw(border-radius, 38px);
-        border: 0;
+        height: 10.8cqw;
+        padding: 0.8cqw;
+        border-radius: 5.4cqw;
+        background: #68425f;
         overflow: hidden;
-        --slide_x: 0px;
-        --slide_progress: 0;
-        --slide_label_opacity: 1;
-        background: #59354f;
+        isolation: isolate;
+        box-shadow: 0 0.5cqw 1.4cqw #59304c30;
     }
 
     &__slide_fill {
         position: absolute;
         inset: 0;
-        background: #80506f;
-        transform: scaleX(var(--slide_progress));
         transform-origin: left center;
+        background: #a66c91;
         pointer-events: none;
-    }
-
-    &__slide_track_complete {
-        .title_phone__slide_label {
-            opacity: 1;
-            color: #ffffff;
-        }
     }
 
     &__slide_label {
@@ -107,81 +96,143 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        @include vw(padding-left, 68px);
-        @include vw(padding-right, 12px);
-        @include vw(font-size, 18px);
-        @include vw(letter-spacing, 1px);
-        font-weight: 600;
-        color: #fff5fa;
+        padding-left: 10.8cqw;
+        padding-right: 2cqw;
+        color: #ffffff;
+        font-size: 3.25cqw;
+        font-weight: 650;
+        white-space: nowrap;
         pointer-events: none;
-        opacity: var(--slide_label_opacity);
+        transition: opacity 90ms linear;
     }
 
     &__slide_thumb {
         position: relative;
         display: grid;
         place-items: center;
-        @include vw(width, 64px);
-        @include vw(height, 64px);
-        border-radius: 50%;
-        appearance: none;
-        border: 0;
-        background: #fff4fa;
-        color: #59354f;
         flex-shrink: 0;
+        box-sizing: border-box;
+        width: 9.2cqw;
+        height: 9.2cqw;
         padding: 0;
-        transform: translate3d(var(--slide_x), 0, 0);
+        border: 0;
+        border-radius: 50%;
+        background: #fff9fc;
+        color: #68425f;
         cursor: grab;
         touch-action: none;
         user-select: none;
-        z-index: 1;
+        z-index: 2;
+        outline: none;
+        box-shadow: 0 0.35cqw 0.9cqw #34203838;
+
+        svg {
+            width: 4.6cqw;
+            height: 4.6cqw;
+            pointer-events: none;
+        }
 
         &:active {
             cursor: grabbing;
         }
 
         &:focus-visible {
-            outline: 2px solid #d89bbf;
+            outline: 2px solid #d99ac2;
             outline-offset: -3px;
         }
     }
 
     &__utilities {
         display: flex;
-        @include vw(gap, 18px);
-        @include vw(margin-top, 20px);
+        justify-content: space-between;
+        margin-top: 2.4cqw;
+        padding-inline: 2cqw;
 
         button {
-            flex: 1 1 0;
-            min-width: 0;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            @include vw(gap, 8px);
-            @include vw(min-height, 54px);
-            @include vw(border-radius, 16px);
+            gap: 0.8cqw;
+            min-width: 14cqw;
+            padding: 0.6cqw;
             border: 0;
-            background: #fff5fa;
-            color: #59354f;
-            @include vw(font-size, 18px);
-            font-weight: 600;
+            border-radius: 2cqw;
+            background: transparent;
+            color: #53364f;
+            font-size: 2.65cqw;
+            font-weight: 650;
             cursor: pointer;
-            transition: background 180ms ease, transform 180ms ease;
+            outline: none;
 
-            &:hover {
-                background: #f2d7e8;
+            svg {
+                box-sizing: border-box;
+                width: 8.4cqw;
+                height: 8.4cqw;
+                padding: 2cqw;
+                border-radius: 50%;
+                background: #fff9fc;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: background 180ms ease, transform 180ms ease;
             }
 
-            &:active {
-                transform: scale(0.97);
+            &:hover svg {
+                background: #f3dce9;
+            }
+
+            &:active svg {
+                transform: scale(0.95);
             }
 
             &:focus-visible {
-                outline: 2px solid #a65d88;
+                outline: 2px solid #a66c91;
             }
         }
     }
+}
 
+.title_phone__slide_track_idle .title_phone__slide_thumb svg {
+    animation: title_phone_swipe_hint 1.65s ease-in-out infinite;
+}
+
+@keyframes title_phone_swipe_hint {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    35% {
+        transform: translateX(0.8cqw);
+    }
+    65% {
+        transform: translateX(0);
+    }
+}
+
+.title_phone__slide_track_idle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, #ffffff28 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: title_phone_track_hint 1.65s ease-in-out infinite;
+}
+
+@keyframes title_phone_track_hint {
+    0% { transform: translateX(-100%); }
+    75%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .title_phone__slide_track_idle::after,
+    .title_phone__slide_track_idle .title_phone__slide_thumb svg {
+        animation: none;
+    }
+}
+
+.title_phone {
     &__modal_backdrop {
         position: fixed;
         inset: 0;
@@ -242,4 +293,3 @@
         color: #98738b;
     }
 }
-

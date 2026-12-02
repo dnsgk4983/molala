@@ -30,3 +30,14 @@ body {
     overflow: hidden;
     background-color: $color_background;
 }
+
+@supports (height: 100dvh) {
+    :root {
+        --molala_viewport_height: 100dvh;
+    }
+
+    #root {
+        width: min(100vw, 56.25dvh, 800px);
+        height: min(177.777778vw, 100dvh, 1422.222px);
+    }
+}

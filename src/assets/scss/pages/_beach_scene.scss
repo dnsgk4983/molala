@@ -242,3 +242,54 @@
         text-align: center;
     }
 }
+
+.beach_scene__oath {
+    @include vw(gap, 16);
+    @include vw(padding, 26);
+    @include vw(border-radius, 18);
+    background: #202b42;
+    color: #f5e8d0;
+    text-align: center;
+
+    .beach_scene__oath_title {
+        @include vw(font-size, 27);
+        color: #efd5a6;
+    }
+
+    .beach_scene__oath_example {
+        margin: 0;
+        @include vw(font-size, 22);
+        line-height: 1.6;
+    }
+
+    label,
+    .beach_scene__oath_count {
+        @include vw(font-size, 18);
+        color: #e2d7ca;
+    }
+
+    textarea {
+        @include vw(min-height, 124);
+        resize: vertical;
+        background: #151f32;
+        color: #fff8ed;
+        border: 1px solid #887b68;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.beach_scene__dialogue {
+    max-height: 78%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+
+.beach_scene__oath textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+}

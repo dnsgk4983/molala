@@ -9,7 +9,7 @@
 
     @return min(
         #{math.div($value, $design_width) * 100}vw,
-        #{math.div($value, $design_width) * 56.25}vh,
+        calc(var(--molala_viewport_height, 100vh) * #{math.div($value, $design_width) * 0.5625}),
         #{$value}px
     );
 }
