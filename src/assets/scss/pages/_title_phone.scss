@@ -3,7 +3,7 @@
 .title_page.title_page_phone {
     display: grid;
     place-items: center;
-    background: #f5d2bd;
+    background: #171522;
     container-type: size;
 }
 
@@ -234,7 +234,7 @@
 
 .title_phone {
     &__modal_backdrop {
-        position: fixed;
+        position: absolute;
         inset: 0;
         display: flex;
         align-items: center;

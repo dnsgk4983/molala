@@ -1285,7 +1285,7 @@
 
     &:hover {
         background: #a65a89;
-        transform: translateY(-2px);
+        transform: none;
 
         span {
             transform: translateX(4px);
@@ -1361,7 +1361,7 @@
 
         &:hover {
             background: #99517d;
-            transform: translateY(-2px);
+            transform: none;
         }
 
         &:focus-visible {
@@ -1391,7 +1391,7 @@
         transition: transform 180ms ease, box-shadow 180ms ease;
 
         &:hover {
-            transform: translateY(-2px);
+            transform: none;
             box-shadow: 0 6px 18px rgba(123, 78, 102, 0.13);
         }
 
@@ -1402,7 +1402,7 @@
     }
 
     &__video_overlay {
-        position: fixed;
+        position: absolute;
         inset: 0;
         z-index: 300;
         display: flex;
@@ -1875,9 +1875,14 @@
         }
     }
 
+    &__footer:has(> &__choice) {
+        @include vw(padding, 18);
+    }
+
     &__footer > &__choice {
-        @include vw(margin, 18);
-        width: calc(100% - #{fn.vw(36)});
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
     }
 }
 
@@ -1888,7 +1893,7 @@
 @keyframes coral_message_enter {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(3px);
     }
     to {
         opacity: 1;
@@ -2050,5 +2055,151 @@
 @media (prefers-reduced-motion: reduce) {
     .messenger_profile {
         animation: none;
+    }
+}
+
+
+.chat_page__footer:has(> .chat_page__next_day_button),
+.chat_page__footer:has(> .chat_page__ending_button) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    @include vw(padding, 18px);
+    box-sizing: border-box;
+}
+
+.chat_page__footer > .chat_page__next_day_button,
+.chat_page__footer > .chat_page__ending_button {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+}
+
+.chat_page__messages:has(.chat_page__end) {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.chat_page__end {
+    @include vw(padding, 28px);
+    @include vw(margin-bottom, 16px);
+}
+
+.chat_page__end_description {
+    color: #654b50;
+    @include vw(font-size, 22px);
+    line-height: 1.8;
+}
+
+.chat_page__day_transition {
+    position: absolute;
+    inset: 0;
+    z-index: 400;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: auto;
+    background: radial-gradient(ellipse at center, #59405f, #211b35);
+    color: #fff5fa;
+    animation: day_transition_enter 0.45s ease both;
+
+    &_content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        @include vw(gap, 18);
+        animation: day_transition_content 0.65s 0.25s ease both;
+    }
+
+    &_star {
+        @include vw(font-size, 48);
+        color: #f4c9df;
+        animation: day_transition_content 0.8s ease both;
+    }
+
+    &_caption {
+        @include vw(font-size, 19);
+        letter-spacing: 0.24em;
+        color: #e6bed5;
+    }
+
+    &_title {
+        @include vw(font-size, 72);
+        letter-spacing: 0.08em;
+        font-weight: 700;
+    }
+
+    &_date {
+        @include vw(font-size, 26);
+        color: #f4dce9;
+    }
+
+    &_line {
+        @include vw(width, 100);
+        @include vw(height, 2);
+        @include vw(margin-top, 12);
+        background: #e6bed5;
+        animation: day_transition_line 0.65s 0.45s ease both;
+    }
+
+    &_leave {
+        animation: day_transition_leave 0.6s ease both;
+    }
+}
+
+@keyframes day_transition_enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes day_transition_content {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes day_transition_line {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes day_transition_leave {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat_page__day_transition,
+    .chat_page__day_transition_content,
+    .chat_page__day_transition_star,
+    .chat_page__day_transition_line {
+        animation-duration: 0.01s;
+        animation-delay: 0s;
     }
 }

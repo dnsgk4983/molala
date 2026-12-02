@@ -507,7 +507,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, message_
                 ease: 'power2.inOut',
                 clearProps: 'height,opacity'
             });
-            timeline.fromTo(buttons, { opacity: 0, y: 10 }, {
+            timeline.fromTo(buttons, { opacity: 0, y: 3 }, {
                 opacity: 1,
                 y: 0,
                 duration: 0.28,

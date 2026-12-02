@@ -31,3 +31,16 @@ body {
     background-color: $color_background;
 }
 
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
