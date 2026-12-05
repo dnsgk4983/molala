@@ -1,6 +1,5 @@
-import DialogClose from './components/DialogClose.jsx';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import LoadingPage from './pages/LoadingPage.jsx';
 import TitlePage from './pages/TitlePage.jsx';
 import ProloguePage from './pages/ProloguePage.jsx';
@@ -13,8 +12,6 @@ import { load_game, delete_save, start_preview, stop_preview, is_preview } from 
 import { story_data } from './data/story_data.js';
 import StartSettings from './components/StartSettings.jsx';
 import { load_preferences, save_preferences } from './utils/preferences.js';
-import bgm_source from './assets/audio/molala_quiet_tide.mp3';
-import beach_bgm_source from './assets/audio/molala_beach_evening.mp3';
 
 const PAGE = {
     LOADING: 'loading',
@@ -38,42 +35,6 @@ function App() {
     const [settings_open, set_settings_open] = useState(false);
     const [has_save, set_has_save] = useState(() => load_game() !== null);
     const [show_new_confirm, set_show_new_confirm] = useState(false);
-    const bgm_ref = useRef(null);
-    const active_bgm_source = current_page === PAGE.BEACH ? beach_bgm_source : bgm_source;
-    const bgm_requested_ref = useRef(false);
-    const music_video_open_ref = useRef(false);
-
-    const sync_bgm = useCallback(() => {
-        if (bgm_requested_ref.current && !music_video_open_ref.current && !document.hidden) {
-            bgm_ref.current?.play()?.catch(() => {});
-        } else {
-            bgm_ref.current?.pause();
-        }
-    }, []);
-
-    // Changing the source resets the media element. Reapply the existing play gate
-    // after React has committed the new source; the beach never plays both tracks.
-    useEffect(() => {
-        sync_bgm();
-    }, [active_bgm_source, sync_bgm]);
-
-    const set_bgm_playing = (enabled) => {
-        bgm_requested_ref.current = enabled;
-        sync_bgm();
-    };
-
-    const handle_music_video = (is_open) => {
-        music_video_open_ref.current = is_open;
-        sync_bgm();
-    };
-
-    useEffect(() => {
-        document.addEventListener('visibilitychange', sync_bgm);
-
-        return () => {
-            document.removeEventListener('visibilitychange', sync_bgm);
-        };
-    }, [sync_bgm]);
 
     useEffect(() => {
         document.documentElement.style.setProperty(
@@ -97,7 +58,6 @@ function App() {
     };
 
     const start_new_game = () => {
-        set_bgm_playing(preferences.bgm_enabled);
         delete_save();
         set_has_save(false);
         set_show_new_confirm(false);
@@ -107,15 +67,11 @@ function App() {
 
     const handle_settings_confirm = (next_preferences) => {
         save_preferences(next_preferences);
-        if (current_page === PAGE.CHAT) {
-            set_bgm_playing(next_preferences.bgm_enabled);
-        }
         set_preferences(next_preferences);
         set_settings_open(false);
     };
 
     const continue_game = () => {
-        set_bgm_playing(preferences.bgm_enabled);
         const game_data = load_game();
 
         if (game_data?.ending_confirmed === true) {
@@ -146,8 +102,6 @@ function App() {
     };
 
     const handle_return_title = () => {
-        set_bgm_playing(false);
-        music_video_open_ref.current = false;
         stop_preview();
         set_has_save(load_game() !== null);
         set_settings_open(false);
@@ -176,14 +130,12 @@ function App() {
             handle_return_title();
             return;
         }
-        set_bgm_playing(false);
         delete_save();
         set_has_save(false);
         set_current_page(PAGE.TITLE);
     };
 
     const handle_preview = (target) => {
-        set_bgm_playing(preferences.bgm_enabled);
         const day = target.startsWith('day_') ? Number(target.slice(4)) : 1;
         const diary = target === 'diary';
         const death = target === 'death';
@@ -218,7 +170,6 @@ function App() {
                     <>
                         <TitlePage
                             on_start={handle_start}
-                            on_unlock_new={() => set_bgm_playing(preferences.bgm_enabled)}
                             on_continue={continue_game}
                             has_save={has_save}
                             on_settings={() => set_settings_open(true)}
@@ -227,7 +178,6 @@ function App() {
                         {show_new_confirm && (
                             <div className="start_settings ui_dialog_backdrop" role="presentation">
                                 <div className="start_settings__panel ui_dialog_panel" role="dialog" aria-modal="true" aria-labelledby="new_game_title">
-                                    <DialogClose on_close={() => set_show_new_confirm(false)} />
                                     <h2 id="new_game_title">새로 시작할까요?</h2>
                                     <p>기존 진행 기록이 삭제되고 처음부터 시작해요.<br />게임 설정은 유지됩니다.</p>
                                     <div className="start_settings__actions ui_dialog_actions">
@@ -264,7 +214,6 @@ function App() {
                             on_return_title={handle_return_title}
                             on_enter_ending={handle_enter_ending}
                             on_open_settings={() => set_settings_open(true)}
-                            on_music_video_change={handle_music_video}
                             message_speed_preference={preferences.message_speed}
                             chat_mode_preference={preferences.chat_mode}
                         />
@@ -317,7 +266,6 @@ function App() {
 
     return (
         <>
-            <audio ref={bgm_ref} src={active_bgm_source} loop preload="none" hidden />
             {render_page()}
             {is_preview() && (
                 <button className="start_settings__preview_exit" type="button" onClick={handle_return_title}>TEST · 종료</button>

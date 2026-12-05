@@ -19,13 +19,3 @@
 @use './pages/affection_progress';
 
 @use './components/dialog_system';
-@use './pages/scene_layout';
-
-@use './components/result_share';
-
-// Pointer activation never draws a keyboard ring; real controls remain tabbable.
-#root[data-input_mode="pointer"] :focus,
-#root :focus:not(:focus-visible),
-#root [tabindex="-1"]:not(input, textarea, select) {
-    outline: none;
-}

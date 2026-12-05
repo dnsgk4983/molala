@@ -429,31 +429,6 @@
         }
     }
 
-    &__image_button {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        border-radius: inherit;
-        background: transparent;
-        cursor: zoom-in;
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-
-        img {
-            transition: filter 150ms ease;
-        }
-
-        &:active img {
-            filter: brightness(0.94);
-        }
-
-        &:focus-visible {
-            outline: 2px solid #a55b86;
-            outline-offset: 3px;
-        }
-    }
-
     &__image_placeholder {
         display: flex;
         align-items: center;
@@ -1551,7 +1526,42 @@
     }
 }
 
-// Manual advance remains in the fixed composer, independent of message scrolling.
+// Restore the in-conversation advance prompt without changing the affection palette.
+.chat_page .chat_page__inline_advance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include vw(gap, 8px);
+    width: 100%;
+    @include vw(margin-top, 16px);
+    @include vw(margin-bottom, 22px);
+    @include vw(padding, 12px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #b0839c;
+    @include vw(font-size, 17px);
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+
+    span {
+        color: inherit;
+        @include vw(font-size, 20px);
+        animation: molala_inline_bob 1.6s ease-in-out infinite;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #ac6791;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+}
 
 .chat_page__footer:empty {
     display: none;
@@ -1595,104 +1605,6 @@
         border: 0;
         @include vw(font-size, 42);
         cursor: pointer;
-    }
-}
-
-// The unlocked illustration uses the browser viewport, not the narrow message bubble.
-.molala_image_viewer__focus {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-}
-
-.molala_image_viewer {
-    position: fixed;
-    inset: 0;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    max-height: none;
-    margin: 0;
-    padding: max(60px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-    overflow: hidden;
-    border: 0;
-    background: #251a2aee;
-    color: #fff8fc;
-
-    &[open] {
-        display: grid;
-        place-items: center;
-        animation: molala_image_viewer_fade 180ms ease-out both;
-    }
-
-    &::backdrop {
-        background: #251a2a;
-    }
-
-    > img {
-        display: block;
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-        min-height: 0;
-        object-fit: contain;
-    }
-
-    > button {
-        position: absolute;
-        top: max(8px, env(safe-area-inset-top));
-        right: max(10px, env(safe-area-inset-right));
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        border: 0;
-        border-radius: 10px;
-        background: transparent;
-        color: inherit;
-        cursor: pointer;
-        touch-action: manipulation;
-
-        svg {
-            width: 24px;
-            height: 24px;
-            transition: scale 140ms ease;
-        }
-
-        &:active svg {
-            scale: 0.85;
-        }
-
-        &:focus-visible {
-            outline: 2px solid #efbada;
-            outline-offset: -2px;
-        }
-    }
-}
-
-@keyframes molala_image_viewer_fade {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .molala_image_viewer[open] {
-        animation: none;
-    }
-
-    .chat_page__image_button img,
-    .molala_image_viewer > button svg {
-        transition: none;
     }
 }
 
@@ -1813,22 +1725,22 @@
 
 // Coral messenger surfaces: shared palette for the conversation and reply composer.
 .chat_page {
-    --chat_ink: #412d3d;
-    --chat_muted: #705465;
-    --chat_accent: #98486f;
-    --chat_edge: #e9d8e3;
-    --chat_paper: #fffcfe;
-    --chat_cream: #f5dce9;
-    background: #f4e7ef;
+    --chat_ink: #503633;
+    --chat_muted: #79544d;
+    --chat_accent: #a94f49;
+    --chat_edge: #dfaaa0;
+    --chat_paper: #fffdf8;
+    --chat_cream: #fff2ce;
+    background: #fae3d7;
 
     &__header,
     &__header_main,
     &__affection_progress {
-        background: #fff8fc;
+        background: #fffaf3;
     }
 
     &__header {
-        box-shadow: 0 1px 6px #54344714;
+        box-shadow: 0 2px 12px #78483b12;
     }
 
     &__profile strong,
@@ -1843,18 +1755,18 @@
     }
 
     &__affection_progress_track {
-        background: #eddfeb;
+        background: #f0d9cc;
     }
 
     &__affection_progress_fill {
-        background: #bc759a;
+        background: #cf786c;
         box-shadow: none;
     }
 
     &__messages {
         @include vw(gap, 14);
         @include vw(padding, 24);
-        background: #f6e8ee url('../../images/chat_wallpaper.png') center / cover no-repeat;
+        background: linear-gradient(#fff5eac9, #f9d8c7b5), url('../../images/chat_wallpaper.png') center / cover no-repeat;
         overflow-anchor: none;
     }
 
@@ -1871,18 +1783,13 @@
         @include vw(border-radius, 19);
         background: var(--chat_paper);
         color: var(--chat_ink);
-        border: 1px solid #57334b0d;
-        box-shadow: 0 1px 2px #57334b0b;
+        border: 1px solid var(--chat_edge);
+        box-shadow: 0 2px 4px #7544370b;
         line-height: 1.55;
         font-size: calc(max(14px, #{fn.vw(24)}) * var(--molala_font_scale, 1));
     }
 
-    &__message_molala &__bubble {
-        @include vw(border-bottom-left-radius, 7);
-    }
-
     &__message_player &__bubble {
-        @include vw(border-bottom-right-radius, 7);
         background: var(--chat_cream);
         color: var(--chat_ink);
     }
@@ -1893,7 +1800,7 @@
         margin: 0;
         @include vw(padding, 16);
         @include vw(border-radius, 12);
-        background: #fffafea6;
+        background: #fff9f0d9;
         color: var(--chat_muted);
         line-height: 1.6;
         font-size: calc(max(13px, #{fn.vw(22)}) * var(--molala_font_scale, 1));
@@ -1901,29 +1808,26 @@
 
     &__date {
         margin-bottom: 0;
-        background: #fff8facf;
+        background: #fff9f0;
         color: var(--chat_muted);
     }
 
     &__footer {
         padding: 0;
         max-height: 48%;
-        background: #fff8fc;
-        box-shadow: 0 -1px 6px #55344911;
-        border-radius: 14px 14px 0 0;
+        background: #fffaf3;
+        box-shadow: 0 -3px 16px #75443714;
         overflow-y: auto;
-        overscroll-behavior-y: contain;
     }
 
     &__choices {
         box-sizing: border-box;
         @include vw(gap, 12);
         @include vw(padding, 20);
-        overflow: visible;
+        overflow: hidden;
     }
 
     &__choices &__choice {
-        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1931,12 +1835,11 @@
         @include vw(min-height, 76);
         @include vw(padding, 18);
         @include vw(border-radius, 16);
-        background: #fffafd;
+        background: #fff9eb;
         color: var(--chat_ink);
-        border: 1px solid #ecd8e7;
-        box-shadow: 0 1px 2px #6c3d5d12;
+        border: 1px solid #c9887b;
+        box-shadow: 0 2px 0 #dcb0a1;
         text-align: left;
-        touch-action: manipulation;
         font-weight: 600;
         font-size: calc(max(14px, #{fn.vw(24)}) * var(--molala_font_scale, 1));
         line-height: 1.5;
@@ -1952,24 +1855,18 @@
             @include vw(width, 26);
             @include vw(height, 26);
             color: var(--chat_accent);
-            translate: 0 0;
-            transition: translate 165ms ease;
         }
 
         &:hover {
-            background: #fbecf5;
+            background: #ffe8d6;
             color: var(--chat_ink);
-            border-color: #e1b7d1;
+            border-color: var(--chat_accent);
         }
 
-        &:is(:active, [data-pressed]) {
-            background: #f1dfed;
-            box-shadow: inset 0 1px 3px #623d5528;
+        &:active {
+            background: #f9d5c5;
+            box-shadow: inset 0 1px 3px #75443720;
             transform: none;
-
-            svg {
-                translate: 2px 0;
-            }
         }
 
         &:focus-visible {
@@ -1989,25 +1886,8 @@
     }
 }
 
-
-// Phone navigation affordances depress in place; their hit areas stay still.
-.chat_page__header_main button {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color 150ms ease, opacity 150ms ease;
-
-    &:is(:active, [data-pressed]) {
-        background-color: #ba789324;
-        opacity: 0.78;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .chat_page__header_main button,
-    .chat_page__choices .chat_page__choice,
-    .chat_page__choices .chat_page__choice svg {
-        transition: none;
-    }
+.chat_page .chat_page__inline_advance {
+    color: #86584e;
 }
 
 @keyframes coral_message_enter {
@@ -2031,18 +1911,7 @@
 }
 
 .chat_page__choice_reveal {
-    animation: coral_composer_enter 220ms ease-out both;
-}
-
-@keyframes coral_composer_enter {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .chat_page__choice_reveal {
-        animation: none;
-    }
+    overflow: hidden;
 }
 
 // Full-screen messenger profile; independent of generic dialog cards.
@@ -2168,17 +2037,14 @@
     }
 }
 
-.messenger_profile_closing {
-    animation: messenger_profile_enter 180ms ease-in reverse both;
-    pointer-events: none;
-}
-
 @keyframes messenger_profile_enter {
     from {
         opacity: 0;
+        transform: translateY(12px);
     }
     to {
         opacity: 1;
+        transform: translateY(0);
     }
 }
 
