@@ -1,4 +1,5 @@
 @use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as fn;
 
 .prologue_page {
     position: relative;
@@ -137,8 +138,8 @@
     &__memo_line {
         margin: 0;
         @include vw(margin-bottom, 22px);
-        @include vw(font-size, 25px);
-        line-height: 1.55;
+        font-size: max(14px, fn.vw(25));
+        line-height: 1.65;
         animation: molala_memo_line_in 480ms ease-out both;
     }
 
@@ -252,15 +253,8 @@
 }
 
 @keyframes molala_phone_appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes molala_prologue_text_in {
@@ -468,6 +462,33 @@
 @media (prefers-reduced-motion: reduce) {
     .prologue_page__read_complete,
     .prologue_page__memo_line {
+        animation: none;
+    }
+}
+
+/* Reserve the actual wrapped text and button size for every phone width. */
+.prologue_page__memo_sheet {
+    position: relative;
+    scrollbar-gutter: stable;
+}
+
+.prologue_page__memo_line[data-revealed="false"],
+.prologue_page__read_complete:disabled {
+    visibility: hidden;
+    animation: none;
+}
+
+.prologue_page__memo_line[data-revealed="true"] {
+    animation: molala_memo_text_reveal 360ms ease-out both;
+}
+
+@keyframes molala_memo_text_reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prologue_page__memo_line[data-revealed="true"] {
         animation: none;
     }
 }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import DialogClose from '../components/DialogClose.jsx';
+import { useEffect, useRef, useState } from 'react';
 
 const size_options = [
     { value: 0.85, label: '작게' },
@@ -12,7 +13,39 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
     const [message_speed, set_message_speed] = useState(initial_preferences.message_speed);
     const [font_scale, set_font_scale] = useState(initial_preferences.font_scale);
     const [chat_mode, set_chat_mode] = useState(initial_preferences.chat_mode || 'manual');
+    const [bgm_enabled, set_bgm_enabled] = useState(initial_preferences.bgm_enabled);
     const [show_return_confirm, set_show_return_confirm] = useState(false);
+    const panel_ref = useRef(null);
+    const title_ref = useRef(null);
+
+    useEffect(() => {
+        const previous_focus = document.activeElement;
+        title_ref.current?.focus({ preventScroll: true });
+
+        return () => {
+            if (previous_focus instanceof HTMLElement && previous_focus.isConnected) {
+                previous_focus.focus({ preventScroll: true });
+            }
+        };
+    }, []);
+
+    const keep_focus_inside = (event) => {
+        if (event.key !== 'Tab') {
+            return;
+        }
+
+        const buttons = Array.from(panel_ref.current?.querySelectorAll('button:not([disabled])') || [])
+            .filter((button) => button.getClientRects().length > 0);
+        const first = buttons[0];
+        const last = buttons.at(-1);
+        if (event.shiftKey && (event.target === first || event.target === title_ref.current)) {
+            event.preventDefault();
+            last?.focus({ preventScroll: true });
+        } else if (!event.shiftKey && event.target === last) {
+            event.preventDefault();
+            first?.focus({ preventScroll: true });
+        }
+    };
 
     useEffect(() => {
         const handle_keydown = (event) => {
@@ -45,9 +78,10 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                 }
             }}
         >
-            <div className="start_settings__panel ui_dialog_panel ui_dialog_panel_wide" role="dialog" aria-modal="true" aria-label="게임 설정">
+            <div className="start_settings__panel ui_dialog_panel ui_dialog_panel_wide" role="dialog" aria-modal="true" aria-label="게임 설정" ref={panel_ref} onKeyDown={keep_focus_inside}>
+                <DialogClose on_close={on_back} />
                 <span className="start_settings__eyebrow">GAME SETTINGS</span>
-                <h1>게임 설정</h1>
+                <h1 ref={title_ref} tabIndex={-1}>게임 설정</h1>
                 <p className="start_settings__description">편안한 속도와 글씨 크기를 골라주세요.</p>
 
                 <fieldset className="start_settings__group">
@@ -118,6 +152,26 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                     </p>
                 </fieldset>
 
+                <fieldset className="start_settings__group">
+                    <legend>배경 음악</legend>
+                    <div className="start_settings__options">
+                        {[
+                            { value: true, label: '켜기' },
+                            { value: false, label: '끄기' }
+                        ].map((option) => (
+                            <button
+                                key={option.label}
+                                type="button"
+                                className={`start_settings__option ${bgm_enabled === option.value ? 'start_settings__option_active' : ''}`}
+                                aria-pressed={bgm_enabled === option.value}
+                                onClick={() => set_bgm_enabled(option.value)}
+                            >
+                                {option.label}
+                            </button>
+                        ))}
+                    </div>
+                </fieldset>
+
                 {on_preview && (
                     <div className="start_settings__test">
                         <button className="start_settings__back ui_button" type="button" onClick={() => set_preview_open(!preview_open)} aria-expanded={preview_open}>테스터 도구 · 화면 미리보기</button>
@@ -140,7 +194,7 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                     <button
                         type="button"
                         className="start_settings__confirm ui_button ui_button_primary"
-                        onClick={() => on_confirm({ message_speed, font_scale, chat_mode })}
+                        onClick={() => on_confirm({ message_speed, font_scale, chat_mode, bgm_enabled })}
                     >
                         설정 저장
                     </button>
@@ -153,9 +207,6 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                             메인으로 돌아가기
                         </button>
                     )}
-                    <button type="button" className="start_settings__back ui_button" onClick={on_back}>
-                        닫기
-                    </button>
                 </div>
             </div>
             {show_return_confirm && (
@@ -167,6 +218,7 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                         aria-labelledby="return_title_heading"
                         aria-describedby="return_title_description"
                     >
+                        <DialogClose on_close={() => set_show_return_confirm(false)} />
                         <h2 id="return_title_heading">메인으로 돌아갈까요?</h2>
                         <p id="return_title_description">
                             현재 진행 기록은 유지됩니다. 메인에서 이어하기로 돌아올 수 있어요.
