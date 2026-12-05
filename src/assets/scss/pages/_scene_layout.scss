@@ -200,7 +200,7 @@
         min-height: 0;
         @include vw(padding, 20);
         @include vw(border-radius, 16);
-        font-size: max(14px, 2.5cqw);
+        font-size: clamp(14px, 2.5cqw, 16px);
         line-height: 1.8;
         text-align: left;
         white-space: pre-wrap;
@@ -252,6 +252,31 @@
 .start_settings__panel.ui_dialog_panel {
     @include vw(padding-top, 48);
     @include vw(gap, 22);
+    scrollbar-width: thin;
+    scrollbar-color: #ae7892 transparent;
+    overscroll-behavior-y: contain;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        margin-block: 12px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: #ae7892;
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    @media (forced-colors: active) {
+        scrollbar-color: auto;
+    }
 }
 
 .start_settings__options {
@@ -296,7 +321,8 @@
 }
 
 .prologue_page--full_memo .prologue_page__memo_sheet {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
+    min-block-size: 0;
     @include vw(margin, 22);
     @include vw(padding, 28);
     @include vw(border-radius, 22);
@@ -305,14 +331,20 @@
     border: 1px solid transparent;
 }
 
-.prologue_page__memo_sheet .prologue_page__actions {
-    padding: 0;
-    @include vw(padding-top, 18);
+.prologue_page__full_memo > .prologue_page__actions {
+    flex: 0 0 auto;
+    @include vw(padding-inline, 50);
+    padding-top: 8px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
     border: 0;
 }
 
+.prologue_page__full_memo > .prologue_page__actions > button {
+    margin: 0;
+}
+
 .prologue_page--full_memo .prologue_page__thought_overlay {
-    align-items: center;
+    align-items: flex-end;
     @include vw(padding, 36);
 }
 
@@ -333,11 +365,7 @@
     flex-direction: column;
 }
 
-.chat_page .chat_page__messages:has(> .chat_page__tap_hint) {
-    padding-block-end: clamp(9px, 2.8cqw, 17px);
-}
-
-.chat_page__messages > .chat_page__tap_hint {
+.chat_page__conversation > .chat_page__tap_hint {
     appearance: none;
     position: static;
     display: inline-flex;
@@ -346,17 +374,17 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    margin-block-start: auto;
+    margin-block-end: max(7px, env(safe-area-inset-bottom));
     padding: 2px 3px;
     white-space: nowrap;
-    min-block-size: 24px;
+    min-block-size: 44px;
     border: 0;
     border-radius: 0;
     background: transparent;
     color: #633a4d;
     box-shadow: none;
     font-weight: 730;
-    font-size: max(11px, 2.25cqw);
+    font-size: clamp(12px, 1.1rem, 14px);
     cursor: pointer;
     transition: color 160ms ease;
     transform: none;
@@ -383,8 +411,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .chat_page__messages > .chat_page__tap_hint,
-    .chat_page__messages > .chat_page__tap_hint svg {
+    .chat_page__conversation > .chat_page__tap_hint,
+    .chat_page__conversation > .chat_page__tap_hint svg {
         animation: none;
         transition: none;
     }
@@ -489,21 +517,16 @@
 
 .messenger_profile > .ui_dialog_close {
     position: absolute;
-    @include vw(top, 24);
-    @include vw(right, 24);
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
     display: grid;
     place-items: center;
-    inline-size: max(44px, 9cqw);
-    block-size: max(44px, 9cqw);
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
     border: 0;
     background: transparent;
     color: #663650;
-    transition: color 160ms ease;
-
-    &:is(:hover, :active) {
-        color: #98466c;
-        background: transparent;
-    }
 }
 
 .chat_page__header .chat_page__choice_effect_icon {
@@ -546,9 +569,8 @@
 }
 
 
-// Only the currently targeted option acknowledges the cursor, focus, or touch.
+// Only the currently targeted option acknowledges a pointer or touch press.
 @media (prefers-reduced-motion: no-preference) {
-    .chat_page__choices:not(:has(.chat_page__choice:hover)) .chat_page__choice:focus-visible > svg,
     .chat_page__choices .chat_page__choice:is(:active, [data-pressed]) > svg {
         animation: molala_choice_arrow 470ms cubic-bezier(.22,.65,.32,1) both;
     }
@@ -599,16 +621,43 @@
 }
 
 .chat_page__burst_emoji {
+    --molala_icon_rise: -13px;
+    --molala_icon_drift: 1px;
     position: absolute;
-    inset-block-start: 54%;
-    inset-inline-start: 46%;
+    inset-block-start: 0;
+    inset-inline-start: 45%;
     z-index: 2;
     display: block;
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-    font-size: clamp(26px, 7.5cqw, 40px);
-    line-height: 1;
-    filter: drop-shadow(0 0 1.5px #fffaf6) drop-shadow(0 1.5px 2.5px #49283890);
-    animation: molala_emoji_burst 1300ms cubic-bezier(.22,.69,.28,1) both;
+    inline-size: min(clamp(22px, 6cqw, 31px), clamp(15px, 5.5dvh, 31px));
+    aspect-ratio: 1;
+    filter: drop-shadow(0 1px 1.5px #72334445);
+    animation: molala_emoji_burst 1400ms cubic-bezier(.22,.69,.28,1) both;
+    animation-delay: 65ms;
+
+    &_small,
+    &_side {
+        inline-size: min(clamp(12px, 3.5cqw, 17px), clamp(10px, 4.4dvh, 17px));
+    }
+
+    &_small {
+        inset-inline-start: 19%;
+        inset-block-start: 0;
+        --molala_icon_rise: -7px;
+        --molala_icon_drift: -4px;
+        animation-delay: 0ms;
+    }
+
+    &_side {
+        inset-inline-start: 71%;
+        inset-block-start: 7px;
+        --molala_icon_rise: -4px;
+        --molala_icon_drift: 3px;
+        animation-delay: 124ms;
+    }
+}
+
+.chat_page__profile_burst[data-kind="correct"] > .chat_page__burst_emoji {
+    filter: saturate(1.24) drop-shadow(0 1px 1.5px #72334445);
 }
 
 .chat_page__burst_ray {
@@ -646,10 +695,20 @@
 }
 
 @keyframes molala_emoji_burst {
-    0% { opacity: 0; transform: translate(-50%, -34%) scale(.45); }
-    19% { opacity: 1; transform: translate(-57%, -59%) scale(1.12); }
-    32%, 76% { opacity: 1; transform: translate(-61%, -64%) scale(1); }
-    100% { opacity: 0; transform: translate(-65%, -89%) scale(.92); }
+    0% {
+        opacity: 0;
+        transform: translate(0, 4px) scale(.38);
+    }
+
+    26% {
+        opacity: 1;
+        transform: translate(calc(var(--molala_icon_drift) / 2), var(--molala_icon_rise)) scale(1.03);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--molala_icon_drift), calc(var(--molala_icon_rise) - 17px)) scale(1);
+    }
 }
 
 @keyframes molala_emoji_ray {
@@ -662,7 +721,7 @@
 @media (prefers-reduced-motion: reduce) {
     .chat_page__burst_emoji {
         animation: none;
-        transform: translate(-58%, -64%);
+        transform: translate(var(--molala_icon_drift), var(--molala_icon_rise));
     }
 
     .chat_page__burst_ray {
@@ -674,30 +733,40 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(8px, 2cqw, 13px);
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 
-    > svg {
-        flex: 0 0 16px;
-        width: 16px;
-        height: 16px;
-        transition: transform 180ms cubic-bezier(.22, .7, .3, 1);
+    > span {
+        position: relative;
+        display: inline-block;
+    }
+
+    svg {
+        position: absolute;
+        inset-block-start: calc(50% - 8px);
+        inset-inline-start: calc(100% + 8px);
+        inline-size: 16px;
+        block-size: 16px;
+        pointer-events: none;
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .chat_page__diary_panel .chat_page__diary_next:is(:focus-visible, :active) > svg {
-        transform: translateX(3px);
+    .chat_page__diary_panel .chat_page__diary_next svg {
+        animation: molala_diary_arrow 1.55s ease-in-out infinite;
     }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .chat_page__diary_panel .chat_page__diary_next:hover > svg {
-        transform: translateX(3px);
-    }
+@keyframes molala_diary_arrow {
+    0%, 100% { transform: translateX(-2px); }
+    50% { transform: translateX(3px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .chat_page__diary_panel .chat_page__diary_next > svg {
-        transition: none;
-    }
+// Saved chat is already on screen. Only newly delivered content gets an entrance.
+.chat_page[data-restored-chat="true"],
+.chat_page__messages > [data-restored="true"],
+.chat_page__footer .chat_page__choice_reveal[data-restored="true"] {
+    animation: none;
 }

@@ -15,14 +15,16 @@ export function load_preferences() {
             message_speed: speed_options[saved.message_speed] ? saved.message_speed : 'normal',
             font_scale: [0.85, 1, 1.15, 1.3].includes(saved.font_scale) ? saved.font_scale : 1,
             chat_mode: saved.chat_mode === 'auto' ? 'auto' : 'manual',
-            bgm_enabled: saved.bgm_enabled !== false
+            bgm_enabled: saved.bgm_enabled !== false,
+            bgm_volume: Number.isFinite(saved.bgm_volume) ? Math.round(Math.max(0, Math.min(100, saved.bgm_volume))) : 100
         };
     } catch {
         return {
             message_speed: 'normal',
             font_scale: 1,
             chat_mode: 'manual',
-            bgm_enabled: true
+            bgm_enabled: true,
+            bgm_volume: 100
         };
     }
 }

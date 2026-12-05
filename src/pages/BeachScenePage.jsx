@@ -1,5 +1,6 @@
+import StartSettings from '../components/StartSettings.jsx';
 import { ending_scripts } from '../data/ending_scripts.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { load_game, save_game } from '../utils/save_game.js';
 import { get_ending_type } from '../utils/ending_logic.js';
 
@@ -19,24 +20,58 @@ const images = Object.fromEntries(
     ])
 );
 
-function BeachScenePage({ on_complete, on_return_title }) {
+const required_oath = '언제나 공주님의 곁에서 함께 이야기를 써 내려갈 것을 맹세합니다.';
+
+function BeachScenePage({
+    on_complete,
+    on_return_title,
+    settings_open,
+    on_open_settings,
+    on_close_settings,
+    on_confirm_settings,
+    on_preview_volume,
+    preferences
+}) {
     const [saved_game] = useState(() => load_game() || {});
     const [ending_type] = useState(() => get_ending_type(saved_game));
-    const [position, set_position] = useState(() => Math.max(0, Number(saved_game.beach_position) || 0));
-    const [player_name, set_player_name] = useState(() => typeof saved_game.player_name === 'string' ? saved_game.player_name.trim().slice(0, 12) : '');
+    const lines = ending_scripts[ending_type];
+    const [position, set_position] = useState(() => {
+        const saved_position = Math.max(0, Number(saved_game.beach_position) || 0);
+        const oath_position = lines.findIndex((entry) => entry.type === 'oath');
+
+        if (oath_position !== -1 && saved_position > oath_position && saved_game.oath !== required_oath && !saved_game.ending_confirmed) {
+            return oath_position;
+        }
+
+        return saved_position;
+    });
+    const [player_name, set_player_name] = useState(() => typeof saved_game.player_name === 'string' && saved_game.player_name.trim() ? saved_game.player_name.trim().slice(0, 12) : String(saved_game.beach_name_draft || '').slice(0, 12));
     const [name_confirmed, set_name_confirmed] = useState(() => typeof saved_game.player_name === 'string' && Boolean(saved_game.player_name.trim()));
     const [name_error, set_name_error] = useState('');
-    const [oath, set_oath] = useState(saved_game.oath || '');
+    const [oath, set_oath] = useState(() => typeof saved_game.oath === 'string' ? saved_game.oath : '');
+    const oath_matches = oath === required_oath;
+    const [oath_transfer_blocked, set_oath_transfer_blocked] = useState(false);
+    const home_dialog = useRef(null);
+    const home_heading = useRef(null);
+    const [home_error, set_home_error] = useState('');
+
+    function block_oath_transfer(event) {
+        event.preventDefault();
+        set_oath_transfer_blocked(true);
+    }
     const [visible, set_visible] = useState(false);
 
     const [beach_choices, set_beach_choices] = useState(() => saved_game.beach_choices || []);
     const [selected_reply, set_selected_reply] = useState(() => saved_game.beach_reply || []);
-    const lines = ending_scripts[ending_type];
     const is_end = position >= lines.length;
     const line = selected_reply[0] || lines[position];
     const needs_name = line?.type === 'name' && !name_confirmed;
     const is_meeting = true;
     const advance = () => {
+        if (line?.type === 'oath' && !oath_matches) {
+            return;
+        }
+
         if (selected_reply.length > 0) {
             set_selected_reply((previous) => previous.slice(1));
             if (selected_reply.length === 1) {
@@ -64,21 +99,39 @@ function BeachScenePage({ on_complete, on_return_title }) {
         return () => cancelAnimationFrame(frame);
     }, []);
 
-    useEffect(() => {
-        const previous = load_game() || {};
+    const save_checkpoint = () => save_game({
+        ...(load_game() || {}),
+        current_page: 'beach',
+        beach_started: true,
+        beach_position: position,
+        player_name: name_confirmed ? player_name : '',
+        beach_name_draft: name_confirmed ? '' : player_name,
+        beach_reply: selected_reply,
+        beach_choices,
+        oath,
+        ending_type
+    });
 
-        save_game({
-            ...previous,
-            current_page: 'beach',
-            beach_started: true,
-            beach_position: position,
-            player_name: name_confirmed ? player_name : '',
-            beach_reply: selected_reply,
-            beach_choices,
-            oath,
-            ending_type
-        });
+    useEffect(() => {
+        save_checkpoint();
     }, [position, player_name, name_confirmed, ending_type, selected_reply, beach_choices, oath]);
+
+    const ask_return_home = () => {
+        set_home_error('');
+        if (!home_dialog.current?.open) {
+            home_dialog.current?.showModal();
+            home_heading.current?.focus({ preventScroll: true });
+        }
+    };
+
+    const return_home = () => {
+        if (!save_checkpoint()) {
+            set_home_error('진행 상황을 저장하지 못했어요. 이 화면에서 계속할 수 있어요.');
+            return;
+        }
+        home_dialog.current?.close();
+        on_return_title?.({ keep_beach_preview: true });
+    };
 
     const confirm_name = () => {
         const name = player_name.trim();
@@ -138,13 +191,16 @@ function BeachScenePage({ on_complete, on_return_title }) {
                 </div>
             )}
             <button
-                className="beach_scene__home"
+                className="beach_scene__settings"
                 type="button"
-                onClick={on_return_title}
-                aria-label="메인으로 돌아가기"
+                onClick={on_open_settings}
+                aria-label="게임 설정"
+                aria-haspopup="dialog"
+                aria-expanded={settings_open}
             >
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="m4 10 8-6 8 6v9H4z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M10 3h4l.6 2.4a8 8 0 0 1 2 1.1l2.3-.8 2 3.5-1.8 1.7a8 8 0 0 1 0 2.3l1.8 1.7-2 3.5-2.3-.8a8 8 0 0 1-2 1.1L14 21h-4l-.6-2.4a8 8 0 0 1-2-1.1l-2.3.8-2-3.5 1.8-1.7a8 8 0 0 1 0-2.3L3.1 9.2l2-3.5 2.3.8a8 8 0 0 1 2-1.1L10 3Z" />
+                    <circle cx="12" cy="12" r="3" />
                 </svg>
             </button>
             <div className="beach_scene__dialogue" aria-live="polite">
@@ -187,11 +243,26 @@ function BeachScenePage({ on_complete, on_return_title }) {
                 {line?.type === 'oath' && (
                     <div className="beach_scene__choices beach_scene__oath">
                         <strong className="beach_scene__oath_title">새로운 기사단장의 맹세</strong>
-                        <p className="beach_scene__oath_example">언제나 공주님의 곁에서 함께 이야기를 써 내려갈 것을 맹세합니다.</p>
-                        <label htmlFor="oath_input">새로운 기사단장으로서의 맹세를 직접 입력해 주세요.</label>
-                        <textarea id="oath_input" className="beach_scene__name_input" maxLength={200} value={oath} onChange={(event) => set_oath(event.target.value)} placeholder="이곳에 맹세를 입력해 주세요." />
-                        <span className="beach_scene__oath_count">{oath.length} / 200</span>
-                        <button type="button" disabled={!oath.trim()} onClick={advance}>맹세합니다</button>
+                        <p className="beach_scene__oath_example" id="beach_required_oath" onCopy={block_oath_transfer}>{required_oath}</p>
+                        <label htmlFor="oath_input">위 문장을 띄어쓰기와 마침표까지 그대로 써 주세요.</label>
+                        <textarea
+                            id="oath_input"
+                            className="beach_scene__name_input"
+                            aria-describedby="beach_required_oath beach_oath_status"
+                            maxLength={200}
+                            value={oath}
+                            onPaste={block_oath_transfer}
+                            onDrop={block_oath_transfer}
+                            onChange={(event) => {
+                                set_oath_transfer_blocked(false);
+                                set_oath(event.target.value);
+                            }}
+                            placeholder="이곳에 맹세를 입력해 주세요."
+                        />
+                        <span className="beach_scene__oath_count" id="beach_oath_status" data-match={oath_matches} aria-live="polite">
+                            {oath_transfer_blocked ? '복사·붙여넣기 대신 문장을 직접 써 주세요.' : oath_matches ? '맹세문이 일치해요.' : oath && !required_oath.startsWith(oath) ? '예문과 다른 부분이 있어요.' : '문장을 완성하면 계속할 수 있어요.'}
+                        </span>
+                        <button type="button" disabled={!oath_matches} onClick={advance}>맹세합니다</button>
                     </div>
                 )}
                 {line?.type === 'choice' && (
@@ -238,6 +309,30 @@ function BeachScenePage({ on_complete, on_return_title }) {
                     </button>
                 )}
             </div>
+            {settings_open && (
+                <StartSettings
+                    initial_preferences={preferences}
+                    on_confirm={on_confirm_settings}
+                    on_back={on_close_settings}
+                    on_preview_volume={on_preview_volume}
+                    on_request_return_title={ask_return_home}
+                />
+            )}
+            <dialog
+                className="beach_scene__home_confirm ui_dialog_panel"
+                ref={home_dialog}
+                aria-labelledby="beach_home_heading"
+                aria-describedby="beach_home_description"
+                onKeyDown={(event) => event.stopPropagation()}
+            >
+                <h2 id="beach_home_heading" ref={home_heading} tabIndex={-1}>메인으로 돌아갈까요?</h2>
+                <p id="beach_home_description">여기까지 저장돼요. ‘이어하기’를 누르면 이 장면부터 계속할 수 있어요.</p>
+                {home_error && <p role="alert">{home_error}</p>}
+                <div className="ui_dialog_actions">
+                    <button className="ui_button" type="button" onClick={() => home_dialog.current?.close()}>계속하기</button>
+                    <button className="ui_button ui_button_primary" type="button" onClick={return_home}>메인으로</button>
+                </div>
+            </dialog>
         </section>
     );
 }

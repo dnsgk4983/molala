@@ -1,3 +1,4 @@
+import ChoiceResultTester from './ChoiceResultTester.jsx';
 import DialogClose from '../components/DialogClose.jsx';
 import { useEffect, useRef, useState } from 'react';
 
@@ -8,12 +9,14 @@ const size_options = [
     { value: 1.3, label: '아주 크게' }
 ];
 
-function StartSettings({ initial_preferences, on_confirm, on_back, on_return_title, on_preview }) {
+function StartSettings({ initial_preferences, on_confirm, on_back, on_return_title, on_request_return_title, on_preview_volume, on_preview }) {
     const [preview_open, set_preview_open] = useState(false);
+    const [choice_test_open, set_choice_test_open] = useState(false);
     const [message_speed, set_message_speed] = useState(initial_preferences.message_speed);
     const [font_scale, set_font_scale] = useState(initial_preferences.font_scale);
     const [chat_mode, set_chat_mode] = useState(initial_preferences.chat_mode || 'manual');
     const [bgm_enabled, set_bgm_enabled] = useState(initial_preferences.bgm_enabled);
+    const [bgm_volume, set_bgm_volume] = useState(initial_preferences.bgm_volume ?? 100);
     const [show_return_confirm, set_show_return_confirm] = useState(false);
     const panel_ref = useRef(null);
     const title_ref = useRef(null);
@@ -34,10 +37,10 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
             return;
         }
 
-        const buttons = Array.from(panel_ref.current?.querySelectorAll('button:not([disabled])') || [])
-            .filter((button) => button.getClientRects().length > 0);
-        const first = buttons[0];
-        const last = buttons.at(-1);
+        const controls = Array.from(panel_ref.current?.querySelectorAll('button:not([disabled]), input:not([disabled])') || [])
+            .filter((control) => control.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls.at(-1);
         if (event.shiftKey && (event.target === first || event.target === title_ref.current)) {
             event.preventDefault();
             last?.focus({ preventScroll: true });
@@ -170,23 +173,52 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                             </button>
                         ))}
                     </div>
+                    <div className="start_settings__volume">
+                        <label htmlFor="molala_bgm_volume">배경음 볼륨</label>
+                        <output htmlFor="molala_bgm_volume">{bgm_volume}%</output>
+                        <input
+                            id="molala_bgm_volume"
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="1"
+                            value={bgm_volume}
+                            aria-valuetext={`${bgm_volume}%`}
+                            onChange={(event) => {
+                                const volume = event.currentTarget.valueAsNumber;
+                                set_bgm_volume(volume);
+                                on_preview_volume?.(volume);
+                            }}
+                        />
+                    </div>
                 </fieldset>
 
                 {on_preview && (
                     <div className="start_settings__test">
                         <button className="start_settings__back ui_button" type="button" onClick={() => set_preview_open(!preview_open)} aria-expanded={preview_open}>테스터 도구 · 화면 미리보기</button>
                         {preview_open && (
-                            <div className="start_settings__test_grid">
-                                {[
-                                    ['prologue', '프롤로그'],
-                                    ...Array.from({ length: 8 }, (_, index) => [`day_${index + 1}`, `DAY ${index + 1}`]),
-                                    ['diary', '일기'], ['death', '개복치 돌연사'],
-                                    ['beach_normal', '노멀 엔딩 대화'], ['beach_true', '진엔딩 대화'],
-                                    ['ending_normal', '노멀 결과'], ['ending_true', '진엔딩 결과'], ['cookie', '쿠키 화면']
-                                ].map(([target, label]) => (
-                                    <button key={target} className="start_settings__option" type="button" onClick={() => on_preview(target)}>{label}</button>
-                                ))}
-                            </div>
+                            <>
+                                <button
+                                    className="start_settings__back ui_button"
+                                    type="button"
+                                    aria-expanded={choice_test_open}
+                                    onClick={() => set_choice_test_open(!choice_test_open)}
+                                >
+                                    선택지 테스트 · 결과 이미지
+                                </button>
+                                {choice_test_open && <ChoiceResultTester />}
+                                <div className="start_settings__test_grid">
+                                    {[
+                                        ['prologue', '프롤로그'],
+                                        ...Array.from({ length: 8 }, (_, index) => [`day_${index + 1}`, `DAY ${index + 1}`]),
+                                        ['diary', '일기'], ['death', '개복치 돌연사'],
+                                        ['beach_normal', '노멀 엔딩 대화'], ['beach_true', '진엔딩 대화'],
+                                        ['ending_normal', '노멀 결과'], ['ending_true', '진엔딩 결과'], ['cookie', '쿠키 화면']
+                                    ].map(([target, label]) => (
+                                        <button key={target} className="start_settings__option" type="button" onClick={() => on_preview(target)}>{label}</button>
+                                    ))}
+                                </div>
+                            </>
                         )}
                     </div>
                 )}
@@ -194,15 +226,15 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                     <button
                         type="button"
                         className="start_settings__confirm ui_button ui_button_primary"
-                        onClick={() => on_confirm({ message_speed, font_scale, chat_mode, bgm_enabled })}
+                        onClick={() => on_confirm({ message_speed, font_scale, chat_mode, bgm_enabled, bgm_volume })}
                     >
                         설정 저장
                     </button>
-                    {on_return_title && (
+                    {(on_request_return_title || on_return_title) && (
                         <button
                             type="button"
                             className="start_settings__return_title ui_button"
-                            onClick={() => set_show_return_confirm(true)}
+                            onClick={on_request_return_title || (() => set_show_return_confirm(true))}
                         >
                             메인으로 돌아가기
                         </button>

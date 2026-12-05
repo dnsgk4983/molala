@@ -1,5 +1,6 @@
 import ResultShareDialog from '../components/ResultShareDialog.jsx';
 import DialogClose from '../components/DialogClose.jsx';
+import { get_unlocks } from '../utils/unlocks.js';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import title_text from '../assets/images/title_text.png';
@@ -11,6 +12,8 @@ function TitlePage({
     on_settings,
     on_continue,
     on_gallery,
+    has_beach_preview,
+    on_continue_beach_preview,
     has_save
 }) {
     const page_ref = useRef(null);
@@ -63,6 +66,7 @@ function TitlePage({
     const [is_dragging, set_is_dragging] = useState(false);
     const [track_progress, set_track_progress] = useState(0);
     const [pressed_utility, set_pressed_utility] = useState(null);
+    const ending_seen = get_unlocks().endings.some((ending) => ending === 'normal' || ending === 'true');
 
     useEffect(() => {
         if (choice_open) {
@@ -115,7 +119,7 @@ function TitlePage({
             return;
         }
 
-        if (!has_save) {
+        if (!has_save && !has_beach_preview) {
             on_unlock_new?.();
         }
 
@@ -124,7 +128,7 @@ function TitlePage({
 
         unlock_timer.current = window.setTimeout(() => {
             unlock_timer.current = null;
-            if (has_save) {
+            if (has_save || has_beach_preview) {
                 set_choice_open(true);
                 set_is_transitioning(false);
                 return;
@@ -199,6 +203,10 @@ function TitlePage({
                 <div className="title_phone__screen">
                     <div className="title_phone__content">
                         <h1 className="title_phone__sr_only">공주님, 답장은 제가 할게요 — 기사단장 대타 뛰겠습니다!</h1>
+                        <button className="title_phone__settings" type="button" onClick={on_settings}>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10.2 3-.6 2.3-2 .9-2-.9-1.9 3.3 1.5 1.6v2.3l-1.5 1.6 1.9 3.3 2-.9 2 .9.6 2.3h3.6l.6-2.3 2-.9 2 .9 1.9-3.3-1.5-1.6v-2.3l1.5-1.6-1.9-3.3-2 .9-2-.9-.6-2.3z"/><circle cx="12" cy="11.4" r="2.8"/></svg>
+                            <span>게임 설정</span>
+                        </button>
                         <img className="title_phone__logo" src={title_text} alt="" draggable="false" />
                         <div className="title_phone__bottom">
                             <div
@@ -237,6 +245,10 @@ function TitlePage({
 
                             <div
                                 className="title_phone__utilities"
+                                role="group"
+                                aria-label="엔딩 보너스"
+                                aria-describedby={!ending_seen ? 'title_unlock_hint' : undefined}
+                                data-locked={!ending_seen || undefined}
                                 data-pressed={pressed_utility}
                                 onPointerDown={(event) => {
                                     if (event.button === 0) {
@@ -248,13 +260,16 @@ function TitlePage({
                                 onPointerLeave={() => set_pressed_utility(null)}
                                 onLostPointerCapture={() => set_pressed_utility(null)}
                             >
-                                <button type="button" data-utility="settings" onClick={on_settings}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="7"/></svg><span>게임 설정</span></button>
-                                <button type="button" data-utility="gallery" onClick={on_gallery}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>갤러리</span></button>
-                                <button type="button" data-utility="results" onClick={() => set_results_open(true)}>
+
+                                <button type="button" data-utility="gallery" disabled={!ending_seen} onClick={on_gallery}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>갤러리</span></button>
+                                <button type="button" data-utility="results" disabled={!ending_seen} onClick={() => set_results_open(true)}>
                                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h3"/></svg>
                                     <span>친구 결과</span>
                                 </button>
                             </div>
+                            <p id="title_unlock_hint" className="title_phone__unlock_hint" data-unlocked={ending_seen || undefined}>
+                                엔딩을 보면 열려요
+                            </p>
                             <span className="title_phone__home_indicator" aria-hidden="true" />
                         </div>
                     </div>
@@ -293,17 +308,20 @@ function TitlePage({
                     >
                         <DialogClose on_close={close_choice} />
                         <header className="title_phone__modal_copy">
-                            <h2 id="title_phone_choice_heading" tabIndex={-1} ref={choice_heading_ref}>진행 중인 이야기가 있어요</h2>
-                            <p>이어서 진행할까요, 처음부터 시작할까요?</p>
+                            <h2 id="title_phone_choice_heading" tabIndex={-1} ref={choice_heading_ref}>{has_save ? '진행 중인 이야기가 있어요' : '테스트 중인 장면이 있어요'}</h2>
+                            <p>{has_beach_preview ? '테스트 진행은 실제 저장과 별개예요.' : '이어서 진행할까요, 처음부터 시작할까요?'}</p>
                         </header>
                         <div className="title_phone__modal_actions">
-                        <button
-                            className="title_phone__modal_primary"
-                            type="button"
-                            {...choice_action(on_continue)}
-                        >
-                            이어하기
-                        </button>
+                        {has_save && (
+                            <button className="title_phone__modal_primary" type="button" {...choice_action(on_continue)}>
+                                이어하기
+                            </button>
+                        )}
+                        {has_beach_preview && (
+                            <button className="title_phone__modal_secondary" type="button" {...choice_action(on_continue_beach_preview)}>
+                                테스트 이어하기
+                            </button>
+                        )}
                         <button
                             className="title_phone__modal_secondary"
                             type="button"

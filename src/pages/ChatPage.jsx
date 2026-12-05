@@ -38,6 +38,13 @@ const image_map = Object.fromEntries(
     ])
 );
 
+const reaction_art = {
+    correct: 'reaction_heart.svg',
+    joke: 'reaction_laugh.svg',
+    wrong: 'reaction_sad.svg',
+    neutral: 'reaction_spark.svg'
+};
+
 const chat_image_dimensions = {
     'chat_wallpaper.png': [941, 1672],
     'day01_kingdom.png': [1448, 1086],
@@ -293,7 +300,15 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
     const [loaded_selfie_ids, set_loaded_selfie_ids] = useState(() => new Set());
 
     const scroll_ref = useRef(null);
-    const last_scrolled_message_ref = useRef(null);
+    const follow_latest_ref = useRef(true);
+    const last_scrolled_message_ref = useRef(initial_state_ref.current.messages.at(-1) ?? null);
+    const restored_messages_ref = useRef(null);
+
+    if (restored_messages_ref.current === null) {
+        restored_messages_ref.current = new Set(initial_state_ref.current.messages);
+    }
+
+    const restored_count = restored_messages_ref.current.size;
     const image_scroll_ref = useRef(null);
     const tiara_light_ref = useRef(null);
     const tiara_progress_ref = useRef(null);
@@ -337,6 +352,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
 
     const current_story = story_data[day] ?? [];
     const current_step = current_story[step];
+    const start_first_line = day === 1 && step === 0 && messages.length === 0 &&
+        current_step?.type === 'message' && !choice_pending;
 
     const day_progress = current_story.length > 0
         ? Math.min(step / current_story.length, 1)
@@ -415,12 +432,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         action();
     }, [clear_pending]);
 
-    const schedule_action = useCallback((action, delay) => {
+    const schedule_action = useCallback((action, delay, start_immediately = false) => {
         clear_pending();
 
         pending_action_ref.current = action;
 
-        if (chat_mode_preference === 'auto') {
+        if (start_immediately || chat_mode_preference === 'auto') {
             timer_ref.current = setTimeout(() => {
                 run_pending();
             }, delay);
@@ -532,7 +549,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     ],
                     step: previous.step + 1
                 }));
-            }, speed_options[message_speed]);
+            }, start_first_line ? 170 : speed_options[message_speed], start_first_line);
 
             return clear_pending;
         }
@@ -544,6 +561,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         reply_queue,
         message_speed,
         current_step,
+        start_first_line,
         is_day_complete,
         day_transition,
         is_dead,
@@ -559,53 +577,35 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         update_game
     ]);
 
-    useEffect(() => {
-        const container = scroll_ref.current;
-
-        if (!container || messages.length === 0) {
-            return;
-        }
-
-        const latest_message = messages[messages.length - 1];
-
-        if (last_scrolled_message_ref.current === latest_message.id) {
-            return;
-        }
-
-        last_scrolled_message_ref.current = latest_message.id;
-
-        if (latest_message.sender === 'image') {
-            const image_event = Array.from(
-                container.querySelectorAll('.chat_page__image_event')
-            ).at(-1);
-
-            if (image_event) {
-                const container_rect = container.getBoundingClientRect();
-                const image_rect = image_event.getBoundingClientRect();
-                const target_top = container.scrollTop + image_rect.top - container_rect.top;
-
-                image_scroll_ref.current = latest_message.id;
-                container.scrollTo({
-                    top: Math.max(0, target_top - 16),
-                    behavior: 'smooth'
-                });
-            }
-
-            return;
-        }
-
-        container.scrollTo({
-            top: container.scrollHeight,
-            behavior: 'smooth'
-        });
-    }, [messages]);
-
     useLayoutEffect(() => {
         const conversation = scroll_ref.current;
-        if (is_choice && !choice_pending && conversation) {
-            conversation.scrollTop = conversation.scrollHeight;
+        const latest_message = messages.at(-1);
+        if (!conversation || !latest_message || !follow_latest_ref.current) return;
+
+        const is_new = last_scrolled_message_ref.current !== latest_message;
+        last_scrolled_message_ref.current = latest_message;
+
+        if (is_new && latest_message.sender === 'image') {
+            const image_event = Array.from(conversation.querySelectorAll('.chat_page__image_event')).at(-1);
+            if (image_event) {
+                image_scroll_ref.current = latest_message.id;
+                const top = conversation.scrollTop + image_event.getBoundingClientRect().top - conversation.getBoundingClientRect().top;
+                conversation.scrollTo({ top: Math.max(0, top - 16), behavior: 'instant' });
+            }
+            return;
         }
-    }, [is_choice, choice_pending]);
+
+        if (latest_message.sender === 'image' && !is_choice && !is_day_complete) return;
+        const top = Math.max(0, conversation.scrollHeight - conversation.clientHeight);
+        if (Math.abs(conversation.scrollTop - top) > 1) {
+            conversation.scrollTo({ top, behavior: 'instant' });
+        }
+    }, [messages, restored_count, is_choice, choice_pending, choice_reaction_pending, is_day_complete]);
+
+    const record_chat_scroll = (event) => {
+        const conversation = event.currentTarget;
+        follow_latest_ref.current = conversation.scrollHeight - conversation.clientHeight - conversation.scrollTop <= 32;
+    };
 
     useEffect(() => {
         if (!reaction) {
@@ -623,20 +623,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         };
     }, [reaction]);
 
-    useEffect(() => {
-        if (is_day_complete && scroll_ref.current) {
-            scroll_ref.current.scrollTo({
-                top: scroll_ref.current.scrollHeight,
-                behavior: 'smooth'
-            });
-        }
-    }, [is_day_complete]);
-
     const handle_skip = () => {
         if (day_transition || is_day_complete || is_dead || paused || zoom_image || easter_open || show_profile || show_tiara_dialog || show_music_video || show_return_confirm) {
             return;
         }
 
+        follow_latest_ref.current = true;
         const now = Date.now();
         rapid_ref.current = [...rapid_ref.current.filter((time) => now - time < 1200), now];
         if (rapid_ref.current.length >= 7 && now - easter_time.current > 30000) {
@@ -650,16 +642,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         run_pending();
     };
 
-    const can_tap_advance = chat_mode_preference === 'manual' && (!is_choice || choice_pending) && !is_day_complete && !is_dead && !choice_reaction_pending && !day_transition;
-    useLayoutEffect(() => {
-        const conversation = scroll_ref.current;
-        if (!can_tap_advance || !conversation || messages.at(-1)?.sender === 'image') return;
-        const hint = conversation.querySelector('.chat_page__tap_hint');
-        if (!hint) return;
-        const remaining = conversation.scrollHeight - conversation.scrollTop - conversation.clientHeight;
-        if (remaining <= hint.offsetHeight + 32) conversation.scrollTop = conversation.scrollHeight;
-    }, [can_tap_advance]);
+    const restored_choice = restored_count > 0 &&
+        step === initial_state_ref.current.step &&
+        day === initial_state_ref.current.day &&
+        messages === initial_state_ref.current.messages;
 
+    const can_tap_advance = !start_first_line && chat_mode_preference === 'manual' && (!is_choice || choice_pending) && !is_day_complete && !is_dead && !choice_reaction_pending && !day_transition;
     const handle_message_tap = (event) => {
         if (event.target.closest('button, a, input, [role="button"]') || tap_moved_ref.current) return;
         handle_skip();
@@ -676,6 +664,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         }
 
         choice_locked_ref.current = true;
+        follow_latest_ref.current = true;
 
         const replies = Array.isArray(option.reply)
             ? option.reply
@@ -811,11 +800,13 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
     };
 
     const render_message = (message, history_day, message_index) => {
+        const restored = restored_messages_ref.current.has(message);
         if (message.sender === 'system') {
             return (
                 <div
                     className="chat_page__date"
-                    key={message.id}
+                    key={message.id ?? message_index}
+                    data-restored={restored || undefined}
                 >
                     {message.text}
                 </div>
@@ -826,7 +817,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             return (
                 <div
                     className="chat_page__narration"
-                    key={message.id}
+                    key={message.id ?? message_index}
+                    data-restored={restored || undefined}
                 >
                     {message.text}
                 </div>
@@ -838,7 +830,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                 <button
                     type="button"
                     className="chat_page__music_event"
-                    key={message.id}
+                    key={message.id ?? message_index}
+                    data-restored={restored || undefined}
                     aria-label={`${message.title || '백일몽'} 영상 재생 팝업 열기`}
                     onClick={(event) => toggle_music_video(true, event.currentTarget)}
                 >
@@ -867,7 +860,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             return (
                 <div
                     className="chat_page__image_event"
-                    key={message.id}
+                    key={message.id ?? message_index}
+                    data-restored={restored || undefined}
                 >
                     {image_url ? (
                         <button
@@ -898,7 +892,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         return (
             <div
                 className={`chat_page__message chat_page__message_${message.sender}`}
-                key={message.id}
+                key={message.id ?? message_index}
+                data-restored={restored || undefined}
             >
                 {message.sender === 'molala' && (
                     <div className="chat_page__message_avatar">
@@ -924,8 +919,8 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
     };
 
     return (
-        <section className="chat_page" style={{ position: 'relative' }}>
-            <header className="chat_page__header" {...surface_press_handlers}>
+        <section className="chat_page" data-restored-chat={restored_count > 0 || undefined} style={{ position: 'relative' }}>
+            <header className="chat_page__header">
                 <PhoneStatusBar date_label={`1월 ${day + 2}일 · DAY ${day}`} />
                 <div className="chat_page__header_main">
                 <div className="chat_page__avatar_reaction_wrap">
@@ -944,11 +939,15 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     </button>
                     {reaction && (
                         <div className="chat_page__profile_burst" data-kind={reaction.kind} key={reaction.id} aria-hidden="true">
-                            <span className="chat_page__burst_emoji">{reaction.emoji}</span>
-                            <i className="chat_page__burst_ray" />
-                            <i className="chat_page__burst_ray" />
-                            <i className="chat_page__burst_ray" />
-                            <i className="chat_page__burst_ray" />
+                            {['small', 'main', 'side'].map((size) => (
+                                <img
+                                    key={size}
+                                    className={`chat_page__burst_emoji chat_page__burst_emoji_${size}`}
+                                    src={image_map[reaction_art[reaction.kind] || reaction_art.neutral]}
+                                    alt=""
+                                    draggable={false}
+                                />
+                            ))}
                         </div>
                     )}
 
@@ -1020,6 +1019,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             <div
                 className={`chat_page__messages${is_choice && !choice_pending ? ' chat_page__messages_has_choices' : ''}`} 
                 ref={scroll_ref}
+                onScroll={record_chat_scroll}
                 tabIndex={can_tap_advance ? 0 : -1}
                 aria-label="대화 기록"
                 aria-describedby={can_tap_advance ? 'molala_tap_hint' : undefined}
@@ -1056,6 +1056,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     return render_message(message, history_day, index);
                 })}
 
+            </div>
                 {can_tap_advance && (
                     <button id="molala_tap_hint" className="chat_page__tap_hint" type="button" onClick={handle_skip}>
                         대화창을 터치해 계속
@@ -1065,11 +1066,10 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     </button>
                 )}
             </div>
-            </div>
 
             <footer className="chat_page__footer" {...surface_press_handlers}>
                 {is_choice && !choice_pending && (
-                    <div className="chat_page__choice_reveal">
+                    <div className="chat_page__choice_reveal" data-restored={restored_choice || undefined}>
                     <div className="chat_page__choices">
                         {current_step.options.map((option) => (
                             <button

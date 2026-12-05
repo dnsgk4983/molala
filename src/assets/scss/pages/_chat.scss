@@ -599,12 +599,10 @@
 @keyframes chat_message_in {
     from {
         opacity: 0;
-        transform: translateY(12px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -1813,13 +1811,14 @@
 
 // Coral messenger surfaces: shared palette for the conversation and reply composer.
 .chat_page {
-    --chat_ink: #412d3d;
+    --chat_ink: #35252f;
     --chat_muted: #705465;
     --chat_accent: #98486f;
     --chat_edge: #e9d8e3;
-    --chat_paper: #fffcfe;
-    --chat_cream: #f5dce9;
-    background: #f4e7ef;
+    --chat_paper: #fffdfc;
+    --chat_player: #ffffff;
+    // Frame-size wallpaper stays put as the choices open and close.
+    background: #f6e8ee url('../../images/chat_wallpaper.png') center / cover no-repeat;
 
     &__header,
     &__header_main,
@@ -1851,10 +1850,14 @@
         box-shadow: none;
     }
 
+    &__conversation {
+        background: transparent;
+    }
+
     &__messages {
-        @include vw(gap, 14);
+        gap: clamp(9px, 1.9cqw, 16px);
         @include vw(padding, 24);
-        background: #f6e8ee url('../../images/chat_wallpaper.png') center / cover no-repeat;
+        background: transparent;
         overflow-anchor: none;
     }
 
@@ -1871,10 +1874,10 @@
         @include vw(border-radius, 19);
         background: var(--chat_paper);
         color: var(--chat_ink);
-        border: 1px solid #57334b0d;
+        border: 1px solid #ead9df;
         box-shadow: 0 1px 2px #57334b0b;
-        line-height: 1.55;
-        font-size: calc(max(14px, #{fn.vw(24)}) * var(--molala_font_scale, 1));
+        line-height: 1.58;
+        font-size: calc(max(15px, #{fn.vw(24)}) * var(--molala_font_scale, 1));
     }
 
     &__message_molala &__bubble {
@@ -1883,8 +1886,9 @@
 
     &__message_player &__bubble {
         @include vw(border-bottom-right-radius, 7);
-        background: var(--chat_cream);
-        color: var(--chat_ink);
+        background: var(--chat_player);
+        color: #332129;
+        border-color: #d7a4b4;
     }
 
     &__narration {
@@ -1933,12 +1937,12 @@
         @include vw(border-radius, 16);
         background: #fffafd;
         color: var(--chat_ink);
-        border: 1px solid #ecd8e7;
-        box-shadow: 0 1px 2px #6c3d5d12;
+        border: 1px solid #dfbfce;
+        box-shadow: none;
         text-align: left;
         touch-action: manipulation;
         font-weight: 600;
-        font-size: calc(max(14px, #{fn.vw(24)}) * var(--molala_font_scale, 1));
+        font-size: calc(max(15px, #{fn.vw(24)}) * var(--molala_font_scale, 1));
         line-height: 1.5;
         transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 
@@ -1994,12 +1998,7 @@
 .chat_page__header_main button {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    transition: background-color 150ms ease, opacity 150ms ease;
 
-    &:is(:active, [data-pressed]) {
-        background-color: #ba789324;
-        opacity: 0.78;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2013,11 +2012,9 @@
 @keyframes coral_message_enter {
     from {
         opacity: 0;
-        transform: translateY(3px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 

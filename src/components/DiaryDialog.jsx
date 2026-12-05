@@ -51,10 +51,12 @@ export default function DiaryDialog({ day, text, on_close, on_continue }) {
                 </p>
                 <div className="ui_dialog_actions">
                     <button className="ui_button ui_button_primary chat_page__diary_next" type="button" onClick={on_continue}>
-                        <span>DAY {day + 1} 시작하기</span>
-                        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
-                            <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <span>
+                            DAY {day + 1} 시작하기
+                            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                                <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </span>
                     </button>
                 </div>
             </section>

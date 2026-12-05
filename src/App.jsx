@@ -34,6 +34,7 @@ function get_initial_page() {
 function App() {
     const [current_page, set_current_page] = useState(get_initial_page);
     const [preferences, set_preferences] = useState(load_preferences);
+    const [beach_preview, set_beach_preview] = useState(null);
     const [preview_revision, set_preview_revision] = useState(0);
     const [settings_open, set_settings_open] = useState(false);
     const [has_save, set_has_save] = useState(() => load_game() !== null);
@@ -105,9 +106,25 @@ function App() {
         set_current_page(PAGE.PROLOGUE);
     };
 
+    const set_bgm_volume = useCallback((volume) => {
+        if (bgm_ref.current) {
+            bgm_ref.current.volume = volume / 100;
+        }
+    }, []);
+
+    useEffect(() => {
+        set_bgm_volume(preferences.bgm_volume);
+    }, [preferences.bgm_volume, active_bgm_source, set_bgm_volume]);
+
+    const close_settings = () => {
+        set_bgm_volume(preferences.bgm_volume);
+        set_settings_open(false);
+    };
+
     const handle_settings_confirm = (next_preferences) => {
         save_preferences(next_preferences);
-        if (current_page === PAGE.CHAT) {
+        set_bgm_volume(next_preferences.bgm_volume);
+        if (current_page === PAGE.CHAT || current_page === PAGE.BEACH) {
             set_bgm_playing(next_preferences.bgm_enabled);
         }
         set_preferences(next_preferences);
@@ -145,9 +162,12 @@ function App() {
         set_current_page(PAGE.PROLOGUE);
     };
 
-    const handle_return_title = () => {
+    const handle_return_title = (options) => {
         set_bgm_playing(false);
         music_video_open_ref.current = false;
+        if (options?.keep_beach_preview && is_preview()) {
+            set_beach_preview(load_game());
+        }
         stop_preview();
         set_has_save(load_game() !== null);
         set_settings_open(false);
@@ -182,7 +202,17 @@ function App() {
         set_current_page(PAGE.TITLE);
     };
 
+    const resume_beach_preview = () => {
+        if (!beach_preview) return;
+        start_preview(beach_preview);
+        set_beach_preview(null);
+        set_bgm_playing(preferences.bgm_enabled);
+        set_preview_revision((previous) => previous + 1);
+        set_current_page(PAGE.BEACH);
+    };
+
     const handle_preview = (target) => {
+        set_beach_preview(null);
         set_bgm_playing(preferences.bgm_enabled);
         const day = target.startsWith('day_') ? Number(target.slice(4)) : 1;
         const diary = target === 'diary';
@@ -221,6 +251,8 @@ function App() {
                             on_unlock_new={() => set_bgm_playing(preferences.bgm_enabled)}
                             on_continue={continue_game}
                             has_save={has_save}
+                            has_beach_preview={Boolean(beach_preview)}
+                            on_continue_beach_preview={resume_beach_preview}
                             on_settings={() => set_settings_open(true)}
                             on_gallery={() => set_current_page(PAGE.GALLERY)}
                         />
@@ -242,7 +274,8 @@ function App() {
                                 initial_preferences={preferences}
                                 on_preview={handle_preview}
                                 on_confirm={handle_settings_confirm}
-                                on_back={() => set_settings_open(false)}
+                                on_back={close_settings}
+                                on_preview_volume={set_bgm_volume}
                             />
                         )}
                     </>
@@ -273,7 +306,8 @@ function App() {
                                 initial_preferences={preferences}
                                 on_preview={handle_preview}
                                 on_confirm={handle_settings_confirm}
-                                on_back={() => set_settings_open(false)}
+                                on_back={close_settings}
+                                on_preview_volume={set_bgm_volume}
                                 on_return_title={handle_return_title}
                             />
                         )}
@@ -285,6 +319,12 @@ function App() {
                     <BeachScenePage
                         on_complete={handle_beach_complete}
                         on_return_title={handle_return_title}
+                        settings_open={settings_open}
+                        on_open_settings={() => set_settings_open(true)}
+                        on_close_settings={close_settings}
+                        on_confirm_settings={handle_settings_confirm}
+                        on_preview_volume={set_bgm_volume}
+                        preferences={preferences}
                     />
                 );
 

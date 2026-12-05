@@ -68,17 +68,17 @@ export default function ProloguePage({ on_complete }) {
                             key={line}
                         >{line}</p>
                     ))}
-                    <div className="prologue_page__actions">
-                        <button
-                            className="prologue_page__read_complete"
-                            type="button"
-                            disabled={!read_ready || thought_count > 0}
-                            onClick={() => {
-                                thought_time.current = performance.now();
-                                set_thought_count(1);
-                            }}>메모 읽기 완료</button>
-                    </div>
                 </div>
+                <footer className="prologue_page__actions">
+                    <button
+                        className="prologue_page__read_complete"
+                        type="button"
+                        disabled={!read_ready || thought_count > 0}
+                        onClick={() => {
+                            thought_time.current = performance.now();
+                            set_thought_count(1);
+                        }}>메모 읽기 완료</button>
+                </footer>
             </div>
             {thought_count > 0 && !notification_visible && (
                 <div

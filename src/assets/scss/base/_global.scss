@@ -23,9 +23,8 @@ body {
 
 #root {
     position: relative;
-    container-type: size;
-    width: min(100%, calc(var(--molala_viewport_height, 100vh) * 0.5625), 800px);
-    height: min(177.777778vw, var(--molala_viewport_height, 100vh), 1422.222px);
+    width: min(100vw, 56.25vh, 800px);
+    height: min(177.777778vw, 100vh, 1422.222px);
     aspect-ratio: 9 / 16;
     margin: 0 auto;
     overflow: hidden;
@@ -35,5 +34,10 @@ body {
 @supports (height: 100dvh) {
     :root {
         --molala_viewport_height: 100dvh;
+    }
+
+    #root {
+        width: min(100vw, 56.25dvh, 800px);
+        height: min(177.777778vw, 100dvh, 1422.222px);
     }
 }
