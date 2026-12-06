@@ -241,7 +241,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             set_easter_open(false);
         }
     };
-    const [dismissed_diary_day, set_dismissed_diary_day] = useState(null);
+    const [opened_diary_day, set_opened_diary_day] = useState(null);
     const [show_profile, set_show_profile] = useState(false);
     const [profile_closing, set_profile_closing] = useState(false);
     const profile_close_timer = useRef(null);
@@ -408,6 +408,23 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
 
     const is_dead = (game_state.wrong_count || 0) >= 3;
     const is_choice = current_step?.type === 'choice';
+    const restored_choice = restored_count > 0 &&
+        step === initial_state_ref.current.step &&
+        day === initial_state_ref.current.day &&
+        messages === initial_state_ref.current.messages;
+    const [ready_choice_messages, set_ready_choice_messages] = useState(null);
+    const choices_visible = is_choice && !choice_pending &&
+        (restored_choice || ready_choice_messages === messages);
+
+    useEffect(() => {
+        if (!is_choice || choice_pending || restored_choice) {
+            return;
+        }
+
+        const timer = window.setTimeout(() => set_ready_choice_messages(messages), 500);
+
+        return () => window.clearTimeout(timer);
+    }, [day, step, is_choice, choice_pending, restored_choice, messages]);
     const is_day_complete = !current_step && !choice_pending;
     const is_game_complete = is_day_complete && day === last_day;
     const completed_days = Math.max(0, day - Number(!is_day_complete || is_dead));
@@ -600,7 +617,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         if (Math.abs(conversation.scrollTop - top) > 1) {
             conversation.scrollTo({ top, behavior: 'instant' });
         }
-    }, [messages, restored_count, is_choice, choice_pending, choice_reaction_pending, is_day_complete]);
+    }, [messages, restored_count, is_choice, choice_pending, choice_reaction_pending, is_day_complete, choices_visible]);
 
     const record_chat_scroll = (event) => {
         const conversation = event.currentTarget;
@@ -642,11 +659,6 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         run_pending();
     };
 
-    const restored_choice = restored_count > 0 &&
-        step === initial_state_ref.current.step &&
-        day === initial_state_ref.current.day &&
-        messages === initial_state_ref.current.messages;
-
     const can_tap_advance = !start_first_line && chat_mode_preference === 'manual' && (!is_choice || choice_pending) && !is_day_complete && !is_dead && !choice_reaction_pending && !day_transition;
     const handle_message_tap = (event) => {
         if (event.target.closest('button, a, input, [role="button"]') || tap_moved_ref.current) return;
@@ -657,8 +669,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         if (
             day_transition ||
             choice_locked_ref.current ||
-            !is_choice ||
-            choice_pending
+            !choices_visible
         ) {
             return;
         }
@@ -733,11 +744,11 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
     };
 
     const can_show_diary = is_day_complete && !is_game_complete && !is_dead && !day_transition;
-    const diary_open = can_show_diary && dismissed_diary_day !== day && !paused && !show_profile &&
+    const diary_open = can_show_diary && opened_diary_day === day && !paused && !show_profile &&
         !zoom_image && !easter_open && !show_tiara_dialog && !show_music_video && !show_return_confirm;
 
     const handle_next_day = () => {
-        if (transition_timer_ref.current.length || day_transition || !is_day_complete || is_game_complete) {
+        if (!diary_open || transition_timer_ref.current.length || day_transition || !is_day_complete || is_game_complete) {
             return;
         }
 
@@ -1017,7 +1028,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             <div className="chat_page__conversation">
 
             <div
-                className={`chat_page__messages${is_choice && !choice_pending ? ' chat_page__messages_has_choices' : ''}`} 
+                className={`chat_page__messages${choices_visible ? ' chat_page__messages_has_choices' : ''}`}
                 ref={scroll_ref}
                 onScroll={record_chat_scroll}
                 tabIndex={can_tap_advance ? 0 : -1}
@@ -1068,7 +1079,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             </div>
 
             <footer className="chat_page__footer" {...surface_press_handlers}>
-                {is_choice && !choice_pending && (
+                {choices_visible && (
                     <div className="chat_page__choice_reveal" data-restored={restored_choice || undefined}>
                     <div className="chat_page__choices">
                         {current_step.options.map((option) => (
@@ -1088,13 +1099,13 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     </div>
                 )}
 
-                {can_show_diary && dismissed_diary_day === day && (
+                {can_show_diary && !diary_open && (
                     <button
                         className="chat_page__choice chat_page__next_day_button"
                         type="button"
-                        onClick={() => set_dismissed_diary_day(null)}
+                        onClick={() => set_opened_diary_day(day)}
                     >
-                        오늘의 일기 다시 보기
+                        오늘의 일기 보기
                     </button>
                 )}
 
@@ -1120,7 +1131,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     key={day}
                     day={day}
                     text={diaries[day] || ''}
-                    on_close={() => set_dismissed_diary_day(day)}
+                    on_close={() => set_opened_diary_day(null)}
                     on_continue={handle_next_day}
                 />
             )}

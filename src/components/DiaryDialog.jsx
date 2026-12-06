@@ -4,6 +4,7 @@ import DialogClose from './DialogClose.jsx';
 export default function DiaryDialog({ day, text, on_close, on_continue }) {
     const [visible_count, set_visible_count] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? Array.from(text).length : 0);
     const characters = Array.from(text);
+    const fully_revealed = visible_count >= characters.length;
 
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -50,7 +51,7 @@ export default function DiaryDialog({ day, text, on_close, on_continue }) {
                     <span className="chat_page__diary_unrevealed">{characters.slice(visible_count).join('')}</span>
                 </p>
                 <div className="ui_dialog_actions">
-                    <button className="ui_button ui_button_primary chat_page__diary_next" type="button" onClick={on_continue}>
+                    <button className="ui_button ui_button_primary chat_page__diary_next" type="button" disabled={!fully_revealed} onClick={on_continue}>
                         <span>
                             DAY {day + 1} 시작하기
                             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
