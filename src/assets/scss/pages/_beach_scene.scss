@@ -1,4 +1,5 @@
 @use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as fn;
 
 .beach_scene {
     position: relative;
@@ -125,7 +126,7 @@
     }
 
     &__line {
-        @include vw(font-size, 27px);
+        font-size: calc(#{fn.vw(27)} * var(--molala_font_scale, 1));
         line-height: 1.55;
         font-weight: 600;
         word-break: keep-all;
@@ -153,7 +154,7 @@
             border: 1px solid #d9a2c2;
             background: #fffafc;
             color: #713f60;
-            @include vw(font-size, 23px);
+            font-size: calc(#{fn.vw(23)} * var(--molala_font_scale, 1));
             font-weight: 700;
             word-break: keep-all;
             cursor: pointer;
@@ -167,7 +168,7 @@
     }
 
     &__name_label {
-        @include vw(font-size, 22px);
+        font-size: calc(#{fn.vw(22)} * var(--molala_font_scale, 1));
         font-weight: 700;
         color: #713f60;
     }
@@ -181,7 +182,7 @@
         border: 1px solid #d9a2c2;
         background: #ffffff;
         color: #713f60;
-        @include vw(font-size, 24px);
+        font-size: calc(#{fn.vw(24)} * var(--molala_font_scale, 1));
         font-family: inherit;
         outline: none;
         transition: border-color 220ms ease, box-shadow 220ms ease;
@@ -198,7 +199,7 @@
     &__name_error {
         margin: 0;
         color: #a83d5f;
-        @include vw(font-size, 18px);
+        font-size: calc(#{fn.vw(18)} * var(--molala_font_scale, 1));
     }
 
     &__finish {
@@ -209,7 +210,7 @@
         border: 0;
         background: #b25c8d;
         color: white;
-        @include vw(font-size, 25px);
+        font-size: calc(#{fn.vw(25)} * var(--molala_font_scale, 1));
         font-weight: 800;
         cursor: pointer;
         transition: transform 200ms ease, background-color 200ms ease;
@@ -265,7 +266,7 @@
 .beach_scene {
     &__name_help {
         margin: 0;
-        @include vw(font-size, 18px);
+        font-size: calc(#{fn.vw(18)} * var(--molala_font_scale, 1));
         color: #754760;
         text-align: center;
     }

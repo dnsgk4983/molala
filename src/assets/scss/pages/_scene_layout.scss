@@ -78,13 +78,13 @@
     &__speaker {
         display: block;
         margin-bottom: 4px;
-        font-size: max(12px, 2.65cqw);
+        font-size: calc(max(12px, 2.65cqw) * var(--molala_font_scale, 1));
         font-weight: 800;
         color: #8d3e69;
     }
 
     &__line {
-        font-size: clamp(14px, 3.5cqw, 24px);
+        font-size: calc(clamp(14px, 3.5cqw, 24px) * var(--molala_font_scale, 1));
         color: #4b2842;
     }
 
