@@ -20,6 +20,7 @@ const max_affection = Object.values(story_data).reduce((total, events) => {
     }, 0);
 }, 0);
 import { load_game, save_game } from '../utils/save_game.js';
+import { remember_chat_photos } from '../utils/unlocks.js';
 import { load_preferences, speed_options } from '../utils/preferences.js';
 
 const image_modules = import.meta.glob(
@@ -339,6 +340,10 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         reply_queue,
         choice_pending
     } = game_state;
+
+    useEffect(() => {
+        remember_chat_photos(messages);
+    }, [messages]);
 
     const selfie_message_index = messages.findIndex((message) => (
         message.sender === 'image' && message.image === 'day03_selfie.png'

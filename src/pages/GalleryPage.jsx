@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import { gallery_photos } from '../data/gallery_photos.js';
 import { get_unlocks } from '../utils/unlocks.js';
 
 const images = import.meta.glob('../assets/images/**/*.{png,jpg,jpeg,webp}', {
@@ -25,7 +27,30 @@ function SealedPhoto() {
 }
 
 export default function GalleryPage({ on_back }) {
+    const [zoomed_photo, set_zoomed_photo] = useState(null);
+    const dialog_ref = useRef(null);
+    const trigger_ref = useRef(null);
     const unlocked = get_unlocks();
+    const received_photos = gallery_photos.filter((photo) => (
+        unlocked.illustrations.includes(photo.image) && image_map[photo.image]
+    ));
+
+    useEffect(() => {
+        if (zoomed_photo && dialog_ref.current && !dialog_ref.current.open) {
+            dialog_ref.current.showModal();
+        }
+    }, [zoomed_photo]);
+
+    const open_photo = (event, photo) => {
+        trigger_ref.current = event.currentTarget;
+        set_zoomed_photo(photo);
+    };
+
+    const clear_photo = () => {
+        set_zoomed_photo(null);
+        trigger_ref.current?.focus({ preventScroll: true });
+    };
+
     const collected = endings.filter((ending) => unlocked.endings.includes(ending.type)).length;
 
     return (
@@ -43,24 +68,74 @@ export default function GalleryPage({ on_back }) {
                 <p>이야기의 끝에서 만난 추억을 모아보세요.</p>
             </div>
 
-            <div className="gallery_page__grid">
-                {endings.map((ending) => {
-                    const available = unlocked.endings.includes(ending.type);
-                    return (
-                        <article key={ending.type} className="gallery_page__item" data-locked={!available}>
-                            <div className="gallery_page__photo">
-                                {available && image_map[ending.image] ? <img src={image_map[ending.image]} alt={ending.title} /> : <SealedPhoto />}
-                            </div>
-                            <div className="gallery_page__caption">
-                                <div>
-                                    <strong>{available ? ending.title : ending.label}</strong>
-                                    <small>{available ? '해금 완료' : '아직 잠겨 있어요'}</small>
+            <section className="gallery_page__album" aria-labelledby="gallery_chat_photos">
+                <h2 id="gallery_chat_photos">채팅 사진 <span>{received_photos.length}</span></h2>
+                {received_photos.length ? (
+                    <div className="gallery_page__grid">
+                        {received_photos.map((photo) => (
+                            <article key={photo.image} className="gallery_page__item">
+                                <button
+                                    type="button"
+                                    className="gallery_page__photo gallery_page__photo_button"
+                                    aria-label={`${photo.title} 확대`}
+                                    onClick={(event) => open_photo(event, photo)}
+                                >
+                                    <img src={image_map[photo.image]} alt="" loading="lazy" />
+                                </button>
+                                <div className="gallery_page__caption">
+                                    <strong>{photo.title}</strong>
+                                    <small>DAY {photo.day}</small>
                                 </div>
-                            </div>
-                        </article>
-                    );
-                })}
-            </div>
+                            </article>
+                        ))}
+                    </div>
+                ) : (
+                    <p className="gallery_page__empty">채팅에서 받은 사진이 여기에 모여요.</p>
+                )}
+            </section>
+
+            <section className="gallery_page__album" aria-labelledby="gallery_endings">
+                <h2 id="gallery_endings">엔딩 추억</h2>
+                <div className="gallery_page__grid">
+                    {endings.map((ending) => {
+                        const available = unlocked.endings.includes(ending.type);
+                        return (
+                            <article key={ending.type} className="gallery_page__item" data-locked={!available}>
+                                <div className="gallery_page__photo">
+                                    {available && image_map[ending.image] ? <img src={image_map[ending.image]} alt={ending.title} /> : <SealedPhoto />}
+                                </div>
+                                <div className="gallery_page__caption">
+                                    <div>
+                                        <strong>{available ? ending.title : ending.label}</strong>
+                                        <small>{available ? '해금 완료' : '아직 잠겨 있어요'}</small>
+                                    </div>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
+            </section>
+
+            {zoomed_photo && (
+                <dialog
+                    ref={dialog_ref}
+                    className="molala_image_viewer"
+                    aria-label={zoomed_photo.title}
+                    onClose={clear_photo}
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) {
+                            event.currentTarget.close();
+                        }
+                    }}
+                >
+                    <button type="button" aria-label="닫기" onClick={() => dialog_ref.current?.close()}>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                        </svg>
+                    </button>
+                    <img src={image_map[zoomed_photo.image]} alt={zoomed_photo.title} draggable="false" />
+                </dialog>
+            )}
 
             <footer className="gallery_page__footnote">
                 <p>{unlocked.cookie_unlocked ? '특별 후일담 해금 완료' : '특별 후일담은 이야기를 더 진행하면 열려요.'}</p>

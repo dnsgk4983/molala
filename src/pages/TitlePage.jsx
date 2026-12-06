@@ -1,6 +1,7 @@
 import ResultShareDialog from '../components/ResultShareDialog.jsx';
 import DialogClose from '../components/DialogClose.jsx';
-import { get_unlocks } from '../utils/unlocks.js';
+import { gallery_photos } from '../data/gallery_photos.js';
+import { get_unlocks, remember_chat_photos } from '../utils/unlocks.js';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import title_text from '../assets/images/title_text.png';
@@ -66,7 +67,13 @@ function TitlePage({
     const [is_dragging, set_is_dragging] = useState(false);
     const [track_progress, set_track_progress] = useState(0);
     const [pressed_utility, set_pressed_utility] = useState(null);
-    const ending_seen = get_unlocks().endings.some((ending) => ending === 'normal' || ending === 'true');
+    const unlocks = get_unlocks();
+    const ending_seen = unlocks.endings.some((ending) => ending === 'normal' || ending === 'true');
+    const gallery_available = ending_seen || gallery_photos.some((photo) => unlocks.illustrations.includes(photo.image));
+
+    useEffect(() => {
+        remember_chat_photos();
+    }, []);
 
     useEffect(() => {
         if (choice_open) {
@@ -247,8 +254,8 @@ function TitlePage({
                                 className="title_phone__utilities"
                                 role="group"
                                 aria-label="엔딩 보너스"
-                                aria-describedby={!ending_seen ? 'title_unlock_hint' : undefined}
-                                data-locked={!ending_seen || undefined}
+                                aria-describedby={!gallery_available ? 'title_unlock_hint' : undefined}
+                                data-locked={!gallery_available || undefined}
                                 data-pressed={pressed_utility}
                                 onPointerDown={(event) => {
                                     if (event.button === 0) {
@@ -261,14 +268,14 @@ function TitlePage({
                                 onLostPointerCapture={() => set_pressed_utility(null)}
                             >
 
-                                <button type="button" data-utility="gallery" disabled={!ending_seen} onClick={on_gallery}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>갤러리</span></button>
+                                <button type="button" data-utility="gallery" disabled={!gallery_available} onClick={on_gallery}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>갤러리</span></button>
                                 <button type="button" data-utility="results" disabled={!ending_seen} onClick={() => set_results_open(true)}>
                                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h3"/></svg>
                                     <span>친구 결과</span>
                                 </button>
                             </div>
-                            <p id="title_unlock_hint" className="title_phone__unlock_hint" data-unlocked={ending_seen || undefined}>
-                                엔딩을 보면 열려요
+                            <p id="title_unlock_hint" className="title_phone__unlock_hint" data-unlocked={gallery_available || undefined}>
+                                채팅 사진을 받거나 엔딩을 보면 열려요
                             </p>
                             <span className="title_phone__home_indicator" aria-hidden="true" />
                         </div>
