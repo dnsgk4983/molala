@@ -56,23 +56,22 @@
 .beach_scene {
     &__dialogue {
         min-height: 0;
-        max-height: 58%;
+
+        &:not(:has(> .beach_scene__dialogue_button)) {
+            max-height: 58%;
+        }
     }
 
     &__dialogue_button {
-        height: clamp(88px, 15cqh, 142px);
+        min-height: clamp(94px, 16cqh, 148px);
         gap: 4px;
         padding: clamp(10px, 2.2cqw, 20px);
-        min-height: 0;
-        max-height: 50cqh;
         cursor: pointer;
     }
 
     &__reading {
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior-y: contain;
+        flex: 0 0 auto;
+        min-inline-size: 0;
         @include vw(padding, 6);
     }
 
