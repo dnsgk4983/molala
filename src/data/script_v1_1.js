@@ -1832,7 +1832,7 @@ export const script_v11 = {
                                 "text": "인물들 서사까지 잘 풀어주면 진짜 맛있지."
                             }
                         ],
-                        "affection": 5,
+                        "affection": 4,
                         "choice_kind": "correct"
                     }
                 ]
@@ -1906,7 +1906,7 @@ export const script_v11 = {
                                 "text": "역시 내 취향을 잘 아는구만."
                             }
                         ],
-                        "affection": 5,
+                        "affection": 4,
                         "choice_kind": "correct"
                     },
                     {
@@ -1973,7 +1973,7 @@ export const script_v11 = {
                                 "text": "그렇게 적절한 타이밍에 보내주면 아주 좋아요."
                             }
                         ],
-                        "affection": 5,
+                        "affection": 4,
                         "choice_kind": "correct"
                     },
                     {
@@ -2077,7 +2077,7 @@ export const script_v11 = {
                                 "text": "제3조 기억 안 나냐고!!"
                             }
                         ],
-                        "affection": 0,
+                        "affection": 1,
                         "choice_kind": "neutral"
                     },
                     {
@@ -2092,7 +2092,7 @@ export const script_v11 = {
                                 "text": "귀엽다고 놀리지 말라니까 더 귀엽다고 하는 거야?!"
                             }
                         ],
-                        "affection": 0,
+                        "affection": 2,
                         "choice_kind": "neutral"
                     },
                     {
@@ -2115,7 +2115,7 @@ export const script_v11 = {
                                 "text": "누가 조사받는 사람이 조사관을 놀려!!"
                             }
                         ],
-                        "affection": 0,
+                        "affection": 3,
                         "choice_kind": "neutral"
                     }
                 ]
@@ -2913,7 +2913,7 @@ export const script_v11 = {
                                 "text": "끼야아아악!!!!"
                             }
                         ],
-                        "affection": 3,
+                        "affection": 2,
                         "choice_kind": "joke"
                     },
                     {
@@ -2936,7 +2936,7 @@ export const script_v11 = {
                                 "text": "아 부르고 싶은 노래 생각하니까 또 신나네."
                             }
                         ],
-                        "affection": 5,
+                        "affection": 4,
                         "choice_kind": "correct"
                     },
                     {
@@ -3073,7 +3073,7 @@ export const script_v11 = {
                                 "text": "듣는 사람마다 떠오르는 추억도 다를 것 같아."
                             }
                         ],
-                        "affection": 0,
+                        "affection": 1,
                         "choice_kind": "neutral"
                     },
                     {
@@ -3092,7 +3092,7 @@ export const script_v11 = {
                                 "text": "그렇게 생각하면서 다시 들으면 좀 다르게 들릴 수도 있겠다."
                             }
                         ],
-                        "affection": 0,
+                        "affection": 1,
                         "choice_kind": "neutral"
                     },
                     {
@@ -3111,7 +3111,7 @@ export const script_v11 = {
                                 "text": "어떤 대답이 돌아올지는 모르잖아."
                             }
                         ],
-                        "affection": 0,
+                        "affection": 2,
                         "choice_kind": "neutral"
                     }
                 ]
@@ -3285,7 +3285,7 @@ export const script_v11 = {
                                 "text": "공주절만큼은 내가 더 많이 해주고 싶어."
                             }
                         ],
-                        "affection": 5,
+                        "affection": 4,
                         "choice_kind": "correct"
                     },
                     {
@@ -3312,7 +3312,7 @@ export const script_v11 = {
                                 "text": "아 조사 다시 해!!!!"
                             }
                         ],
-                        "affection": 3,
+                        "affection": 2,
                         "choice_kind": "joke"
                     },
                     {
