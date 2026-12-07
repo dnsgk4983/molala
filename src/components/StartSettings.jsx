@@ -183,6 +183,7 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                             max="100"
                             step="1"
                             value={bgm_volume}
+                            style={{ '--settings_range_position': `${bgm_volume}%` }}
                             aria-valuetext={`${bgm_volume}%`}
                             onChange={(event) => {
                                 const volume = event.currentTarget.valueAsNumber;

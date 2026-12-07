@@ -78,9 +78,83 @@
     }
 
     .start_settings__volume input[type="range"] {
-        appearance: auto;
-        color-scheme: light;
-        accent-color: var(--settings_emphasis);
+        --settings_range_fill: #ff6f7d;
+        --settings_range_track: #ffe5df;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        touch-action: pan-y;
+
+        &::-webkit-slider-runnable-track {
+            height: 5px;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--settings_range_fill) 0 var(--settings_range_position, 0%), var(--settings_range_track) var(--settings_range_position, 0%) 100%);
+        }
+
+        &::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            margin-top: -5px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--settings_range_fill);
+            transition: background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        &::-moz-range-track {
+            height: 5px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--settings_range_track);
+        }
+
+        &::-moz-range-progress {
+            height: 5px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--settings_range_fill);
+        }
+
+        &::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--settings_range_fill);
+            transition: background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        &:active::-webkit-slider-thumb {
+            background-color: var(--settings_accent);
+        }
+
+        &:active::-moz-range-thumb {
+            background-color: var(--settings_accent);
+        }
+
+        &:focus-visible::-webkit-slider-thumb {
+            box-shadow: 0 0 0 2px var(--settings_surface), 0 0 0 4px var(--settings_muted);
+        }
+
+        &:focus-visible::-moz-range-thumb {
+            box-shadow: 0 0 0 2px var(--settings_surface), 0 0 0 4px var(--settings_muted);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &::-webkit-slider-thumb {
+                transition: none;
+            }
+
+            &::-moz-range-thumb {
+                transition: none;
+            }
+        }
     }
 
     :is(.start_settings__actions, .start_settings__return_actions) .start_settings__confirm.ui_button_primary {

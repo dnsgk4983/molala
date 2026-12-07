@@ -1,0 +1,116 @@
+// One coral language for the actual action roles. This stylesheet intentionally
+// does not target interactive art, plain buttons, slide handles, or form inputs.
+#root {
+    --molala_action_ink: #3a2e39;
+    --molala_action_muted: #7a4a55;
+    --molala_action_primary: #c94455;
+    --molala_action_hover: #b53748;
+    --molala_action_press: #a53040;
+    --molala_action_danger: #a83144;
+    --molala_action_danger_hover: #8c293b;
+    --molala_action_surface: #fff5f4;
+    --molala_action_white: #ffffff;
+    --molala_action_edge: #ffb3b8;
+    --molala_action_peach: #ffd9d6;
+    --molala_action_soft: #ffedeb;
+
+    :is(.ui_dialog_panel, .title_phone__modal) {
+        background-color: var(--molala_action_surface);
+        color: var(--molala_action_ink);
+        border-color: var(--molala_action_edge);
+
+        > :is(h1, h2, strong) {
+            color: var(--molala_action_ink);
+        }
+
+        > p,
+        .title_phone__modal_copy p {
+            color: var(--molala_action_muted);
+        }
+    }
+
+    .title_phone__modal_copy h2 {
+        color: var(--molala_action_ink);
+    }
+
+    :is(button.ui_button_primary, .title_phone__modal .title_phone__modal_primary, .ending_page__button.ending_page__button_primary, .beach_scene .beach_scene__finish, .cookie_story__finish_button, .prologue_page__read_complete, .chat_page__footer .chat_page__choice:is(.chat_page__next_day_button, .chat_page__ending_button), .start_settings .start_settings__actions .start_settings__confirm.ui_button_primary) {
+        color: var(--molala_action_white);
+        background: var(--molala_action_primary);
+        border-color: var(--molala_action_primary);
+
+        &:not(:disabled):active {
+            color: var(--molala_action_white);
+            background: var(--molala_action_press);
+            border-color: var(--molala_action_press);
+        }
+
+        &:disabled {
+            color: var(--molala_action_muted);
+            background: var(--molala_action_soft);
+            border-color: var(--molala_action_edge);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:not(:active, :disabled):hover {
+                color: var(--molala_action_white);
+                background: var(--molala_action_hover);
+                border-color: var(--molala_action_hover);
+            }
+        }
+    }
+
+    :is(.ui_dialog_panel button.ui_button:not(.ui_button_primary, .ui_button_text), .title_phone__modal .title_phone__modal_secondary, .ending_page__button:not(.ending_page__button_primary), .start_settings :is(.start_settings__back, .start_settings__return_title).ui_button) {
+        color: var(--molala_action_ink);
+        background: var(--molala_action_white);
+        border-color: var(--molala_action_edge);
+
+        &:not(:disabled):active {
+            background: var(--molala_action_peach);
+            color: var(--molala_action_ink);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:not(:active, :disabled):hover {
+                background: var(--molala_action_soft);
+                color: var(--molala_action_ink);
+            }
+        }
+    }
+
+    :is(.ui_dialog_panel button.ui_button_text, .title_phone__modal .title_phone__modal_cancel, .gallery_page__header button, .messenger_profile__chat) {
+        color: var(--molala_action_muted);
+        background-color: transparent;
+
+        &:not(:disabled):active {
+            color: var(--molala_action_ink);
+            background-color: var(--molala_action_peach);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:not(:active, :disabled):hover {
+                color: var(--molala_action_ink);
+                background-color: var(--molala_action_soft);
+            }
+        }
+    }
+
+    :is(.beach_scene__home_confirm, .chat_page__return_dialog, .start_settings .start_settings__return_actions) button.ui_button_primary {
+        color: var(--molala_action_white);
+        background: var(--molala_action_danger);
+        border-color: var(--molala_action_danger);
+
+        &:not(:disabled):is(:hover, :active) {
+            color: var(--molala_action_white);
+            background: var(--molala_action_danger_hover);
+            border-color: var(--molala_action_danger_hover);
+        }
+    }
+
+    :is(.ui_dialog_panel > .ui_dialog_close, .title_phone__modal > .ui_dialog_close) {
+        color: var(--molala_action_primary);
+    }
+
+    .chat_page__footer .chat_page__choice:is(.chat_page__next_day_button, .chat_page__ending_button) svg {
+        color: currentColor;
+    }
+}
