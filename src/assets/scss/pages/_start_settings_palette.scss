@@ -1,85 +1,124 @@
-@use '../abstracts/molala_palette' as molala;
+// Colors sampled directly from the supplied settings reference.
+#root .start_settings {
+    --settings_ink: #3a2e39;
+    --settings_muted: #7a4a55;
+    --settings_accent: #e04e5e;
+    --settings_surface: #fff5f4;
+    --settings_paper: #ffffff;
+    --settings_preview: #ffefec;
+    --settings_track: #ffe5df;
+    --settings_primary: #c94455;
+    --settings_hover: #ffd9d6;
+    --settings_edge: #ffb3b8;
+    --settings_emphasis: #ff6f7d;
 
-// Voice and layout are unchanged. Palette overrides are scoped to game settings.
-.start_settings {
-    --settings_ink: #{molala.$ink};
-    --settings_muted: #{molala.$muted};
-    --settings_rose: #{molala.$accent};
-    --settings_rose_hover: #6c304f;
-    --settings_border: #b66d91;
-    --settings_surface: #{molala.$surface};
-    --settings_choice: #efd0e1;
-    --settings_white: #{molala.$paper};
-
-    .start_settings__panel.ui_dialog_panel {
+    :is(.start_settings__panel, .start_settings__return_panel).ui_dialog_panel {
         color: var(--settings_ink);
         background: var(--settings_surface);
-        border-color: molala.$edge;
-        scrollbar-color: molala.$medium transparent;
+        border-color: var(--settings_hover);
+        scrollbar-color: var(--settings_edge) transparent;
     }
 
     .start_settings__panel::before {
-        background-color: molala.$medium;
+        background-color: var(--settings_edge);
     }
 
-    .start_settings__panel > .ui_dialog_close,
-    .start_settings__panel h1 {
+    :is(.start_settings__panel h1, .start_settings__return_panel h2) {
         color: var(--settings_ink);
     }
 
-    .start_settings__eyebrow,
+    .start_settings__panel > .ui_dialog_close {
+        color: var(--settings_ink);
+    }
+
+    .start_settings__panel > .ui_dialog_close:is(:hover, :active) {
+        background-color: var(--settings_hover);
+        color: var(--settings_ink);
+    }
+
+    :is(.start_settings__eyebrow, .start_settings__description, .start_settings__group legend, .start_settings__volume, .start_settings__return_panel p, .choice_result_tester__note) {
+        color: var(--settings_muted);
+    }
+
     .start_settings__volume output {
-        color: var(--settings_rose);
-    }
-
-    .start_settings__description,
-    .start_settings__group legend,
-    .start_settings__volume {
-        color: var(--settings_muted);
-    }
-
-    .start_settings__options,
-    .start_settings__preview {
-        background-color: var(--settings_choice);
         color: var(--settings_ink);
     }
 
-    .start_settings__options .start_settings__option {
+    :is(.start_settings__options, .start_settings__test_grid, .choice_result_tester) {
+        background: var(--settings_track);
+        color: var(--settings_ink);
+    }
+
+    :is(.start_settings__preview, .choice_result_tester__frame) {
+        background: var(--settings_preview);
+        color: var(--settings_ink);
+        border-color: var(--settings_edge);
+    }
+
+    :is(.start_settings__options, .start_settings__test_grid) .start_settings__option {
         color: var(--settings_muted);
+        background: transparent;
+        border-color: transparent;
+    }
+
+    .start_settings__test_grid .start_settings__option {
+        color: var(--settings_ink);
+        background: var(--settings_paper);
+        border-color: var(--settings_edge);
     }
 
     .start_settings__options .start_settings__option_active {
-        color: var(--settings_rose);
-        background: var(--settings_white);
+        color: var(--settings_ink);
+        background: var(--settings_paper);
+        box-shadow: inset 0 0 0 1px var(--settings_edge);
     }
 
     .start_settings__options .start_settings__option_active::after {
-        background-color: var(--settings_rose);
+        background-color: var(--settings_accent);
     }
 
-    .start_settings__volume input {
-        accent-color: var(--settings_rose);
+    .start_settings__volume input[type="range"] {
+        appearance: auto;
+        color-scheme: light;
+        accent-color: var(--settings_emphasis);
     }
 
-    .start_settings__actions .start_settings__confirm.ui_button_primary {
-        color: var(--settings_white);
-        background: #783856;
-        border-color: #783856;
+    :is(.start_settings__actions, .start_settings__return_actions) .start_settings__confirm.ui_button_primary {
+        color: var(--settings_paper);
+        background: var(--settings_primary);
+        border-color: var(--settings_primary);
 
-        &:hover {
-            background: var(--settings_rose_hover);
-            border-color: var(--settings_rose_hover);
+        &:active {
+            background: #aa3948;
+            border-color: #aa3948;
         }
     }
 
-    .start_settings__back.ui_button,
-    .start_settings__return_title.ui_button {
-        color: var(--settings_rose);
-        background: var(--settings_white);
-        border-color: var(--settings_border);
+    :is(.start_settings__back, .start_settings__return_title).ui_button {
+        color: var(--settings_ink);
+        background: var(--settings_paper);
+        border-color: var(--settings_edge);
+    }
 
-        &:hover {
-            background: var(--settings_choice);
+    .start_settings__return_title.ui_button { color: #ac3c4b; }
+
+    @media (hover: hover) and (pointer: fine) {
+        :is(.start_settings__options, .start_settings__test_grid) .start_settings__option:not(:disabled):hover,
+        :is(.start_settings__back, .start_settings__return_title).ui_button:not(:disabled):hover {
+            color: var(--settings_ink);
+            background: var(--settings_hover);
+            border-color: var(--settings_accent);
+        }
+
+        .start_settings__options .start_settings__option_active:not(:disabled):hover {
+            background: var(--settings_paper);
+            box-shadow: inset 0 0 0 1px var(--settings_accent);
+        }
+
+        :is(.start_settings__actions, .start_settings__return_actions) .start_settings__confirm.ui_button_primary:not(:disabled):hover:not(:active) {
+            color: var(--settings_paper);
+            background: #b33b4d;
+            border-color: #b33b4d;
         }
     }
 }
