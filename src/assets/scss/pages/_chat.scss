@@ -1,3 +1,5 @@
+@use '../abstracts/molala_palette' as molala;
+
 @use '../abstracts/functions' as fn;
 
 @use '../abstracts/mixins' as *;
@@ -1811,11 +1813,11 @@
 
 // Coral messenger surfaces: shared palette for the conversation and reply composer.
 .chat_page {
-    --chat_ink: #35252f;
-    --chat_muted: #705465;
-    --chat_accent: #98486f;
-    --chat_edge: #e9d8e3;
-    --chat_paper: #fffdfc;
+    --chat_ink: #{molala.$ink};
+    --chat_muted: #{molala.$muted};
+    --chat_accent: #{molala.$accent};
+    --chat_edge: #{molala.$edge};
+    --chat_paper: #{molala.$paper};
     --chat_player: #ffffff;
     // Frame-size wallpaper stays put as the choices open and close.
     background: #f6e8ee url('../../images/chat_wallpaper.png') center / cover no-repeat;

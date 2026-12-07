@@ -22,6 +22,8 @@
 @use './pages/scene_layout';
 
 @use './components/result_share';
+@use './pages/start_settings_palette';
+@use './components/tiara_pictogram';
 
 // Keep keyboard navigation and text entry functional without the browser's focus frame.
 #root {

@@ -1,0 +1,85 @@
+@use '../abstracts/molala_palette' as molala;
+
+// Voice and layout are unchanged. Palette overrides are scoped to game settings.
+.start_settings {
+    --settings_ink: #{molala.$ink};
+    --settings_muted: #{molala.$muted};
+    --settings_rose: #{molala.$accent};
+    --settings_rose_hover: #6c304f;
+    --settings_border: #b66d91;
+    --settings_surface: #{molala.$surface};
+    --settings_choice: #efd0e1;
+    --settings_white: #{molala.$paper};
+
+    .start_settings__panel.ui_dialog_panel {
+        color: var(--settings_ink);
+        background: var(--settings_surface);
+        border-color: molala.$edge;
+        scrollbar-color: molala.$medium transparent;
+    }
+
+    .start_settings__panel::before {
+        background-color: molala.$medium;
+    }
+
+    .start_settings__panel > .ui_dialog_close,
+    .start_settings__panel h1 {
+        color: var(--settings_ink);
+    }
+
+    .start_settings__eyebrow,
+    .start_settings__volume output {
+        color: var(--settings_rose);
+    }
+
+    .start_settings__description,
+    .start_settings__group legend,
+    .start_settings__volume {
+        color: var(--settings_muted);
+    }
+
+    .start_settings__options,
+    .start_settings__preview {
+        background-color: var(--settings_choice);
+        color: var(--settings_ink);
+    }
+
+    .start_settings__options .start_settings__option {
+        color: var(--settings_muted);
+    }
+
+    .start_settings__options .start_settings__option_active {
+        color: var(--settings_rose);
+        background: var(--settings_white);
+    }
+
+    .start_settings__options .start_settings__option_active::after {
+        background-color: var(--settings_rose);
+    }
+
+    .start_settings__volume input {
+        accent-color: var(--settings_rose);
+    }
+
+    .start_settings__actions .start_settings__confirm.ui_button_primary {
+        color: var(--settings_white);
+        background: #783856;
+        border-color: #783856;
+
+        &:hover {
+            background: var(--settings_rose_hover);
+            border-color: var(--settings_rose_hover);
+        }
+    }
+
+    .start_settings__back.ui_button,
+    .start_settings__return_title.ui_button {
+        color: var(--settings_rose);
+        background: var(--settings_white);
+        border-color: var(--settings_border);
+
+        &:hover {
+            background: var(--settings_choice);
+        }
+    }
+}

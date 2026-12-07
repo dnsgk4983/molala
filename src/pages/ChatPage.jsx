@@ -7,6 +7,7 @@ import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { story_data, last_day, diaries } from '../data/story_data.js';
+import { script_v11 } from '../data/script_v1_1.js';
 
 const YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/vGSh5jVzS2o';
 
@@ -86,6 +87,8 @@ function get_initial_state() {
     const saved_data = load_game();
 
     if (saved_data?.current_page === 'chat') {
+        const script_revision = saved_data.script_revision === '1.1' ? '1.1' : 'legacy';
+        const saved_story = script_revision === '1.1' ? script_v11.story : story_data;
         const saved_day = Number.isInteger(saved_data.day)
             ? Math.min(Math.max(saved_data.day, 1), last_day)
             : 1;
@@ -110,7 +113,7 @@ function get_initial_state() {
         const saved_step = Number.isInteger(saved_data.step)
             ? Math.min(
                 Math.max(saved_data.step, 0),
-                story_data[saved_day].length
+                saved_story[saved_day].length
             )
             : 0;
 
@@ -125,6 +128,7 @@ function get_initial_state() {
         }
 
         return {
+            script_revision,
             day: saved_day,
             wrong_count: saved_data.wrong_count || 0,
             day_start_affection: saved_data.day_start_affection || 0,
@@ -145,6 +149,7 @@ function get_initial_state() {
     }
 
     return {
+        script_revision: '1.1',
         day: 1,
         wrong_count: 0,
         day_start_affection: 0,
@@ -159,7 +164,7 @@ function get_initial_state() {
     };
 }
 
-function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music_video_change, message_speed_preference, chat_mode_preference = 'manual', paused = false }) {
+function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music_video_change, on_day_change, message_speed_preference, chat_mode_preference = 'manual', paused = false }) {
     const initial_state_ref = useRef(null);
 
     if (initial_state_ref.current === null) {
@@ -355,7 +360,12 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         selfie_message && loaded_selfie_ids.has(selfie_message.id)
     );
 
-    const current_story = story_data[day] ?? [];
+    useEffect(() => {
+        on_day_change?.(day);
+    }, [day, on_day_change]);
+
+    const use_v11 = game_state.script_revision === '1.1';
+    const current_story = (use_v11 ? script_v11.story : story_data)[day] ?? [];
     const current_step = current_story[step];
     const start_first_line = day === 1 && step === 0 && messages.length === 0 &&
         current_step?.type === 'message' && !choice_pending;
@@ -981,9 +991,9 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     aria-label="달빛 충전도 확인"
                     title="달빛 충전도 확인"
                 >
-                    <img className="chat_page__tiara_empty" src={image_map['tiara_outline.svg']} alt="" draggable={false} />
+                    <span className="tiara_pictogram" aria-hidden="true" />
                     <div className="chat_page__tiara_light_mask" ref={tiara_light_ref}>
-                        <img className="chat_page__tiara_full" src={image_map['tiara_filled.svg']} alt="" draggable={false} />
+                        <span className="tiara_pictogram tiara_pictogram_lit" aria-hidden="true" />
                     </div>
                 </button>
 
@@ -1135,7 +1145,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                 <DiaryDialog
                     key={day}
                     day={day}
-                    text={diaries[day] || ''}
+                    text={(use_v11 ? script_v11.diaries : diaries)[day] || ''}
                     on_close={() => set_opened_diary_day(null)}
                     on_continue={handle_next_day}
                 />
@@ -1303,14 +1313,14 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                         <span className="chat_page__moon_eyebrow">MOONLIGHT</span>
                         <h2 id="moon_dialog_title">달빛 충전도</h2>
                         <div className="chat_page__moon_art" aria-hidden="true">
-                            <img src={image_map['tiara_outline.svg']} alt="" />
+                            <span className="tiara_pictogram" />
                             <div
                                 className="chat_page__moon_art_light"
                                 style={{
                                     clipPath: `polygon(0 0, ${Math.max(0, Math.min(100, 110 * tiara_progress - 5))}% 0, ${Math.max(0, Math.min(100, 110 * tiara_progress + 5))}% 100%, 0 100%)`
                                 }}
                             >
-                                <img src={image_map['tiara_filled.svg']} alt="" />
+                                <span className="tiara_pictogram tiara_pictogram_lit" />
                             </div>
                         </div>
                         <strong className="chat_page__moon_percent">{Math.round(tiara_progress * 100)}%</strong>

@@ -10,11 +10,12 @@ import BeachScenePage from './pages/BeachScenePage.jsx';
 import CookiePage from './pages/CookiePage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import { load_game, delete_save, start_preview, stop_preview, is_preview } from './utils/save_game.js';
-import { story_data } from './data/story_data.js';
+import { script_v11 } from './data/script_v1_1.js';
 import StartSettings from './components/StartSettings.jsx';
 import { load_preferences, save_preferences } from './utils/preferences.js';
-import bgm_source from './assets/audio/molala_quiet_tide.mp3';
-import beach_bgm_source from './assets/audio/molala_beach_evening.mp3';
+import bgm_source from './assets/audio/molala_paper_stars.wav';
+import winter_bgm_source from './assets/audio/molala_warm_snow.wav';
+import ending_bgm_source from './assets/audio/molala_ending_letter.wav';
 
 const PAGE = {
     LOADING: 'loading',
@@ -40,7 +41,12 @@ function App() {
     const [has_save, set_has_save] = useState(() => load_game() !== null);
     const [show_new_confirm, set_show_new_confirm] = useState(false);
     const bgm_ref = useRef(null);
-    const active_bgm_source = current_page === PAGE.BEACH ? beach_bgm_source : bgm_source;
+    const [bgm_day, set_bgm_day] = useState(1);
+    const active_bgm_source = current_page === PAGE.ENDING || current_page === PAGE.COOKIE
+        ? ending_bgm_source
+        : current_page === PAGE.BEACH || (current_page === PAGE.CHAT && bgm_day >= 6)
+            ? winter_bgm_source
+            : bgm_source;
     const bgm_requested_ref = useRef(false);
     const music_video_open_ref = useRef(false);
 
@@ -98,6 +104,7 @@ function App() {
     };
 
     const start_new_game = () => {
+        set_bgm_day(1);
         set_bgm_playing(preferences.bgm_enabled);
         delete_save();
         set_has_save(false);
@@ -134,6 +141,7 @@ function App() {
     const continue_game = () => {
         set_bgm_playing(preferences.bgm_enabled);
         const game_data = load_game();
+        set_bgm_day(Number(game_data?.day) || 1);
 
         if (game_data?.ending_confirmed === true) {
             set_current_page(PAGE.ENDING);
@@ -220,10 +228,12 @@ function App() {
         const ending = target.startsWith('ending_');
         const beach = target.startsWith('beach_');
         const preview_day = diary ? 1 : day;
+        set_bgm_day(preview_day);
         start_preview({
+            script_revision: '1.1',
             current_page: 'chat',
             day: preview_day,
-            step: diary ? story_data[preview_day].length : 0,
+            step: diary ? script_v11.story[preview_day].length : 0,
             affection: target.endsWith('_true') ? 100 : 0,
             wrong_count: death ? 3 : 0,
             player_name: ending ? '테스터' : '',
@@ -298,6 +308,7 @@ function App() {
                             on_enter_ending={handle_enter_ending}
                             on_open_settings={() => set_settings_open(true)}
                             on_music_video_change={handle_music_video}
+                            on_day_change={set_bgm_day}
                             message_speed_preference={preferences.message_speed}
                             chat_mode_preference={preferences.chat_mode}
                         />

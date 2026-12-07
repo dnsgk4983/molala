@@ -1,0 +1,44 @@
+@use '../abstracts/molala_palette' as molala;
+
+// Same uploaded silhouette for the unfilled and lit layers.
+.chat_page__tiara_progress,
+.chat_page__moon_art {
+    .tiara_pictogram {
+        position: absolute;
+        inset: 0;
+        display: block;
+        pointer-events: none;
+        background-color: molala.$muted;
+        mask: url('../../images/tiara_pictogram_source.png') center / contain no-repeat;
+
+        &_lit {
+            background-color: molala.$progress;
+        }
+    }
+}
+
+.chat_page__moon_dialog.ui_dialog_panel {
+    color: molala.$ink;
+    background: molala.$surface;
+
+    h2 {
+        color: molala.$ink;
+    }
+
+    p {
+        color: molala.$muted;
+    }
+
+    .chat_page__moon_eyebrow,
+    .chat_page__moon_percent {
+        color: molala.$accent;
+    }
+
+    .chat_page__moon_track {
+        background-color: molala.$soft;
+    }
+
+    .chat_page__moon_track_fill {
+        background: linear-gradient(90deg, molala.$progress, molala.$medium);
+    }
+}

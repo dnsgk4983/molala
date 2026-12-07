@@ -1,8 +1,10 @@
-import { inner_thoughts } from '../data/day_one.js';
+import { script_v11 } from '../data/script_v1_1.js';
 import { useEffect, useRef, useState } from 'react';
 import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 import profile_sunfish from '../assets/images/profile_sunfish.png';
-import { knight_memo_title, knight_memo_lines } from '../data/knight_memo.js';
+import { knight_memo_title } from '../data/knight_memo.js';
+
+const { memo: knight_memo_lines, thoughts: inner_thoughts } = script_v11;
 
 export default function ProloguePage({ on_complete }) {
     const [memo_count, set_memo_count] = useState(0);
