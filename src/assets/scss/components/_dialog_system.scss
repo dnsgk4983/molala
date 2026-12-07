@@ -78,7 +78,7 @@ $dialog_border: #e9cfe0;
     @include vw(margin-top, 8);
 }
 
-.ui_dialog_panel button.ui_button {
+:is(.ui_dialog_panel, .title_phone__modal) button.ui_button {
     @include ui.button_reset;
     @include ui.center_flex;
     @include ui.focus_ring;
@@ -135,7 +135,7 @@ $dialog_border: #e9cfe0;
         animation: none;
     }
 
-    .ui_dialog_panel button.ui_button {
+    :is(.ui_dialog_panel, .title_phone__modal) button.ui_button {
         transition: none;
     }
 }

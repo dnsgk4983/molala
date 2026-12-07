@@ -33,7 +33,7 @@
         color: var(--molala_action_ink);
     }
 
-    :is(button.ui_button_primary, .title_phone__modal .title_phone__modal_primary, .ending_page__button.ending_page__button_primary, .beach_scene .beach_scene__finish, .cookie_story__finish_button, .prologue_page__read_complete, .chat_page__footer .chat_page__choice:is(.chat_page__next_day_button, .chat_page__ending_button), .start_settings .start_settings__actions .start_settings__confirm.ui_button_primary) {
+    :is(button.ui_button_primary, .ending_page__button.ending_page__button_primary, .beach_scene .beach_scene__finish, .cookie_story__finish_button, .prologue_page__read_complete, .chat_page__footer .chat_page__choice:is(.chat_page__next_day_button, .chat_page__ending_button), .start_settings .start_settings__actions .start_settings__confirm.ui_button_primary) {
         color: var(--molala_action_white);
         background: var(--molala_action_primary);
         border-color: var(--molala_action_primary);
@@ -59,7 +59,7 @@
         }
     }
 
-    :is(.ui_dialog_panel button.ui_button:not(.ui_button_primary, .ui_button_text), .title_phone__modal .title_phone__modal_secondary, .ending_page__button:not(.ending_page__button_primary), .start_settings :is(.start_settings__back, .start_settings__return_title).ui_button) {
+    :is(:is(.ui_dialog_panel, .title_phone__modal) button.ui_button:not(.ui_button_primary, .ui_button_text), .ending_page__button:not(.ending_page__button_primary), .start_settings :is(.start_settings__back, .start_settings__return_title).ui_button) {
         color: var(--molala_action_ink);
         background: var(--molala_action_white);
         border-color: var(--molala_action_edge);
@@ -77,7 +77,7 @@
         }
     }
 
-    :is(.ui_dialog_panel button.ui_button_text, .title_phone__modal .title_phone__modal_cancel, .gallery_page__header button, .messenger_profile__chat) {
+    :is(:is(.ui_dialog_panel, .title_phone__modal) button.ui_button_text, .gallery_page__header button, .messenger_profile__chat) {
         color: var(--molala_action_muted);
         background-color: transparent;
 

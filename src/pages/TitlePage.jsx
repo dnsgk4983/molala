@@ -320,24 +320,24 @@ function TitlePage({
                         </header>
                         <div className="title_phone__modal_actions">
                         {has_save && (
-                            <button className="title_phone__modal_primary" type="button" {...choice_action(on_continue)}>
+                            <button className="ui_button ui_button_primary" type="button" {...choice_action(on_continue)}>
                                 이어하기
                             </button>
                         )}
                         {has_beach_preview && (
-                            <button className="title_phone__modal_secondary" type="button" {...choice_action(on_continue_beach_preview)}>
+                            <button className="ui_button" type="button" {...choice_action(on_continue_beach_preview)}>
                                 테스트 이어하기
                             </button>
                         )}
                         <button
-                            className="title_phone__modal_secondary"
+                            className="ui_button"
                             type="button"
                             {...choice_action(on_start)}
                         >
                             새로하기
                         </button>
                         <button
-                            className="title_phone__modal_cancel"
+                            className="ui_button ui_button_text"
                             type="button"
                             {...choice_action(close_choice)}
                         >

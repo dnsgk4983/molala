@@ -413,53 +413,8 @@
         display: grid;
         gap: 7px;
 
-        button {
-            display: grid;
-            place-items: center;
-            min-height: 42px;
-            padding: 5px 8px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 750;
-            cursor: pointer;
-            touch-action: manipulation;
-            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-        }
     }
-
-    &__modal_primary {
-        border: 1px solid #833e69;
-        background: #833e69;
-        color: #fff;
-
-        &:is(:hover, :active) {
-            background: #74365d;
-            border-color: #74365d;
-        }
-    }
-
-    &__modal_secondary {
-        border: 1px solid #d8b4cd;
-        background: #fff;
-        color: #66394f;
-
-        &:is(:hover, :active) {
-            background: #f5e7f0;
-        }
-    }
-
-    &__modal_cancel {
-        border: 0;
-        background: transparent;
-        color: #6e4b62;
-
-        &:is(:hover, :active) {
-            background: #f5e7f0;
-        }
-    }
-
 }
-
 
 @keyframes title_choice_enter {
     from { opacity: 0; }
