@@ -49,9 +49,10 @@ function App() {
             : bgm_source;
     const bgm_requested_ref = useRef(false);
     const music_video_open_ref = useRef(false);
+    const page_active_ref = useRef(true);
 
     const sync_bgm = useCallback(() => {
-        if (bgm_requested_ref.current && !music_video_open_ref.current && !document.hidden) {
+        if (bgm_requested_ref.current && !music_video_open_ref.current && page_active_ref.current && !document.hidden && document.hasFocus()) {
             bgm_ref.current?.play()?.catch(() => {});
         } else {
             bgm_ref.current?.pause();
@@ -75,10 +76,29 @@ function App() {
     };
 
     useEffect(() => {
+        function suspend_bgm() {
+            page_active_ref.current = false;
+            bgm_ref.current?.pause();
+        }
+
+        function resume_bgm() {
+            page_active_ref.current = true;
+            sync_bgm();
+        }
+
         document.addEventListener('visibilitychange', sync_bgm);
+        window.addEventListener('blur', suspend_bgm);
+        window.addEventListener('pagehide', suspend_bgm);
+        window.addEventListener('focus', resume_bgm);
+        window.addEventListener('pageshow', resume_bgm);
 
         return () => {
             document.removeEventListener('visibilitychange', sync_bgm);
+            window.removeEventListener('blur', suspend_bgm);
+            window.removeEventListener('pagehide', suspend_bgm);
+            window.removeEventListener('focus', resume_bgm);
+            window.removeEventListener('pageshow', resume_bgm);
+            bgm_ref.current?.pause();
         };
     }, [sync_bgm]);
 

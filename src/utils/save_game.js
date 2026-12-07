@@ -1,4 +1,6 @@
 
+import { migrate_script_save } from './script_migration.js';
+
 const save_key = 'molala_save_v2';
 const legacy_save_key = 'molala_save_v1';
 
@@ -52,13 +54,25 @@ export function load_game() {
             return null;
         }
 
-        return {
+        const normalized = {
             ...default_save,
             ...parsed_data,
             affection_version: 100,
             affection: parsed_data.affection_version === 100 ? parsed_data.affection : Math.round(Math.min(42, Math.max(0, Number(parsed_data.affection) || 0)) * 100 / 42),
             day_start_affection: parsed_data.affection_version === 100 ? parsed_data.day_start_affection : Math.round(Math.min(42, Math.max(0, Number(parsed_data.day_start_affection) || 0)) * 100 / 42)
         };
+        const migrated = migrate_script_save(normalized);
+        if (migrated !== normalized) {
+            try {
+                if (!localStorage.getItem(save_key + '_before_script_v11')) {
+                    localStorage.setItem(save_key + '_before_script_v11', saved_data);
+                }
+                localStorage.setItem(save_key, JSON.stringify(migrated));
+            } catch {
+                // A full storage quota must not stop the player from continuing.
+            }
+        }
+        return migrated;
     } catch {
         return null;
     }
@@ -91,6 +105,7 @@ export function delete_save() {
     }
     try {
         localStorage.removeItem(save_key);
+        localStorage.removeItem(save_key + '_before_script_v11');
         localStorage.removeItem(legacy_save_key);
         localStorage.removeItem('morara_save_v1');
         return true;

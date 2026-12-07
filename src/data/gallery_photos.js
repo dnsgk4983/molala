@@ -1,7 +1,7 @@
-import { story_data } from './story_data.js';
+import { script_v11 } from './script_v1_1.js';
 
 export const gallery_photos = [...new Map(
-    Object.entries(story_data).flatMap(([day, events]) => events
+    Object.entries(script_v11.story).flatMap(([day, events]) => events
         .filter((event) => event.type === 'image' && event.image)
         .map((event) => [event.image, {
             image: event.image,

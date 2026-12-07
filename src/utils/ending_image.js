@@ -1,5 +1,4 @@
-import { story_data } from '../data/story_data.js';
-import { ending_scripts } from '../data/ending_scripts.js';
+import { script_v11 } from '../data/script_v1_1.js';
 import { get_choice_history } from './result_share.js';
 
 const card_width = 1080;
@@ -96,7 +95,7 @@ export function get_ending_choice_summary(saved, ending_type) {
         if (!Array.isArray(row)) continue;
         const [day, step, option] = row;
         if (!Number.isInteger(day) || !Number.isInteger(step)) continue;
-        record(`chat:${day}:${step}`, story_data[day]?.[step], option);
+        record(`chat:${day}:${step}`, script_v11.story[day]?.[step], option);
     }
 
     if (Array.isArray(saved?.beach_choices)) {
@@ -104,7 +103,7 @@ export function get_ending_choice_summary(saved, ending_type) {
             if (!Array.isArray(row)) continue;
             const [step, option] = row;
             if (Number.isInteger(step)) {
-                record(`beach:${step}`, ending_scripts[ending_type]?.[step], option);
+                record(`beach:${step}`, script_v11.endings[ending_type]?.[step], option);
             }
         }
     }

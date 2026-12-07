@@ -1,5 +1,5 @@
 import StartSettings from '../components/StartSettings.jsx';
-import { ending_scripts } from '../data/ending_scripts.js';
+
 import { script_v11 } from '../data/script_v1_1.js';
 import { useEffect, useRef, useState } from 'react';
 import { load_game, save_game } from '../utils/save_game.js';
@@ -35,7 +35,7 @@ function BeachScenePage({
 }) {
     const [saved_game] = useState(() => load_game() || {});
     const [ending_type] = useState(() => get_ending_type(saved_game));
-    const lines = (saved_game.script_revision === '1.1' ? script_v11.endings : ending_scripts)[ending_type];
+    const lines = script_v11.endings[ending_type];
     const [position, set_position] = useState(() => {
         const saved_position = Math.max(0, Number(saved_game.beach_position) || 0);
         const oath_position = lines.findIndex((entry) => entry.type === 'oath');

@@ -6,12 +6,13 @@ import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { story_data, last_day, diaries } from '../data/story_data.js';
+
 import { script_v11 } from '../data/script_v1_1.js';
 
 const YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/vGSh5jVzS2o';
 
-const max_affection = Object.values(story_data).reduce((total, events) => {
+const last_day = Math.max(...Object.keys(script_v11.story).map(Number));
+const max_affection = Object.values(script_v11.story).reduce((total, events) => {
     return total + events.reduce((day_total, event) => {
         if (event.type !== 'choice' || !Array.isArray(event.options)) {
             return day_total;
@@ -87,8 +88,7 @@ function get_initial_state() {
     const saved_data = load_game();
 
     if (saved_data?.current_page === 'chat') {
-        const script_revision = saved_data.script_revision === '1.1' ? '1.1' : 'legacy';
-        const saved_story = script_revision === '1.1' ? script_v11.story : story_data;
+        const saved_story = script_v11.story;
         const saved_day = Number.isInteger(saved_data.day)
             ? Math.min(Math.max(saved_data.day, 1), last_day)
             : 1;
@@ -128,7 +128,7 @@ function get_initial_state() {
         }
 
         return {
-            script_revision,
+            script_revision: '1.1',
             day: saved_day,
             wrong_count: saved_data.wrong_count || 0,
             day_start_affection: saved_data.day_start_affection || 0,
@@ -364,8 +364,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         on_day_change?.(day);
     }, [day, on_day_change]);
 
-    const use_v11 = game_state.script_revision === '1.1';
-    const current_story = (use_v11 ? script_v11.story : story_data)[day] ?? [];
+    const current_story = script_v11.story[day] ?? [];
     const current_step = current_story[step];
     const start_first_line = day === 1 && step === 0 && messages.length === 0 &&
         current_step?.type === 'message' && !choice_pending;
@@ -1145,7 +1144,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                 <DiaryDialog
                     key={day}
                     day={day}
-                    text={(use_v11 ? script_v11.diaries : diaries)[day] || ''}
+                    text={script_v11.diaries[day] || ''}
                     on_close={() => set_opened_diary_day(null)}
                     on_continue={handle_next_day}
                 />

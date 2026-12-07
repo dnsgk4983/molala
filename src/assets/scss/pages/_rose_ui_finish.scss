@@ -1,0 +1,126 @@
+// Exact chat reference palette. No layout, state, or appended effects.
+#root .chat_page {
+    --chat_ink: #3a2e39;
+    --chat_muted: #7a4a55;
+    --chat_accent: #e04e5e;
+    --chat_edge: #ffb3b8;
+    --chat_paper: #ffffff;
+    --chat_player: #fff5f4;
+    --chat_scene: #ffd9d6;
+    --chat_narration: #ffedeb;
+    --chat_tiara: #c95566;
+    --chat_fill: #ff6f7d;
+    --chat_track: #ffe0de;
+    background: var(--chat_scene);
+    color: var(--chat_ink);
+
+    :is(.chat_page__header, .chat_page__status_bar, .chat_page__header_main, .chat_page__affection_progress, .chat_page__footer) {
+        background: var(--chat_player);
+        border-color: var(--chat_scene);
+    }
+
+    :is(.chat_page__status_bar, .chat_page__status_clock, .chat_page__status_date, .chat_page__status_icons, .chat_page__profile strong, .chat_page__affection strong, .chat_page__affection_progress_label strong) {
+        color: var(--chat_ink);
+    }
+
+    :is(.chat_page__profile small, .chat_page__affection_progress_label, .chat_page__narration) {
+        color: var(--chat_muted);
+    }
+
+    :is(.chat_page__avatar, .chat_page__message_avatar) {
+        border-color: var(--chat_edge);
+    }
+
+    .chat_page__bubble {
+        background: var(--chat_paper);
+        color: var(--chat_ink);
+        border-color: var(--chat_edge);
+    }
+
+    .chat_page__message_player .chat_page__bubble {
+        background: var(--chat_player);
+        color: var(--chat_ink);
+        border-color: var(--chat_edge);
+    }
+
+    .chat_page__narration {
+        background: var(--chat_narration);
+    }
+
+    :is(.chat_page__conversation, .chat_page__messages) {
+        background: var(--chat_scene);
+    }
+
+    :is(.chat_page__settings_button, .chat_page__choices .chat_page__choice svg, .chat_page__advance_button svg, .chat_page__diary_next svg) {
+        color: var(--chat_accent);
+    }
+
+    .chat_page__choices .chat_page__choice {
+        background: var(--chat_paper);
+        color: var(--chat_ink);
+        border-color: var(--chat_edge);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:not(:disabled):hover {
+                background: var(--chat_player);
+                border-color: var(--chat_tiara);
+            }
+        }
+
+        &:not(:disabled):is(:active, [data-pressed]) {
+            background: var(--chat_track);
+            border-color: var(--chat_tiara);
+        }
+    }
+
+    :is(.chat_page__affection_progress_track, .chat_page__moon_track) {
+        background: var(--chat_track);
+    }
+
+    :is(.chat_page__affection_progress_fill, .chat_page__moon_track_fill) {
+        background: var(--chat_fill);
+    }
+
+    .chat_page__affection > span {
+        position: relative;
+        visibility: hidden;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            visibility: visible;
+            background: var(--chat_fill);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21Q2 15 2 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1q0 6-10 12Z'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+    }
+
+    :is(.chat_page__tiara_progress, .chat_page__moon_art) {
+        .tiara_pictogram {
+            background-color: var(--chat_tiara);
+        }
+
+        .tiara_pictogram_lit {
+            background-color: var(--chat_fill);
+        }
+    }
+
+    .chat_page__moon_dialog.ui_dialog_panel {
+        background: var(--chat_player);
+        color: var(--chat_ink);
+        border-color: var(--chat_edge);
+
+        h2 {
+            color: var(--chat_ink);
+        }
+
+        p {
+            color: var(--chat_muted);
+        }
+
+        :is(.chat_page__moon_eyebrow, .chat_page__moon_percent) {
+            color: var(--chat_muted);
+        }
+    }
+}
+
