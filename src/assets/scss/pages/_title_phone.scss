@@ -450,3 +450,44 @@
     42% { opacity: 1; }
     to { background-position: right center, 21% center; opacity: .84; }
 }
+
+/* On tall phones, continue the beach beyond the illustration, not the phone UI. */
+@media (max-width: 600px) and (max-aspect-ratio: 932 / 1688) {
+    .title_page.title_page_phone {
+        --title_beach_height: calc(100cqw * 1688 / 932);
+        --title_beach_bleed: max(0px, calc((100cqh - var(--title_beach_height)) / 2));
+        position: relative;
+        isolation: isolate;
+        background: radial-gradient(ellipse 92% 21% at 8% 0%, #78b9cc, transparent), linear-gradient(175deg, #ead0c3, #f2d5c0 84%, #efd0bb);
+    }
+
+    .title_page.title_page_phone::before,
+    .title_page.title_page_phone::after {
+        position: absolute;
+        z-index: 0;
+        inset-inline: 0;
+        height: calc(var(--title_beach_bleed) + 1px);
+        background-image: url('../../images/intro_phone.png');
+        background-repeat: no-repeat;
+        background-size: 100% var(--title_beach_height);
+        transform: scaleY(-1);
+        pointer-events: none;
+        content: '';
+    }
+
+    .title_page.title_page_phone::before {
+        inset-block-start: 0;
+        background-position: center top;
+        mask-image: linear-gradient(to bottom, #000 0 3px, transparent min(35px, 85%));
+    }
+
+    .title_page.title_page_phone::after {
+        inset-block-end: 0;
+        background-position: center bottom;
+        mask-image: linear-gradient(to top, #000 0 2px, transparent min(21px, 85%));
+    }
+
+    .title_page.title_page_phone > .title_phone {
+        z-index: 1;
+    }
+}

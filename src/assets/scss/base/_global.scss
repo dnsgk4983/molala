@@ -12,6 +12,12 @@ body {
 html {
     font-family: $font_default;
     background-color: #171522;
+    --molala_safe_top: env(safe-area-inset-top, 0px);
+    --molala_safe_bottom: env(safe-area-inset-bottom, 0px);
+    --molala_safe_left: env(safe-area-inset-left, 0px);
+    --molala_safe_right: env(safe-area-inset-right, 0px);
+    --molala_viewport_height: calc(100vh - var(--molala_safe_top) - var(--molala_safe_bottom));
+    --molala_viewport_width: calc(100vw - var(--molala_safe_left) - var(--molala_safe_right));
 }
 
 body {
@@ -19,25 +25,34 @@ body {
     align-items: center;
     justify-content: center;
     color: $color_text;
+    box-sizing: border-box;
+    height: 100vh;
+    padding: var(--molala_safe_top) var(--molala_safe_right) var(--molala_safe_bottom) var(--molala_safe_left);
 }
 
 #root {
     position: relative;
-    width: min(100vw, 56.25vh, 800px);
-    height: min(177.777778vw, 100vh, 1422.222px);
+    width: min(var(--molala_viewport_width), calc(var(--molala_viewport_height) * 0.5625), 800px);
+    height: min(calc(var(--molala_viewport_width) * 16 / 9), var(--molala_viewport_height), 1422.222px);
     aspect-ratio: 9 / 16;
     margin: 0 auto;
-    overflow: hidden;
+    overflow: clip;
     background-color: $color_background;
 }
 
 @supports (height: 100dvh) {
     :root {
-        --molala_viewport_height: 100dvh;
+        --molala_viewport_height: calc(100dvh - var(--molala_safe_top) - var(--molala_safe_bottom));
     }
 
-    #root {
-        width: min(100vw, 56.25dvh, 800px);
-        height: min(177.777778vw, 100dvh, 1422.222px);
+    body {
+        height: 100dvh;
+    }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+    #root:has(> :is(.title_page_phone, .chat_page)) {
+        width: var(--molala_viewport_width);
+        height: var(--molala_viewport_height);
+        aspect-ratio: auto;
     }
 }
