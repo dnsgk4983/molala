@@ -2151,12 +2151,23 @@
         background: transparent;
         border: 0;
         box-shadow: none;
-        color: var(--chat_muted, #7a4a55);
+        color: #fffaf6;
         font-size: calc(max(13px, fn.vw(22)) * var(--molala_font_scale, 1));
         cursor: pointer;
+        transition: color 180ms ease;
 
-        &:is(:hover, :focus-visible, :active) {
-            color: var(--chat_ink, #3a2e39);
+        &:focus-visible {
+            color: #ffe0dc;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: #ffe0dc;
+            }
+        }
+
+        &:active {
+            color: #ffd1ce;
         }
 
         svg {

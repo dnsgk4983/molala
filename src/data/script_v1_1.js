@@ -3076,7 +3076,7 @@ export const script_v11 = {
                             }
                         ],
                         "affection": 1,
-                        "choice_kind": "neutral"
+                        "choice_kind": "correct"
                     },
                     {
                         "text": "다시 만나고 싶은 사람에게 마음을 전하는 노래 같아요.",
@@ -3095,7 +3095,7 @@ export const script_v11 = {
                             }
                         ],
                         "affection": 1,
-                        "choice_kind": "neutral"
+                        "choice_kind": "correct"
                     },
                     {
                         "text": "그리운 마음만큼이나 상대방의 대답을 듣고 싶은 마음이 느껴져요.",
@@ -3114,7 +3114,7 @@ export const script_v11 = {
                             }
                         ],
                         "affection": 2,
-                        "choice_kind": "neutral"
+                        "choice_kind": "correct"
                     }
                 ]
             },

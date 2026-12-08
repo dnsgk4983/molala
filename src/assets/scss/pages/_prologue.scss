@@ -329,6 +329,24 @@
 
     .prologue_page__memo_sheet {
         @include vw(padding-bottom, 40px);
+        overscroll-behavior-y: contain;
+    }
+
+    .prologue_page__memo_heading {
+        font-size: calc(#{fn.vw(25)} * var(--molala_font_scale, 1));
+    }
+
+    .prologue_page__memo_title {
+        font-size: calc(#{fn.vw(29)} * var(--molala_font_scale, 1));
+    }
+
+    .prologue_page__memo_line {
+        font-size: calc(max(14px, #{fn.vw(25)}) * var(--molala_font_scale, 1));
+    }
+
+    .prologue_page__read_complete {
+        min-block-size: 44px;
+        font-size: calc(max(13px, #{fn.vw(23)}) * var(--molala_font_scale, 1));
     }
 
     .prologue_page__thought_overlay {

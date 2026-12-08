@@ -50,7 +50,7 @@ body {
     }
 }
 @media (max-width: 600px) and (orientation: portrait) {
-    #root:has(> :is(.title_page_phone, .chat_page)) {
+    #root:has(> :is(.title_page_phone, .chat_page, .prologue_page--full_memo)) {
         width: var(--molala_viewport_width);
         height: var(--molala_viewport_height);
         aspect-ratio: auto;

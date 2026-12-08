@@ -31,11 +31,17 @@ export default function ProloguePage({ on_complete }) {
 
     useEffect(() => {
         const sheet = sheet_ref.current;
-        const revealed_line = sheet?.querySelector('[data-revealed="true"]:last-of-type')
-            || Array.from(sheet?.querySelectorAll('[data-revealed="true"]') || []).at(-1);
-        if (revealed_line && revealed_line.offsetTop + revealed_line.offsetHeight > sheet.scrollTop + sheet.clientHeight) {
+        const revealed_line = Array.from(sheet?.querySelectorAll('[data-revealed="true"]') || []).at(-1);
+        if (!revealed_line) {
+            return;
+        }
+
+        const visible_bottom = sheet.getBoundingClientRect().top + sheet.clientTop + sheet.clientHeight;
+        const reading_gap = Math.max(8, parseFloat(window.getComputedStyle(sheet).paddingBottom) || 0);
+        const overflow = revealed_line.getBoundingClientRect().bottom + reading_gap - visible_bottom;
+        if (overflow > 0) {
             sheet.scrollTo({
-                top: revealed_line.offsetTop + revealed_line.offsetHeight - sheet.clientHeight,
+                top: sheet.scrollTop + Math.ceil(overflow),
                 behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
             });
         }
