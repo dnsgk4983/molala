@@ -1,6 +1,9 @@
 // B안 주요 버튼만 통일한다. 바탕, 말풍선, 보조 버튼은 기존 색을 유지한다.
 #root :is(
+    button.ui_button.ui_button_primary,
     .start_settings .start_settings__actions .start_settings__confirm.ui_button_primary,
+    .messenger_profile button.messenger_profile__chat,
+    .beach_scene .beach_scene__choices:has(> .beach_scene__name_input) > button,
     .title_phone__modal .title_phone__modal_actions > button.ui_button_primary,
     .prologue_page .prologue_page__read_complete,
     .chat_page__footer .chat_page__choice:is(.chat_page__next_day_button, .chat_page__ending_button, .chat_page__diary_button, .chat_page__diary_open),
@@ -11,31 +14,31 @@
 ):not(:disabled, [aria-disabled="true"]) {
     --molala_b_button: #ff9494;
     --molala_b_button_ink: #5d2940;
-    color: var(--molala_b_button_ink);
-    background-color: var(--molala_b_button);
-    background-image: none;
-    border-color: var(--molala_b_button);
+    color: var(--molala_b_button_ink) !important;
+    background-color: var(--molala_b_button) !important;
+    background-image: none !important;
+    border-color: var(--molala_b_button) !important;
 
     svg {
-        color: currentColor;
+        color: currentColor !important;
     }
 
     @media (hover: hover) and (pointer: fine) {
         &:hover:not(:active) {
             --molala_b_button: #ffaaaa;
             color: var(--molala_b_button_ink);
-            background-color: var(--molala_b_button);
-            background-image: none;
-            border-color: var(--molala_b_button);
+            background-color: var(--molala_b_button) !important;
+            background-image: none !important;
+            border-color: var(--molala_b_button) !important;
         }
     }
 
     &:active {
         --molala_b_button: #f88b8b;
         color: var(--molala_b_button_ink);
-        background-color: var(--molala_b_button);
-        background-image: none;
-        border-color: var(--molala_b_button);
+        background-color: var(--molala_b_button) !important;
+        background-image: none !important;
+        border-color: var(--molala_b_button) !important;
     }
 }
 
@@ -59,5 +62,145 @@
         color: #5d2940;
         background-color: #ffe0de;
         border-color: transparent;
+    }
+}
+
+// Shared button accents and the reference chat palette, without layout or asset changes.
+#root {
+    --molala_ref_ink: #3a2e39;
+    --molala_ref_rose_ink: #5d2940;
+    --molala_ref_muted: #7a4a55;
+    --molala_ref_surface: #fff5f4;
+    --molala_ref_peach: #ffd9d6;
+    --molala_ref_narration: #ffedeb;
+    --molala_ref_paper: #ffffff;
+    --molala_ref_edge: #ffb3b8;
+    --molala_ref_icon: #e04e5e;
+    --molala_ref_tiara: #c95566;
+    --molala_ref_fill: #ff6f7d;
+    --molala_ref_track: #ffe0de;
+
+    .chat_page .chat_page__header > .phone_status_bar {
+        background: var(--molala_ref_ink) !important;
+        border-color: var(--molala_ref_ink) !important;
+        color: var(--molala_ref_surface) !important;
+
+        :is(.phone_status_bar__date, .phone_status_bar__indicators, svg) {
+            color: inherit !important;
+        }
+    }
+
+    .chat_page {
+        :is(.chat_page__header, .chat_page__header_main, .chat_page__affection_progress, .chat_page__footer) {
+            background-color: var(--molala_ref_surface) !important;
+            border-color: var(--molala_ref_peach) !important;
+        }
+
+        :is(.chat_page__profile strong, .chat_page__affection strong, .chat_page__affection_progress_label strong) {
+            color: var(--molala_ref_ink) !important;
+        }
+
+        :is(.chat_page__profile small, .chat_page__affection_progress_label, .chat_page__narration, .chat_page__waiting) {
+            color: var(--molala_ref_muted) !important;
+        }
+
+        :is(.chat_page__avatar, .chat_page__message_avatar) {
+            border-color: var(--molala_ref_edge) !important;
+        }
+
+        .chat_page__messages .chat_page__bubble {
+            background-color: var(--molala_ref_paper) !important;
+            color: var(--molala_ref_ink) !important;
+            border-color: var(--molala_ref_edge) !important;
+        }
+
+        .chat_page__messages .chat_page__message_player .chat_page__bubble {
+            background-color: var(--molala_ref_surface) !important;
+        }
+
+        .chat_page__messages .chat_page__narration {
+            background-color: var(--molala_ref_narration) !important;
+        }
+
+        :is(.chat_page__affection_progress_track, .chat_page__moon_track) {
+            background: var(--molala_ref_track) !important;
+        }
+
+        .chat_page__affection > span::after,
+        :is(.chat_page__affection_progress_fill, .chat_page__moon_track_fill) {
+            background: var(--molala_ref_fill) !important;
+        }
+
+        :is(.chat_page__tiara_progress, .chat_page__moon_art) .tiara_pictogram {
+            background-color: var(--molala_ref_tiara);
+        }
+
+        :is(.chat_page__tiara_progress, .chat_page__moon_art) .tiara_pictogram_lit {
+            background-color: var(--molala_ref_fill);
+        }
+
+        :is(button.chat_page__settings_button, button.chat_page__advance_button, button.chat_page__tap_hint) {
+            color: var(--molala_ref_muted);
+
+            svg {
+                color: var(--molala_ref_icon) !important;
+            }
+        }
+
+        .chat_page__choices > button.chat_page__choice {
+            background: var(--molala_ref_paper) !important;
+            color: var(--molala_ref_ink) !important;
+            border-color: var(--molala_ref_edge) !important;
+
+            svg {
+                color: var(--molala_ref_icon) !important;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover:not(:disabled, :active) {
+                    background: var(--molala_ref_surface) !important;
+                    border-color: var(--molala_ref_tiara) !important;
+                }
+            }
+
+            &:is(:active, [data-pressed]):not(:disabled) {
+                background: var(--molala_ref_track) !important;
+                border-color: var(--molala_ref_tiara) !important;
+            }
+        }
+    }
+
+    :is(
+        .ui_dialog_panel button.ui_button:not(.ui_button_primary, .ui_button_text),
+        .title_phone__modal .title_phone__modal_actions > button.ui_button:not(.ui_button_primary, .ui_button_text),
+        .start_settings .start_settings__actions > button.ui_button:not(.ui_button_primary, .ui_button_text),
+        .ending_page__actions > button.ending_page__button:not(.ending_page__button_primary),
+        .beach_scene__choices:not(:has(> .beach_scene__name_input)) > button
+    ):not(:disabled, [aria-disabled="true"]) {
+        color: var(--molala_ref_rose_ink);
+        background-color: var(--molala_ref_paper);
+        border-color: var(--molala_ref_edge);
+
+        &:is(:focus-visible, :active) {
+            color: var(--molala_ref_rose_ink);
+            background-color: var(--molala_ref_narration);
+            border-color: var(--molala_ref_tiara);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover:not(:active) {
+                color: var(--molala_ref_rose_ink);
+                background-color: var(--molala_ref_surface);
+                border-color: var(--molala_ref_tiara);
+            }
+        }
+    }
+
+    :is(button.ui_dialog_close, button.title_phone__settings) {
+        color: var(--molala_ref_muted);
+
+        svg {
+            color: var(--molala_ref_icon);
+        }
     }
 }
