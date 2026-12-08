@@ -146,7 +146,7 @@
         user-select: none;
         -webkit-user-select: none;
         color: #542d4a;
-        font-size: clamp(8px, 2.83cqw, 15px);
+        font-size: calc(clamp(8px, 2.83cqw, 15px) * var(--molala_font_scale, 1));
         font-weight: 630;
         white-space: nowrap;
         pointer-events: none;
@@ -238,7 +238,7 @@
         border-radius: 6px;
         background: transparent;
         color: #55344d;
-        font-size: clamp(8px, 2.47cqw, 12px);
+        font-size: calc(clamp(8px, 2.47cqw, 12px) * var(--molala_font_scale, 1));
         font-weight: 700;
         white-space: nowrap;
         cursor: pointer;
@@ -277,7 +277,7 @@
         margin: .3cqw 0 0;
         text-align: center;
         color: #654960;
-        font-size: clamp(8px, 2.1cqw, 11px);
+        font-size: calc(clamp(8px, 2.1cqw, 11px) * var(--molala_font_scale, 1));
         line-height: 1.2;
         user-select: none;
 
@@ -306,7 +306,7 @@
             border-radius: 6px;
             background: transparent;
             color: #4f304a;
-            font-size: clamp(8px, 2.56cqw, 13px);
+            font-size: calc(clamp(8px, 2.56cqw, 13px) * var(--molala_font_scale, 1));
             font-weight: 700;
             white-space: nowrap;
             cursor: pointer;
@@ -397,13 +397,13 @@
         }
 
         h2 {
-            font-size: clamp(16px, 4.6cqw, 21px);
+            font-size: calc(clamp(16px, 4.6cqw, 21px) * var(--molala_font_scale, 1));
             line-height: 1.25;
             font-weight: 800;
         }
 
         p {
-            font-size: clamp(12px, 3cqw, 14px);
+            font-size: calc(clamp(12px, 3cqw, 14px) * var(--molala_font_scale, 1));
             line-height: 1.5;
             color: #6d4a60;
         }

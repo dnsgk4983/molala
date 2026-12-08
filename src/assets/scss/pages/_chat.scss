@@ -2057,8 +2057,8 @@
     box-sizing: border-box;
     @include vw(padding, 36);
     @include vw(padding-top, 100);
-    color: #fffaf6;
-    background: linear-gradient(180deg, rgba(75, 39, 47, 0.08), rgba(76, 40, 48, 0.82)), url('../../images/chat_wallpaper.png') center / cover no-repeat;
+    color: var(--chat_ink, #3a2e39);
+    background: #ffd9d6 url('../../images/chat_wallpaper_coral.png') center / 100% 100% no-repeat;
     animation: messenger_profile_enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 
     &__close {
@@ -2089,11 +2089,11 @@
         }
 
         h2 {
-            font-size: max(17px, fn.vw(30));
+            font-size: calc(max(17px, fn.vw(30)) * var(--molala_font_scale, 1));
         }
 
         p {
-            font-size: max(13px, fn.vw(21));
+            font-size: calc(max(13px, fn.vw(21)) * var(--molala_font_scale, 1));
         }
     }
 
@@ -2133,11 +2133,11 @@
         }
 
         small {
-            font-size: max(11px, fn.vw(18));
+            font-size: calc(max(11px, fn.vw(18)) * var(--molala_font_scale, 1));
         }
 
         strong {
-            font-size: max(14px, fn.vw(24));
+            font-size: calc(max(14px, fn.vw(24)) * var(--molala_font_scale, 1));
         }
     }
 
@@ -2151,9 +2151,13 @@
         background: transparent;
         border: 0;
         box-shadow: none;
-        color: inherit;
-        font-size: max(13px, fn.vw(22));
+        color: var(--chat_muted, #7a4a55);
+        font-size: calc(max(13px, fn.vw(22)) * var(--molala_font_scale, 1));
         cursor: pointer;
+
+        &:is(:hover, :focus-visible, :active) {
+            color: var(--chat_ink, #3a2e39);
+        }
 
         svg {
             @include vw(width, 40);

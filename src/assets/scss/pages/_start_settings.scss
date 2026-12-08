@@ -308,7 +308,7 @@
     column-gap: 8px;
     row-gap: 2px;
     color: #76556d;
-    font-size: max(12px, 1rem);
+    font-size: calc(max(12px, 1rem) * var(--molala_font_scale, 1));
 
     output {
         min-width: 4ch;

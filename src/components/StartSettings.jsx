@@ -151,7 +151,7 @@ function StartSettings({ initial_preferences, on_confirm, on_back, on_return_tit
                                 </button>
                             ))}
                         </div>
-                        <p className="start_settings__preview" style={{ fontSize: `calc(1em * ${font_scale})` }}>
+                        <p className="start_settings__preview" style={{ fontSize: `calc(var(--settings_control_size, 14px) * ${font_scale})` }}>
                             공주님, 오늘도 좋은 하루예요 ♡
                         </p>
                     </fieldset>

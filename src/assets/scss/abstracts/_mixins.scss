@@ -2,5 +2,9 @@
 @use './functions' as fn;
 
 @mixin vw($property, $value) {
-    #{$property}: fn.vw($value);
+    @if $property == font-size {
+        font-size: calc(#{fn.vw($value)} * var(--molala_font_scale, 1));
+    } @else {
+        #{$property}: fn.vw($value);
+    }
 }

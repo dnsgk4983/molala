@@ -1,4 +1,4 @@
-// The saved dialogue scale affects only the preview, not the settings controls.
+// Keep consistent typography roles while following the saved reading scale.
 #root .start_settings__panel.ui_dialog_panel:has(> .start_settings__body) {
     --settings_heading_size: clamp(21px, 5.6vw, 26px);
     --settings_control_size: clamp(14px, 3.65vw, 16px);
@@ -27,7 +27,7 @@
     }
 
     .start_settings__body > h1 {
-        font-size: var(--settings_heading_size);
+        font-size: calc(var(--settings_heading_size) * var(--molala_font_scale, 1));
         line-height: 1.25;
     }
 
@@ -39,12 +39,12 @@
         .start_settings__test > .ui_button,
         .start_settings__actions > .ui_button
     ) {
-        font-size: var(--settings_control_size);
+        font-size: calc(var(--settings_control_size) * var(--molala_font_scale, 1));
         line-height: 1.35;
     }
 
     :is(.start_settings__eyebrow, .start_settings__description) {
-        font-size: var(--settings_help_size);
+        font-size: calc(var(--settings_help_size) * var(--molala_font_scale, 1));
         line-height: 1.45;
     }
 

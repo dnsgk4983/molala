@@ -89,7 +89,7 @@
     }
 
     &__hint {
-        font-size: 14px;
+        font-size: calc(14px * var(--molala_font_scale, 1));
         color: #8b4169;
         animation: molala_beach_hint 1600ms ease-in-out infinite alternate;
     }
@@ -199,7 +199,7 @@
         min-height: 0;
         @include vw(padding, 20);
         @include vw(border-radius, 16);
-        font-size: clamp(14px, 2.5cqw, 16px);
+        font-size: calc(clamp(14px, 2.5cqw, 16px) * var(--molala_font_scale, 1));
         line-height: 1.8;
         text-align: left;
         white-space: pre-wrap;
@@ -311,7 +311,7 @@
 }
 
 .title_phone .title_phone__slide_label {
-    font-size: 2.8cqw;
+    font-size: calc(2.8cqw * var(--molala_font_scale, 1));
 }
 
 .prologue_page--full_memo .prologue_page__full_memo {
@@ -383,7 +383,7 @@
     color: #633a4d;
     box-shadow: none;
     font-weight: 730;
-    font-size: clamp(12px, 1.1rem, 14px);
+    font-size: calc(clamp(12px, 1.1rem, 14px) * var(--molala_font_scale, 1));
     cursor: pointer;
     transition: color 160ms ease;
     transform: none;

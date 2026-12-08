@@ -46,7 +46,7 @@ $dialog_border: #e9cfe0;
     > h2,
     > strong {
         margin: 0;
-        font-size: max(17px, fn.vw(28));
+        font-size: calc(max(17px, fn.vw(28)) * var(--molala_font_scale, 1));
         font-weight: 800;
         line-height: 1.4;
         color: $dialog_title;
@@ -54,7 +54,7 @@ $dialog_border: #e9cfe0;
 
     > p {
         margin: 0;
-        font-size: max(13px, fn.vw(20));
+        font-size: calc(max(13px, fn.vw(20)) * var(--molala_font_scale, 1));
         line-height: 1.6;
         color: $dialog_text;
         word-break: keep-all;
@@ -87,7 +87,7 @@ $dialog_border: #e9cfe0;
     min-height: max(44px, fn.vw(62));
     @include vw(padding, 10);
     @include vw(border-radius, 14);
-    font-size: max(13px, fn.vw(20));
+    font-size: calc(max(13px, fn.vw(20)) * var(--molala_font_scale, 1));
     font-weight: 700;
     line-height: 1.35;
     border: 1px solid $dialog_border;

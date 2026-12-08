@@ -25,7 +25,7 @@
         align-items: center;
         flex-shrink: 0;
         color: var(--gallery_accent);
-        font-size: max(12px, 0.92em);
+        font-size: calc(max(12px, 0.92em) * var(--molala_font_scale, 1));
         font-weight: 700;
         font-variant-numeric: tabular-nums;
 
@@ -70,7 +70,7 @@
 
         h1 {
             margin: 0;
-            font-size: clamp(20px, 1.65em, 34px);
+            font-size: calc(clamp(20px, 1.65em, 34px) * var(--molala_font_scale, 1));
             letter-spacing: -0.045em;
             line-height: 1.2;
         }
@@ -82,7 +82,7 @@
 
     p {
         color: var(--gallery_muted);
-        font-size: max(12px, .88em);
+        font-size: calc(max(12px, .88em) * var(--molala_font_scale, 1));
         line-height: 1.45;
         word-break: keep-all;
     }
@@ -93,7 +93,7 @@
 
         h2 {
             margin: 0;
-            font-size: clamp(14px, 1.1em, 18px);
+            font-size: calc(clamp(14px, 1.1em, 18px) * var(--molala_font_scale, 1));
 
             span {
                 margin-inline-start: 3px;
@@ -194,13 +194,13 @@
         }
 
         strong {
-            font-size: max(13px, .95em);
+            font-size: calc(max(13px, .95em) * var(--molala_font_scale, 1));
         }
 
         small {
             margin-top: 3px;
             color: var(--gallery_muted);
-            font-size: max(11px, .83em);
+            font-size: calc(max(11px, .83em) * var(--molala_font_scale, 1));
         }
     }
 

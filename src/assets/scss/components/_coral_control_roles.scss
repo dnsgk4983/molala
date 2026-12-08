@@ -77,7 +77,7 @@
         }
     }
 
-    :is(:is(.ui_dialog_panel, .title_phone__modal) button.ui_button_text, .gallery_page__header button, .messenger_profile__chat) {
+    :is(:is(.ui_dialog_panel, .title_phone__modal) button.ui_button_text, .gallery_page__header button) {
         color: var(--molala_action_muted);
         background-color: transparent;
 

@@ -11,10 +11,7 @@
     --chat_tiara: #c95566;
     --chat_fill: #ff6f7d;
     --chat_track: #ffe0de;
-    background:
-        linear-gradient(#ffd9d6, #ffd9d6),
-        url('../../images/chat_wallpaper.png') center / cover no-repeat #ffd9d6;
-    background-blend-mode: color, normal;
+    background: var(--chat_scene) url('../../images/chat_wallpaper_coral.png') center / 100% 100% no-repeat;
     color: var(--chat_ink);
 
     :is(.chat_page__header, .chat_page__status_bar, .chat_page__header_main, .chat_page__affection_progress, .chat_page__footer) {

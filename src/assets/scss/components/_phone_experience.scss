@@ -36,7 +36,7 @@
 
 .title_phone__ornament {
     color: #93617b;
-    font-size: clamp(10px, 3.4cqw, 19px);
+    font-size: calc(clamp(10px, 3.4cqw, 19px) * var(--molala_font_scale, 1));
     letter-spacing: .14em;
 }
 
@@ -221,7 +221,7 @@
     padding: 2px 7px;
     border-radius: 12px;
     background: #fff8f3;
-    font-size: max(11px, 2.5cqw);
+    font-size: calc(max(11px, 2.5cqw) * var(--molala_font_scale, 1));
     font-weight: 800;
     animation: phone_content_in 200ms ease both;
 }
@@ -502,7 +502,7 @@
     padding: 12px;
     background: #fffafd;
     color: #56354d;
-    font-size: max(16px, 3cqw);
+    font-size: calc(max(16px, 3cqw) * var(--molala_font_scale, 1));
     transition: background-color 220ms ease, border-color 220ms ease;
     user-select: text;
     -webkit-user-select: text;
@@ -616,10 +616,10 @@
 }
 #root .ending_page__divider { margin: .5cqh 0; }
 #root .ending_page__description,
-#root .ending_page__epilogue { font-size: clamp(11px, 2.7cqw, 20px); line-height: 1.45; margin: 0; }
+#root .ending_page__epilogue { font-size: calc(clamp(11px, 2.7cqw, 20px) * var(--molala_font_scale, 1)); line-height: 1.45; margin: 0; }
 #root .ending_page__footer { gap: .7cqh; }
 #root .ending_page__actions { gap: .7cqh; }
-#root .ending_page__restart { min-height: 32px; padding: .8cqh 12px; font-size: clamp(12px, 2.8cqw, 20px); }
+#root .ending_page__restart { min-height: 32px; padding: .8cqh 12px; font-size: calc(clamp(12px, 2.8cqw, 20px) * var(--molala_font_scale, 1)); }
 #root .ending_page__save_art { background: #eed0e5; color: #51344d; border: 0; text-decoration: none; }
 #root .ending_page__save_art:hover { background: #dca8cd; }
 #root .beach_scene__finish { width: auto; align-self: center; padding: 12px 22px; border-radius: 24px; }

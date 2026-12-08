@@ -55,7 +55,7 @@
         font-weight: 750;
         letter-spacing: .18em;
         color: #ffdfb8;
-        font-size: clamp(9px, 2.65cqw, 14px);
+        font-size: calc(clamp(9px, 2.65cqw, 14px) * var(--molala_font_scale, 1));
     }
 
     &__label {
@@ -65,14 +65,14 @@
     &__title {
         margin: 0;
         text-align: center;
-        font-size: clamp(17px, 5.3cqw, 31px);
+        font-size: calc(clamp(17px, 5.3cqw, 31px) * var(--molala_font_scale, 1));
         line-height: 1.15;
         word-break: keep-all;
     }
 
     &__divider {
         color: #ffdfb8;
-        font-size: 9px;
+        font-size: calc(9px * var(--molala_font_scale, 1));
         line-height: 1;
     }
 
@@ -82,7 +82,7 @@
     &__error {
         margin: 0;
         text-align: center;
-        font-size: clamp(11px, 3.35cqw, 16px);
+        font-size: calc(clamp(11px, 3.35cqw, 16px) * var(--molala_font_scale, 1));
         line-height: 1.36;
         word-break: keep-all;
         overflow-wrap: anywhere;
@@ -120,7 +120,7 @@
         border-radius: clamp(7px, 2cqw, 12px);
         background: #f6d6e91a;
         color: #fff4f9;
-        font-size: clamp(11px, 3.45cqw, 16px);
+        font-size: calc(clamp(11px, 3.45cqw, 16px) * var(--molala_font_scale, 1));
         line-height: 1.2;
         font-weight: 740;
         cursor: pointer;
@@ -161,7 +161,7 @@
 
     &__credit {
         color: #e0c8df;
-        font-size: clamp(9px, 2.5cqw, 12px);
+        font-size: calc(clamp(9px, 2.5cqw, 12px) * var(--molala_font_scale, 1));
         letter-spacing: .08em;
     }
 
@@ -176,13 +176,13 @@
             }
 
             .ending_page__title {
-                font-size: clamp(16px, 4.85cqw, 22px);
+                font-size: calc(clamp(16px, 4.85cqw, 22px) * var(--molala_font_scale, 1));
             }
 
             .ending_page__description,
             .ending_page__epilogue,
             .ending_page__thanks {
-                font-size: clamp(11px, 3.3cqw, 13px);
+                font-size: calc(clamp(11px, 3.3cqw, 13px) * var(--molala_font_scale, 1));
             }
         }
     }
