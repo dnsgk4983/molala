@@ -1,4 +1,6 @@
 // Source: 스크립트_v1.1.pdf. Previous saves keep their original scene indexes.
+export const script_revision = '1.1.1';
+
 export const script_v11 = {
     "story": {
         "1": [
@@ -4028,6 +4030,31 @@ export const script_v11 = {
                         "choice_kind": "correct"
                     }
                 ]
+            },
+            {
+                "type": "message",
+                "sender": "molala",
+                "text": "아 그리구!"
+            },
+            {
+                "type": "message",
+                "sender": "molala",
+                "text": "너 휴대폰에 개복치 키링 달려 있잖아."
+            },
+            {
+                "type": "message",
+                "sender": "molala",
+                "text": "내일 나 보이면 그거 들고 흔들어 줘ㅋㅋㅋ"
+            },
+            {
+                "type": "message",
+                "sender": "molala",
+                "text": "사람 많아도 찾기 쉽겠다."
+            },
+            {
+                "type": "message",
+                "sender": "player",
+                "text": "알겠습니다."
             },
             {
                 "type": "message",

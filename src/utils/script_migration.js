@@ -1,6 +1,6 @@
 import { story_data } from '../data/story_data.js';
 import { ending_scripts } from '../data/ending_scripts.js';
-import { script_v11 } from '../data/script_v1_1.js';
+import { script_revision, script_v11 } from '../data/script_v1_1.js';
 import { get_choice_history } from './result_share.js';
 import { get_ending_type } from './ending_logic.js';
 
@@ -80,8 +80,19 @@ function migrate_replies(old_replies, new_replies, queue) {
 }
 
 export function migrate_script_save(saved) {
-    if (!saved || saved.script_revision === '1.1') {
+    if (!saved || saved.script_revision === script_revision) {
         return saved;
+    }
+
+    if (saved.script_revision === '1.1') {
+        // The five restored messages start immediately after the last DAY 7 choice.
+        // A save at the join still sees them; later saves keep their exact next line.
+        const day_seven_join = 70;
+        const restored_messages = 5;
+        const step = Number(saved.day) === 7 && saved.step > day_seven_join
+            ? saved.step + restored_messages
+            : saved.step;
+        return { ...saved, script_revision, step };
     }
 
     const day = Number(saved.day) || 1;
@@ -120,7 +131,7 @@ export function migrate_script_save(saved) {
 
     return {
         ...saved,
-        script_revision: '1.1',
+        script_revision,
         step: next_step,
         // Remove the retired version's repeating scream lines from imported chat history only.
         messages: (Array.isArray(saved.messages) ? saved.messages : []).filter((message) => message?.sender !== 'molala' || !/끼야+아*악/u.test(message.text)),

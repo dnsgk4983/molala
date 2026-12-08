@@ -11,7 +11,7 @@
     --chat_tiara: #c95566;
     --chat_fill: #ff6f7d;
     --chat_track: #ffe0de;
-    background: var(--chat_scene);
+    background: linear-gradient(160deg, rgb(255 239 236 / 14%), rgb(255 218 215 / 23%)), url('../../images/chat_wallpaper.png') center / cover no-repeat var(--chat_scene);
     color: var(--chat_ink);
 
     :is(.chat_page__header, .chat_page__status_bar, .chat_page__header_main, .chat_page__affection_progress, .chat_page__footer) {
@@ -48,7 +48,7 @@
     }
 
     :is(.chat_page__conversation, .chat_page__messages) {
-        background: var(--chat_scene);
+        background: transparent;
     }
 
     :is(.chat_page__settings_button, .chat_page__choices .chat_page__choice svg, .chat_page__advance_button svg, .chat_page__diary_next svg) {

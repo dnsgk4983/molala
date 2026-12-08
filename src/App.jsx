@@ -10,7 +10,7 @@ import BeachScenePage from './pages/BeachScenePage.jsx';
 import CookiePage from './pages/CookiePage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import { load_game, delete_save, start_preview, stop_preview, is_preview } from './utils/save_game.js';
-import { script_v11 } from './data/script_v1_1.js';
+import { script_revision, script_v11 } from './data/script_v1_1.js';
 import StartSettings from './components/StartSettings.jsx';
 import { load_preferences, save_preferences } from './utils/preferences.js';
 import bgm_source from './assets/audio/molala_paper_stars.wav';
@@ -250,7 +250,7 @@ function App() {
         const preview_day = diary ? 1 : day;
         set_bgm_day(preview_day);
         start_preview({
-            script_revision: '1.1',
+            script_revision,
             current_page: 'chat',
             day: preview_day,
             step: diary ? script_v11.story[preview_day].length : 0,

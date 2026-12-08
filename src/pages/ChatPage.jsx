@@ -7,7 +7,7 @@ import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-import { script_v11 } from '../data/script_v1_1.js';
+import { script_revision, script_v11 } from '../data/script_v1_1.js';
 
 const YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/vGSh5jVzS2o';
 
@@ -128,7 +128,7 @@ function get_initial_state() {
         }
 
         return {
-            script_revision: '1.1',
+            script_revision,
             day: saved_day,
             wrong_count: saved_data.wrong_count || 0,
             day_start_affection: saved_data.day_start_affection || 0,
@@ -149,7 +149,7 @@ function get_initial_state() {
     }
 
     return {
-        script_revision: '1.1',
+        script_revision,
         day: 1,
         wrong_count: 0,
         day_start_affection: 0,
