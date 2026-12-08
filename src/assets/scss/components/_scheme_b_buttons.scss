@@ -78,6 +78,43 @@
     --molala_ref_tiara: #c95566;
     --molala_ref_fill: #ff6f7d;
     --molala_ref_track: #ffe0de;
+    .prologue_page.prologue_page--full_memo,
+    .prologue_page--full_memo .prologue_page__full_memo {
+        background-color: var(--molala_ref_surface);
+        color: var(--molala_ref_ink);
+    }
+
+    .prologue_page--full_memo {
+        .prologue_page__memo_heading {
+            background-color: var(--molala_ref_narration);
+            border-color: var(--molala_ref_peach);
+            color: var(--molala_ref_rose_ink);
+        }
+
+        :is(.prologue_page__memo_sheet, .prologue_page__memo_title) {
+            color: var(--molala_ref_ink);
+        }
+
+        .prologue_page__memo_line:nth-last-child(-n + 2) {
+            color: var(--molala_ref_muted);
+        }
+    }
+
+    .beach_scene {
+        .beach_scene__dialogue {
+            background-color: var(--molala_ref_narration);
+            border-color: var(--molala_ref_peach);
+            box-shadow: 0 12px 40px rgb(93 41 64 / 18%);
+        }
+
+        .beach_scene__dialogue_button {
+            color: var(--molala_ref_ink);
+        }
+
+        :is(.beach_scene__speaker, .beach_scene__hint) {
+            color: var(--molala_ref_muted);
+        }
+    }
 
     .chat_page .chat_page__header > .phone_status_bar {
         background: var(--molala_ref_ink) !important;
