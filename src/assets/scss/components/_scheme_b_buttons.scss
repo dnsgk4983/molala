@@ -111,8 +111,24 @@
             color: var(--molala_ref_ink);
         }
 
-        :is(.beach_scene__speaker, .beach_scene__hint) {
-            color: var(--molala_ref_muted);
+        .beach_scene__dialogue:has(> .beach_scene__dialogue_button) {
+            background-color: var(--molala_ref_surface);
+        }
+
+        .beach_scene__speaker {
+            display: table;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background-color: #ffe5df;
+            color: #b84a5b;
+        }
+
+        .beach_scene__line {
+            color: var(--molala_ref_ink);
+        }
+
+        .beach_scene__hint {
+            color: var(--molala_ref_icon);
         }
     }
 
