@@ -5,7 +5,6 @@ import profile_sunfish from '../assets/images/profile_sunfish.png';
 import { knight_memo_title } from '../data/knight_memo.js';
 
 const { memo: knight_memo_lines, thoughts: inner_thoughts } = script_v11;
-
 export default function ProloguePage({ on_complete }) {
     const [memo_count, set_memo_count] = useState(0);
     const [thought_count, set_thought_count] = useState(0);
@@ -105,7 +104,7 @@ export default function ProloguePage({ on_complete }) {
                         key={thought_count}
                     >
                         <p className="prologue_page__thought_text">
-                            ({inner_thoughts[thought_count - 1]})
+                            ({inner_thoughts[thought_count - 1].replace(/ (?=메모장이|무슨 설정집|대체 뭐 하는)/u, '\n')})
                         </p>
                         <span className="prologue_page__thought_hint" aria-hidden="true">⌄</span>
                     </button>

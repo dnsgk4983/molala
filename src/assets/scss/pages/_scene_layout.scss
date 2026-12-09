@@ -1,4 +1,5 @@
 @use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as fn;
 
 .chat_page {
     animation: scene_enter 280ms ease-out both;
@@ -768,4 +769,18 @@
 .chat_page__messages > [data-restored="true"],
 .chat_page__footer .chat_page__choice_reveal[data-restored="true"] {
     animation: none;
+}
+
+.prologue_page--full_memo .prologue_page__thought_dialog {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-block-size: clamp(114px, 18dvh, 150px);
+    padding-block: clamp(18px, 3dvh, 24px);
+}
+
+.prologue_page--full_memo .prologue_page__thought_text {
+    white-space: pre-line;
+    text-wrap: balance;
+    font-size: calc(max(14px, #{fn.vw(23)}) * var(--molala_font_scale, 1));
 }

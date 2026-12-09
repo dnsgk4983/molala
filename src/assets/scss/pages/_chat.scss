@@ -2151,23 +2151,23 @@
         background: transparent;
         border: 0;
         box-shadow: none;
-        color: #fffaf6;
+        color: #68384a;
         font-size: calc(max(13px, fn.vw(22)) * var(--molala_font_scale, 1));
         cursor: pointer;
-        transition: color 180ms ease;
+        transition: all 0.3s;
 
         &:focus-visible {
-            color: #ffe0dc;
+            color: #872e4f;
         }
 
         @media (hover: hover) and (pointer: fine) {
             &:hover {
-                color: #ffe0dc;
+                color: #872e4f;
             }
         }
 
         &:active {
-            color: #ffd1ce;
+            color: #572438;
         }
 
         svg {

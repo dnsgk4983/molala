@@ -88,8 +88,7 @@ function BeachScenePage({
         expression = lines[index].expression;
     }
     const background = images['beach_evening.png'] || images['intro_beach.png'];
-    const is_normal_ending = ending_type === 'normal';
-    const character = images[is_normal_ending ? 'beach_molala_normal.png' : 'beach_molala.png'];
+    const character = images['beach_molala.png'];
     const expression_layers = [
         { cue: 'composed', src: images['beach_molala_face_composed.webp'] },
         { cue: 'soft', src: images['beach_molala_face_soft.webp'] }
@@ -178,9 +177,9 @@ function BeachScenePage({
             <div className="beach_scene__shade" />
             <div className="beach_scene__stage">
                 {character && ending_type !== 'bad' && is_meeting && (
-                    <div className="beach_scene__character" data-normal={is_normal_ending || undefined} role="img" aria-label="해변에 서 있는 모라라">
+                    <div className="beach_scene__character" role="img" aria-label="해변에 서 있는 모라라">
                         <img src={character} alt="" draggable="false" />
-                        {!is_normal_ending && expression_layers.filter(({ src }) => src).map(({ cue, src }) => (
+                        {expression_layers.filter(({ src }) => src).map(({ cue, src }) => (
                             <img
                                 key={cue}
                                 className="beach_scene__character_face"
