@@ -64,6 +64,9 @@ export function load_game() {
         const migrated = migrate_script_save(normalized);
         if (migrated !== normalized) {
             try {
+                if (['1.1', '1.1.1'].includes(parsed_data.script_revision) && !localStorage.getItem(save_key + '_before_script_v112')) {
+                    localStorage.setItem(save_key + '_before_script_v112', saved_data);
+                }
                 if (!localStorage.getItem(save_key + '_before_script_v11')) {
                     localStorage.setItem(save_key + '_before_script_v11', saved_data);
                 }
@@ -106,6 +109,7 @@ export function delete_save() {
     try {
         localStorage.removeItem(save_key);
         localStorage.removeItem(save_key + '_before_script_v11');
+        localStorage.removeItem(save_key + '_before_script_v112');
         localStorage.removeItem(legacy_save_key);
         localStorage.removeItem('morara_save_v1');
         return true;

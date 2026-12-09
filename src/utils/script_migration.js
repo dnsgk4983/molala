@@ -1,3 +1,4 @@
+import { script_v111_resume } from '../data/script_v1_1_resume.js';
 import { story_data } from '../data/story_data.js';
 import { ending_scripts } from '../data/ending_scripts.js';
 import { script_revision, script_v11 } from '../data/script_v1_1.js';
@@ -17,7 +18,8 @@ function event_key(event, count) {
     if (!event.text) {
         return event.type + ':' + (event.title || '');
     }
-    return (event.sender || event.speaker || event.type || '') + ':' +
+    const speaker = event.speaker === '???' ? '모라라' : event.speaker;
+    return (event.sender || speaker || event.type || '') + ':' +
         event.text.normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '');
 }
 
@@ -79,20 +81,45 @@ function migrate_replies(old_replies, new_replies, queue) {
     return new_replies.slice(consumed);
 }
 
+function migrate_v111_save(saved) {
+    const day = Number(saved.day) || 1;
+    const mappings = new Map();
+    function get_step(entry_day, step) {
+        if (!mappings.has(entry_day)) {
+            mappings.set(entry_day, step_mapper(
+                script_v111_resume.story[entry_day] || [],
+                script_v11.story[entry_day] || []
+            ));
+        }
+        return mappings.get(entry_day)(step);
+    }
+
+    const ending = get_ending_type(saved);
+    const get_beach_step = step_mapper(script_v111_resume.endings[ending], script_v11.endings[ending]);
+    const beach_choices = Array.isArray(saved.beach_choices) ? saved.beach_choices : [];
+
+    // Option positions retain their earlier meanings. Leave the selected reply in
+    // flight (including a partly read exchange), and do not award any points twice.
+    return {
+        ...saved,
+        script_revision,
+        step: get_step(day, saved.step || 0),
+        choice_history: get_choice_history(saved).map(([entry_day, step, index]) => [entry_day, get_step(entry_day, step), index]),
+        beach_position: get_beach_step(Number(saved.beach_position) || 0),
+        beach_choices: beach_choices.map(([step, index]) => [get_beach_step(step), index])
+    };
+}
+
 export function migrate_script_save(saved) {
     if (!saved || saved.script_revision === script_revision) {
         return saved;
     }
 
-    if (saved.script_revision === '1.1') {
-        // The five restored messages start immediately after the last DAY 7 choice.
-        // A save at the join still sees them; later saves keep their exact next line.
-        const day_seven_join = 70;
-        const restored_messages = 5;
-        const step = Number(saved.day) === 7 && saved.step > day_seven_join
-            ? saved.step + restored_messages
+    if (saved.script_revision === '1.1' || saved.script_revision === '1.1.1') {
+        const step = saved.script_revision === '1.1' && Number(saved.day) === 7 && saved.step > 70
+            ? saved.step + 5
             : saved.step;
-        return { ...saved, script_revision, step };
+        return migrate_v111_save({ ...saved, step });
     }
 
     const day = Number(saved.day) || 1;
