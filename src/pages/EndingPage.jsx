@@ -1,10 +1,13 @@
 import { ending_data } from '../data/ending_data.js';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { load_game } from '../utils/save_game.js';
+import { is_preview, load_game } from '../utils/save_game.js';
 import { unlock_ending } from '../utils/unlocks.js';
 import { get_ending_type } from '../utils/ending_logic.js';
-import { get_ending_choice_summary, make_ending_image } from '../utils/ending_image.js';
+import { get_ending_choice_summary } from '../utils/ending_image.js';
+
+import { ending_heart, get_traits, save_certificate } from '../utils/ending_certificate.js';
+import '../assets/scss/pages/_ending_result.scss';
 
 const image_modules = import.meta.glob(
     '../assets/images/**/*.{png,jpg,jpeg,webp}',
@@ -26,7 +29,15 @@ function EndingPage({ on_return_title }) {
     const page_ref = useRef(null);
     const content_ref = useRef(null);
     const [scrollable, set_scrollable] = useState(false);
-    const [ending_type] = useState(() => get_ending_type(load_game()));
+    const [saved] = useState(() => load_game() || {});
+    const ending_type = get_ending_type(saved);
+    const preview_counts = ending_type === 'true'
+        ? { correct: 7, joke: 2, wrong: 1 }
+        : { correct: 4, joke: 3, wrong: 3 };
+    const traits = get_traits(is_preview() && saved.ending_result_preview
+        ? { counts: preview_counts }
+        : get_ending_choice_summary(saved, ending_type));
+    const affection = Math.max(0, Math.min(100, Math.round(Number(saved.affection) || 0)));
     const ending = ending_data[ending_type];
 
     useEffect(() => {
@@ -51,19 +62,11 @@ function EndingPage({ on_return_title }) {
     const [saving, set_saving] = useState(false);
 
     const save_result_image = async () => {
-        if (saving || !ending_image) return;
+        if (saving) return;
         set_share_error('');
         set_saving(true);
         try {
-            const saved = load_game() || {};
-            const blob = await make_ending_image({
-                image: ending_image,
-                ending,
-                ending_type,
-                player_name: saved.player_name,
-                affection: saved.affection,
-                choice_summary: get_ending_choice_summary(saved, ending_type)
-            });
+            const blob = await save_certificate({ ending, player_name: saved.player_name, affection, traits });
             if (!blob) throw new Error('image');
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -91,6 +94,7 @@ function EndingPage({ on_return_title }) {
 
         const context = gsap.context(() => {
             const timeline = gsap.timeline({
+                delay: 0.28,
                 defaults: {
                     ease: 'power2.out'
                 }
@@ -106,20 +110,45 @@ function EndingPage({ on_return_title }) {
                     duration: 1.05
                 }, '-=0.2')
                 .from([
-                    '.ending_page__label',
                     '.ending_page__title',
                     '.ending_page__divider',
                     '.ending_page__description',
                     '.ending_page__epilogue'
                 ], {
                     autoAlpha: 0,
-                    stagger: 0.12,
-                    duration: 0.5
-                }, '-=0.4')
+                    stagger: 0.32,
+                    duration: 0.76,
+                    ease: 'sine.inOut'
+                }, '-=0.1')
+                .from('.ending_result__stats', {
+                    autoAlpha: 0,
+                    duration: 0.45
+                }, '-=0.12')
                 .from('.ending_page__footer', {
                     autoAlpha: 0,
                     duration: 0.5
                 }, '-=0.2');
+
+            const meters = content_ref.current.querySelectorAll('[data_result_meter]');
+            meters.forEach((meter) => {
+                const fill = meter.querySelector('.ending_result__fill');
+                const number = meter.querySelector('.ending_result__number');
+                const target = Number(meter.getAttribute('data_result_meter'));
+                const counter = { value: 0 };
+                const render = () => {
+                    fill.style.transform = 'scaleX(' + counter.value / 100 + ')';
+                    number.textContent = Math.round(counter.value);
+                };
+                render();
+                if (target <= 0) return;
+
+                timeline.to(counter, {
+                    value: target,
+                    duration: meter.classList.contains('ending_result__score') ? 1.12 : 0.86,
+                    ease: 'sine.inOut',
+                    onUpdate: render
+                }, '+=0.17');
+            });
         }, content_ref);
 
         return () => context.revert();
@@ -127,14 +156,14 @@ function EndingPage({ on_return_title }) {
 
     return (
         <section
-            className="ending_page"
+            className="ending_page ending_result"
             ref={page_ref}
             tabIndex={scrollable ? 0 : undefined}
             aria-labelledby="ending_heading"
         >
             <div className="ending_page__content" ref={content_ref}>
                 <span className="ending_page__eyebrow">
-                    THE END
+                    ✦ {ending.label} ✦
                 </span>
 
                 <div className="ending_page__artwork">
@@ -151,12 +180,10 @@ function EndingPage({ on_return_title }) {
                 </div>
 
                 <div className="ending_page__center">
-                    <span className="ending_page__label">
-                        {ending.label}
-                    </span>
+
 
                     <h1 className="ending_page__title" id="ending_heading">
-                        {ending.title}
+                        {ending_type === 'true' ? '새로운 코랄기사단장' : ending.title}
                     </h1>
 
                     <div className="ending_page__divider" aria-hidden="true">
@@ -164,21 +191,47 @@ function EndingPage({ on_return_title }) {
                     </div>
 
                     <p className="ending_page__description">
-                        {ending.description}
+                        {ending_type === 'true'
+                            ? '우연히 주운 휴대폰에서 시작된 일곱 날.\n오늘부로 코랄기사단장에 임명되었습니다.\n이제는 내 이름으로 공주님께 답장합니다.'
+                            : '기사단장으로 보낸 일곱 날은 여기까지.\n산호왕국에 새로운 코랄단으로 입국하였습니다.\n이제는 채팅창에서, 내 이름으로 공주님을 만납니다.'}
                     </p>
-
                     <p className="ending_page__epilogue">
-                        {ending.epilogue}
+                        {ending_type === 'true' ? '모라라 공주님과 함께할 모든 날.' : '모라라 공주님과 함께한 7일.'}
                     </p>
                 </div>
-
+                <section className="ending_result__stats" aria-label="플레이 결과">
+                    <div className="ending_result__score" data_result_meter={affection}>
+                        <div className="ending_result__score_heading">
+                            <span>모라라 공주님 호감도</span>
+                            <strong aria-label={affection + '점 / 100점'}>
+                                <span className="ending_result__score_value" aria-hidden="true">
+                                    <svg className="ending_result__heart" viewBox="0 0 24 24" focusable="false">
+                                        <path d={ending_heart.path} fill={ending_heart.color} />
+                                    </svg>
+                                    <span className="ending_result__number">{affection}</span>
+                                    <small>/ 100점</small>
+                                </span>
+                            </strong>
+                        </div>
+                        <span className="ending_result__track ending_result__track_score" aria-hidden="true">
+                            <i className="ending_result__fill" style={{ transform: 'scaleX(' + affection / 100 + ')' }} />
+                        </span>
+                    </div>
+                    <div>나의 코랄단 성향은?</div>
+                    <strong>{traits.label}</strong>
+                    <ul>{traits.rows.map((row) => (
+                        <li key={row.kind} data_result_meter={row.percent}>
+                            <span>{row.label}</span>
+                            <span className="ending_result__track" aria-hidden="true">
+                                <i className="ending_result__fill" style={{ transform: 'scaleX(' + row.percent / 100 + ')', backgroundColor: row.color }} />
+                            </span>
+                            <span aria-label={row.percent + '퍼센트'}><span aria-hidden="true"><span className="ending_result__number">{row.percent}</span>%</span></span>
+                        </li>
+                    ))}</ul>
+                </section>
                 <div className="ending_page__footer">
-                    <p className="ending_page__thanks">
-                        {ending_type === 'true' ? '모라라 공주님과 함께할 모든 날' : '모라라 공주님과 함께한 7일'}
-                    </p>
-
                     <div className="ending_page__actions">
-                        <button className="ending_page__button" type="button" onClick={save_result_image} disabled={saving || !ending_image}>
+                        <button className="ending_page__button" type="button" onClick={save_result_image} disabled={saving}>
                             {saving ? '이미지 준비 중…' : '이미지로 저장'}
                         </button>
                         <button className="ending_page__button ending_page__button_primary" type="button" onClick={on_return_title}>

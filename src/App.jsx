@@ -254,7 +254,10 @@ function App() {
             current_page: 'chat',
             day: preview_day,
             step: diary ? script_v11.story[preview_day].length : 0,
-            affection: target.endsWith('_true') ? 100 : 0,
+            affection: ending
+                ? (target.endsWith('_true') ? 88 : 56)
+                : (target.endsWith('_true') ? 100 : 0),
+            ending_result_preview: ending,
             wrong_count: death ? 3 : 0,
             player_name: ending ? '테스터' : '',
             messages: []
