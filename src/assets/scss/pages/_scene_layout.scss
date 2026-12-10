@@ -64,7 +64,7 @@
     }
 
     &__dialogue_button {
-        min-height: clamp(94px, 16cqh, 148px);
+        min-height: calc(var(--beach_art_reserve) + 8px);
         gap: 4px;
         padding: clamp(10px, 2.2cqw, 20px);
         cursor: pointer;
@@ -775,12 +775,29 @@
     display: grid;
     align-content: center;
     justify-items: center;
-    min-block-size: clamp(114px, 18dvh, 150px);
+    min-block-size: calc(clamp(114px, 18dvh, 150px) + 6px);
     padding-block: clamp(18px, 3dvh, 24px);
 }
 
 .prologue_page--full_memo .prologue_page__thought_text {
-    white-space: pre-line;
-    text-wrap: balance;
+    white-space: normal;
     font-size: calc(max(14px, #{fn.vw(23)}) * var(--molala_font_scale, 1));
+}
+
+@media (max-width: 420px) {
+    .prologue_page--full_memo .prologue_page__thought_overlay,
+    .prologue_page--full_memo .prologue_page__thought_dialog {
+        padding-inline: 8px;
+    }
+}
+
+@media (max-width: 350px) {
+    .prologue_page--full_memo .prologue_page__thought_overlay,
+    .prologue_page--full_memo .prologue_page__thought_dialog {
+        padding-inline: 3px;
+    }
+
+    .prologue_page--full_memo .prologue_page__thought_text {
+        font-size: calc(13px * var(--molala_font_scale, 1));
+    }
 }
