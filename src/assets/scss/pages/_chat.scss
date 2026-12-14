@@ -1696,6 +1696,19 @@
     }
 }
 
+@keyframes molala_easter_bounce {
+    0%, 24%, 45%, 100% {
+        transform: translateY(0);
+    }
+
+    12% {
+        transform: translateY(-10px);
+    }
+
+    34% {
+        transform: translateY(-5px);
+    }
+}
 .molala_easter {
     position: relative;
     display: flex;
@@ -1716,6 +1729,9 @@
         @include vw(height, 160);
         border-radius: 50%;
         object-fit: cover;
+        @media (prefers-reduced-motion: no-preference) {
+            animation: molala_easter_bounce 1180ms ease-in-out infinite;
+        }
     }
 
     p {

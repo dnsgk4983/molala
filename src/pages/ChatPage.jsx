@@ -1,7 +1,7 @@
 import { get_choice_history } from '../utils/result_share.js';
 import DiaryDialog from '../components/DiaryDialog.jsx';
 import DialogClose from '../components/DialogClose.jsx';
-import sunfish_portrait from '../assets/images/profile_sunfish.png';
+import sunfish_cutin from '../assets/images/sunfish.png';
 import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -63,8 +63,8 @@ const chat_image_dimensions = {
     'day07_festival.png': [1672, 941],
     'day07_meeting.png': [1086, 1448],
     'ending_bad.png': [1086, 1448],
-    'ending_normal.png': [1086, 1448],
-    'ending_true.png': [1086, 1448],
+    'ending_normal.png': [3840, 2400],
+    'ending_true.png': [3840, 2400],
     'extra_seagull.png': [1448, 1086],
     'gallery_cover.png': [1448, 1086],
     'intro_beach.png': [941, 1672],
@@ -1154,7 +1154,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                 <div className="chat_page__return_overlay chat_page__death_overlay ui_dialog_backdrop">
                     <div className="chat_page__return_dialog ui_dialog_panel" role="dialog" aria-modal="true" aria-labelledby="sunfish_death_title">
                         <div className="chat_page__death_cutin" aria-hidden="true">
-                            <img src={sunfish_portrait} alt="" />
+                            <img src={sunfish_cutin} alt="" />
                         </div>
                         <strong id="sunfish_death_title">개복치 돌연사!</strong>
                         <p>오늘의 이야기를 다시 시작해 볼까요?</p>
@@ -1227,7 +1227,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                 <div className="molala_media_overlay" role="dialog" aria-modal="true" aria-label="이스터 에그">
                     <div className="molala_easter ui_dialog_panel" onClick={(event) => event.stopPropagation()}>
                         <DialogClose on_close={close_easter} disabled={!easter_can_close} />
-                        <img src={image_map['profile_sunfish.png']} alt="개복치" />
+                        <img src={image_map['eastegg.png']} alt="이스터 에그 일러스트" />
                         <p>아니 단장아!! 답장 좀 천천히 읽으라고!!</p>
                         <button className="molala_easter__confirm ui_button ui_button_primary" type="button" disabled={!easter_can_close} onClick={close_easter}>알겠습니다, 공주님.</button>
                     </div>
