@@ -1,3 +1,14 @@
+import chat_wallpaper from './assets/images/chat_wallpaper_coral.png';
+import profile_sunfish from './assets/images/profile_sunfish.png';
+import selfie from './assets/images/day03_selfie.png';
+import beach_background from './assets/images/beach_evening.png';
+import beach_character from './assets/images/beach_molala.png';
+import beach_face_composed from './assets/images/beach_molala_face_composed.webp';
+import beach_face_soft from './assets/images/beach_molala_face_soft.webp';
+import ending_normal from './assets/images/ending_normal.png';
+import ending_true from './assets/images/ending_true.png';
+import ending_bad from './assets/images/ending_bad.png';
+import { get_ending_type } from './utils/ending_logic.js';
 import DialogClose from './components/DialogClose.jsx';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -17,6 +28,8 @@ import bgm_source from './assets/audio/molala_paper_stars.wav';
 import winter_bgm_source from './assets/audio/molala_warm_snow.wav';
 import ending_bgm_source from './assets/audio/molala_ending_letter.wav';
 
+const ending_images = { normal: ending_normal, true: ending_true, bad: ending_bad };
+
 const PAGE = {
     LOADING: 'loading',
     TITLE: 'title',
@@ -34,6 +47,7 @@ function get_initial_page() {
 
 function App() {
     const [current_page, set_current_page] = useState(get_initial_page);
+    const [pending_scene, set_pending_scene] = useState(null);
     const [preferences, set_preferences] = useState(load_preferences);
     const [beach_preview, set_beach_preview] = useState(null);
     const [preview_revision, set_preview_revision] = useState(0);
@@ -109,10 +123,10 @@ function App() {
         );
     }, [preferences.font_scale]);
 
-    const handle_loading_complete = () => {
+    const handle_loading_complete = useCallback(() => {
         set_has_save(load_game() !== null);
         set_current_page(PAGE.TITLE);
-    };
+    }, []);
 
     const handle_start = () => {
         if (has_save) {
@@ -158,18 +172,47 @@ function App() {
         set_settings_open(false);
     };
 
+    const enter_scene = (page) => {
+        const saved = load_game() || {};
+        const images = page === PAGE.CHAT
+            ? [chat_wallpaper, profile_sunfish, ...(Number(saved.day) > 3 ? [selfie] : [])]
+            : page === PAGE.BEACH
+                ? [beach_background, beach_character, beach_face_composed, beach_face_soft]
+                : page === PAGE.ENDING
+                    ? [ending_images[get_ending_type(saved)]].filter(Boolean)
+                    : [];
+        if (images.length === 0) {
+            set_current_page(page);
+            return;
+        }
+        set_pending_scene({ page, images });
+    };
+
+    const finish_scene = useCallback(() => {
+        if (!pending_scene) return;
+        set_current_page(pending_scene.page);
+        set_pending_scene(null);
+    }, [pending_scene]);
+
+    useEffect(() => {
+        if (current_page !== PAGE.PROLOGUE) return;
+        const image = new Image();
+        image.fetchPriority = 'low';
+        image.src = chat_wallpaper;
+    }, [current_page]);
+
     const continue_game = () => {
         set_bgm_playing(preferences.bgm_enabled);
         const game_data = load_game();
         set_bgm_day(Number(game_data?.day) || 1);
 
         if (game_data?.ending_confirmed === true) {
-            set_current_page(PAGE.ENDING);
+            enter_scene(PAGE.ENDING);
             return;
         }
 
         if (game_data?.beach_started === true) {
-            set_current_page(PAGE.BEACH);
+            enter_scene(PAGE.BEACH);
             return;
         }
 
@@ -183,7 +226,7 @@ function App() {
         );
 
         if (has_progress) {
-            set_current_page(PAGE.CHAT);
+            enter_scene(PAGE.CHAT);
             return;
         }
 
@@ -203,16 +246,16 @@ function App() {
     };
 
     const handle_prologue_complete = () => {
-        set_current_page(PAGE.CHAT);
+        enter_scene(PAGE.CHAT);
     };
 
     const handle_enter_ending = () => {
         set_settings_open(false);
-        set_current_page(PAGE.BEACH);
+        enter_scene(PAGE.BEACH);
     };
 
     const handle_beach_complete = () => {
-        set_current_page(PAGE.ENDING);
+        enter_scene(PAGE.ENDING);
     };
 
     const handle_ending_complete = () => {
@@ -393,6 +436,7 @@ function App() {
         <>
             <audio ref={bgm_ref} src={active_bgm_source} loop preload="none" hidden />
             {render_page()}
+            {pending_scene && <LoadingPage on_complete={finish_scene} resources={pending_scene.images} overlay />}
             {is_preview() && (
                 <button className="start_settings__preview_exit" type="button" onClick={handle_return_title}>TEST · 종료</button>
             )}

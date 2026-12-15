@@ -1,11 +1,11 @@
 import { get_choice_history } from '../utils/result_share.js';
 import DiaryDialog from '../components/DiaryDialog.jsx';
 import DialogClose from '../components/DialogClose.jsx';
-import sunfish_crown from '../assets/images/asset1.png';
-import sunfish_body from '../assets/images/asst2.png';
-import sunfish_halo from '../assets/images/asset3.png';
-import sunfish_spirit from '../assets/images/asst3.png';
-import sunfish_still from '../assets/images/asset4.png';
+import sunfish_crown from '../assets/images/death_crown_display.png';
+import sunfish_body from '../assets/images/death_body_display.png';
+import sunfish_spirit from '../assets/images/death_spirit_display.png';
+import sunfish_still from '../assets/images/death_still_display.png';
+import sunfish_sand from '../assets/images/death_beach_display.webp';
 import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -84,35 +84,66 @@ const chat_image_dimensions = {
     'title_bg.png': [941, 1672],
 };
 
+const sunfish_layers = [sunfish_body, sunfish_crown, sunfish_spirit];
+const sunfish_prepared = new Map();
+const sunfish_motion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function prepare_sunfish(src) {
+    if (sunfish_prepared.has(src)) return sunfish_prepared.get(src);
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = src;
+    const task = image.decode().then(() => image, (error) => {
+        sunfish_prepared.delete(src);
+        throw error;
+    });
+    sunfish_prepared.set(src, task);
+    return task;
+}
+
 function SunfishCutin() {
     const art_ref = useRef(null);
+    const [reduced, set_reduced] = useState(() => sunfish_motion().matches);
     const [art_state, set_art_state] = useState('loading');
 
     useEffect(() => {
+        const preference = sunfish_motion();
+        const change = () => {
+            set_art_state('loading');
+            set_reduced(preference.matches);
+        };
+        preference.addEventListener('change', change);
+        return () => preference.removeEventListener('change', change);
+    }, []);
+
+    useEffect(() => {
+        if (reduced) return;
         let active = true;
         const layers = Array.from(art_ref.current.querySelectorAll('.chat_page__death_layer'));
-
         Promise.all(layers.map((layer) => layer.decode())).then(() => {
             if (active) set_art_state('ready');
         }).catch(() => {
             if (active) set_art_state('fallback');
         });
-
         return () => {
             active = false;
         };
-    }, []);
+    }, [reduced]);
 
     return (
         <div className="chat_page__death_cutin" aria-hidden="true">
-            <div className="chat_page__death_art" ref={art_ref} data-art-state={art_state}>
-                <img className="chat_page__death_still" src={sunfish_still} alt="" />
-                <img className="chat_page__death_layer chat_page__death_body" src={sunfish_body} alt="" />
-                <img className="chat_page__death_layer chat_page__death_crown" src={sunfish_crown} alt="" />
-                <div className="chat_page__death_soul">
-                    <img className="chat_page__death_layer chat_page__death_spirit" src={sunfish_spirit} alt="" />
-                    <img className="chat_page__death_layer chat_page__death_halo" src={sunfish_halo} alt="" />
-                </div>
+            <div className="chat_page__death_art" ref={art_ref} data-art-state={reduced ? 'fallback' : art_state}>
+                {reduced || art_state === 'fallback' ? (
+                    <img className="chat_page__death_still" src={sunfish_still} alt="" />
+                ) : (
+                    <>
+                        <img className="chat_page__death_layer chat_page__death_body" src={sunfish_body} alt="" />
+                        <img className="chat_page__death_layer chat_page__death_crown" src={sunfish_crown} alt="" />
+                        <div className="chat_page__death_soul">
+                            <img className="chat_page__death_layer chat_page__death_spirit" src={sunfish_spirit} alt="" />
+                        </div>
+                    </>
+                )}
             </div>
         </div>
     );
@@ -458,7 +489,16 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
         };
     }, [tiara_progress]);
 
-    const is_dead = (game_state.wrong_count || 0) >= 3;
+    const wrong_count = game_state.wrong_count || 0;
+    const is_dead = wrong_count >= 3;
+
+    useEffect(() => {
+        if (wrong_count !== 2) return;
+        const files = sunfish_motion().matches ? [sunfish_still] : sunfish_layers;
+        for (const src of [sunfish_sand, ...files]) {
+            prepare_sunfish(src).catch(() => {});
+        }
+    }, [wrong_count]);
     const is_choice = current_step?.type === 'choice';
     const restored_choice = restored_count > 0 &&
         step === initial_state_ref.current.step &&
