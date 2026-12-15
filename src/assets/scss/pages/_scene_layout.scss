@@ -35,43 +35,93 @@
     }
 
     &__death_cutin {
-        @include vw(height, 210);
-        @include vw(border-radius, 18);
         position: relative;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         place-items: center;
-        overflow: hidden;
+        min-inline-size: 0;
         flex-shrink: 0;
-        background: repeating-linear-gradient(-30deg, #432b54 0 12px, #503360 12px 24px);
+        isolation: isolate;
+        overflow: clip;
+        pointer-events: none;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: url('../../images/intro_beach.png') center bottom / 133% auto no-repeat;
+            mask-image: radial-gradient(ellipse closest-side, #000 42%, transparent);
+        }
+    }
+
+    &__death_art {
+        position: relative;
+        inline-size: min(100%, 76vw, 34dvh, 300px);
+        aspect-ratio: 1;
+        container-type: inline-size;
+        user-select: none;
 
         img {
-            @include vw(width, 152);
-            aspect-ratio: 1;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid #ffdbef;
-            animation: sunfish_cutin 1.9s linear both;
-        }
-
-        &::before,
-        &::after {
-            content: "";
             position: absolute;
-            top: calc(50% + 12px);
-            left: calc(50% + 14px);
-            @include vw(width, 11);
-            aspect-ratio: 1;
-            border: 1px solid #ffe8f4;
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0;
-            animation: sunfish_bubble 780ms 840ms ease-out both;
+            inset: 0;
+            inline-size: 100cqi;
+            block-size: 100cqi;
+            object-fit: contain;
+            scale: .92;
+            transform-origin: center 85%;
         }
+    }
 
-        &::after {
-            left: calc(50% - 10px);
-            @include vw(width, 7);
-            animation-delay: 1.06s;
+    &__death_layer {
+        visibility: hidden;
+    }
+
+    &__death_soul {
+        position: absolute;
+        inset: 0;
+        visibility: hidden;
+    }
+
+    &__death_spirit {
+        // Register the pink drawing against the grey one on their shared canvas.
+        transform: translate(1.11cqi, 24.81cqi);
+    }
+
+    &__death_art[data-art-state='loading'] {
+        @media (prefers-reduced-motion: no-preference) {
+            .chat_page__death_still {
+                visibility: hidden;
+            }
+
+            .chat_page__death_spirit {
+                visibility: visible;
+            }
+        }
+    }
+
+    &__death_art[data-art-state='ready'] {
+        @media (prefers-reduced-motion: no-preference) {
+            .chat_page__death_still {
+                visibility: hidden;
+            }
+
+            :is(.chat_page__death_layer, .chat_page__death_soul) {
+                visibility: visible;
+            }
+
+            .chat_page__death_soul {
+                animation: sunfish_soul_departure 3s both;
+            }
+
+            .chat_page__death_halo {
+                visibility: hidden;
+            }
+
+            .chat_page__death_crown {
+                transform-origin: 83% 73%;
+                animation: sunfish_crown_drop 3s both;
+            }
         }
     }
 }
@@ -165,80 +215,51 @@
     to { opacity: 1; }
 }
 
-@keyframes sunfish_cutin {
-    0%, 10% {
+@keyframes sunfish_soul_departure {
+    0%, 33% {
+        opacity: 1;
         transform: none;
-        opacity: 1;
+        animation-timing-function: cubic-bezier(.4, 0, .4, 1);
     }
 
-    19% {
-        transform: translate(-5px, -12px) rotate(-11deg) scale(1.035, .96);
+    61% {
+        opacity: .73;
+        transform: translateY(-9cqi);
         animation-timing-function: ease-out;
     }
 
-    28% {
-        transform: translate(4px, -5px) rotate(9deg);
-        animation-timing-function: ease-in-out;
-    }
-
-    38% {
-        transform: translate(-2px, -8px) rotate(-5deg);
-    }
-
-    48% {
-        transform: translate(3px, -5px) rotate(5deg);
-        animation-timing-function: cubic-bezier(.48, .03, .82, .76);
-    }
-
-    66% {
-        transform: translate(14px, 16px) rotate(76deg);
-        opacity: 1;
-        animation-timing-function: ease-in-out;
-    }
-
-    80% {
-        transform: translate(18px, 13px) rotate(82deg) scale(1.01, .98);
-        animation-timing-function: ease-out;
-    }
-
-    93%, 100% {
-        transform: translate(19px, 17px) rotate(89deg);
-        opacity: 1;
+    100% {
+        opacity: 0;
+        transform: translateY(-34cqi);
     }
 }
 
-@keyframes sunfish_bubble {
-    from {
-        transform: translate(0, 0) scale(.55);
-        opacity: 0;
+@keyframes sunfish_crown_drop {
+    0%, 5% {
+        transform: translate(-17.5cqi, -28cqi) rotate(-152deg);
+        animation-timing-function: cubic-bezier(.65, 0, .9, .55);
     }
 
-    23% {
-        opacity: .95;
+    20% {
+        transform: translate(.45cqi, 0) rotate(-12deg);
+        animation-timing-function: ease-out;
     }
 
-    to {
-        transform: translate(8px, -39px) scale(1.12);
-        opacity: 0;
+    24% {
+        transform: translateY(-.85cqi) rotate(4deg);
+        animation-timing-function: ease-in;
+    }
+
+    27%, 100% {
+        transform: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .chat_page,
-    .chat_page__death_cutin img,
     .chat_page__header .chat_page__choice_effect {
         animation: none;
         opacity: 1;
-    }
-    .chat_page__death_cutin {
-        &::before,
-        &::after {
-            animation: none;
-        }
-
-        img {
-            transform: translate(19px, 17px) rotate(89deg);
-        }
     }
 }
 
@@ -267,6 +288,21 @@
 
 .chat_page__death_overlay.ui_dialog_backdrop {
     z-index: 200;
+    overflow: clip;
+    padding-block: clamp(6px, 2dvh, 16px);
+
+    > .chat_page__return_dialog.ui_dialog_panel {
+        box-sizing: border-box;
+        border: 0;
+        overflow: clip;
+        padding-block: clamp(8px, 2.2dvh, 22px);
+        gap: clamp(6px, 1.35dvh, 12px);
+
+        > p,
+        > .chat_page__return_actions {
+            margin-block: 0;
+        }
+    }
 }
 
 .chat_page__diary_overlay.ui_dialog_backdrop {

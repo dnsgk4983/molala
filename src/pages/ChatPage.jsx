@@ -1,7 +1,11 @@
 import { get_choice_history } from '../utils/result_share.js';
 import DiaryDialog from '../components/DiaryDialog.jsx';
 import DialogClose from '../components/DialogClose.jsx';
-import sunfish_cutin from '../assets/images/sunfish.png';
+import sunfish_crown from '../assets/images/asset1.png';
+import sunfish_body from '../assets/images/asst2.png';
+import sunfish_halo from '../assets/images/asset3.png';
+import sunfish_spirit from '../assets/images/asst3.png';
+import sunfish_still from '../assets/images/asset4.png';
 import PhoneStatusBar from '../components/PhoneStatusBar.jsx';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -79,6 +83,40 @@ const chat_image_dimensions = {
     'tiara_full.png': [1024, 560],
     'title_bg.png': [941, 1672],
 };
+
+function SunfishCutin() {
+    const art_ref = useRef(null);
+    const [art_state, set_art_state] = useState('loading');
+
+    useEffect(() => {
+        let active = true;
+        const layers = Array.from(art_ref.current.querySelectorAll('.chat_page__death_layer'));
+
+        Promise.all(layers.map((layer) => layer.decode())).then(() => {
+            if (active) set_art_state('ready');
+        }).catch(() => {
+            if (active) set_art_state('fallback');
+        });
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    return (
+        <div className="chat_page__death_cutin" aria-hidden="true">
+            <div className="chat_page__death_art" ref={art_ref} data-art-state={art_state}>
+                <img className="chat_page__death_still" src={sunfish_still} alt="" />
+                <img className="chat_page__death_layer chat_page__death_body" src={sunfish_body} alt="" />
+                <img className="chat_page__death_layer chat_page__death_crown" src={sunfish_crown} alt="" />
+                <div className="chat_page__death_soul">
+                    <img className="chat_page__death_layer chat_page__death_spirit" src={sunfish_spirit} alt="" />
+                    <img className="chat_page__death_layer chat_page__death_halo" src={sunfish_halo} alt="" />
+                </div>
+            </div>
+        </div>
+    );
+}
 
 function get_profile_image(has_selfie) {
     return image_map[has_selfie ? 'day03_selfie.png' : 'profile_sunfish.png'];
@@ -1153,9 +1191,7 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
             {is_dead && (
                 <div className="chat_page__return_overlay chat_page__death_overlay ui_dialog_backdrop">
                     <div className="chat_page__return_dialog ui_dialog_panel" role="dialog" aria-modal="true" aria-labelledby="sunfish_death_title">
-                        <div className="chat_page__death_cutin" aria-hidden="true">
-                            <img src={sunfish_cutin} alt="" />
-                        </div>
+                        <SunfishCutin />
                         <strong id="sunfish_death_title">개복치 돌연사!</strong>
                         <p>오늘의 이야기를 다시 시작해 볼까요?</p>
                         <div className="chat_page__return_actions ui_dialog_actions">
