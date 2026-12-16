@@ -1725,10 +1725,12 @@
     box-shadow: 0 16px 48px #24132b40;
 
     img {
-        @include vw(width, 160);
-        @include vw(height, 160);
-        border-radius: 50%;
-        object-fit: cover;
+        display: block;
+        flex: 0 0 auto;
+        inline-size: min(64vw, 28dvh, 248px);
+        block-size: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
         @media (prefers-reduced-motion: no-preference) {
             animation: molala_easter_bounce 1180ms ease-in-out infinite;
         }
