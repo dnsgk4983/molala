@@ -1,5 +1,5 @@
-// Source: 스크립트_v1.1 (1).pdf. See script_migration.js for saved progress.
-export const script_revision = '1.1.2';
+// Source: revised script_v1.1 PDF. Choice ordering and scores remain stable.
+export const script_revision = '1.1.3';
 
 export const script_v11 = {
     "story": {
@@ -724,7 +724,7 @@ export const script_v11 = {
                             },
                             {
                                 "sender": "molala",
-                                "text": "그럼 됐어 *_*"
+                                "text": "그럼 됐어"
                             }
                         ],
                         "affection": 5,
@@ -1579,7 +1579,7 @@ export const script_v11 = {
             {
                 "type": "message",
                 "sender": "molala",
-                "text": "코랄단이랑 같이 사진도 잔뜩 찍구!"
+                "text": "코랄단이랑 같이 사진도 잔뜩 찍을거구!"
             },
             {
                 "type": "message",
@@ -1789,7 +1789,7 @@ export const script_v11 = {
                             },
                             {
                                 "sender": "molala",
-                                "text": "주인공은 원래 기사단장이 아닌 거야?"
+                                "text": "주인공은 원래 기사단장이 아닌 거야?ㅡㅡ"
                             },
                             {
                                 "sender": "player",
@@ -2219,7 +2219,7 @@ export const script_v11 = {
             {
                 "type": "message",
                 "sender": "molala",
-                "text": "특별 감사 한다더니 내가 더 놀림받았잖아"
+                "text": "특별 감사 한다가 내가 더 놀림받았잖아"
             },
             {
                 "type": "message",
@@ -4712,7 +4712,7 @@ export const script_v11 = {
     "endings": {
         "normal": [
             {
-                "speaker": "???",
+                "speaker": "모라라",
                 "text": "움직이지 마세요.",
                 "expression": "composed"
             },
@@ -4721,15 +4721,15 @@ export const script_v11 = {
                 "text": "…네?"
             },
             {
-                "speaker": "???",
+                "speaker": "모라라",
                 "text": "산호왕국 특별수사대입니다."
             },
             {
-                "speaker": "???",
+                "speaker": "모라라",
                 "text": "기사단장 사칭 혐의로 체포하겠습니다."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(…진짜 체포 엔딩이 있다고?)"
             },
             {
@@ -4761,7 +4761,7 @@ export const script_v11 = {
                 "expression": "default"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(공주님이 휴대폰에 달린 개복치 키링을 가리켰다.)"
             },
             {
@@ -4826,7 +4826,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "그 말을 나한테 먼저 해준 사람이, 나한테 힌트를 달라잖아."
+                "text": "그 말을 나한테 먼저 해준 사람이, 나한테 힌트를 달라잖아.",
+                "expression": "composed"
             },
             {
                 "speaker": "player",
@@ -4842,7 +4843,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "그날 네가 먼저 연락했을 때, 나 진짜 반가웠어."
+                "text": "그날 네가 먼저 연락했을 때, 나 진짜 반가웠어.",
+                "expression": "soft"
             },
             {
                 "speaker": "player",
@@ -4862,11 +4864,13 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "대신 다음에 남의 폰 주우면 바로 돌려주기다?"
+                "text": "대신 다음에 남의 폰 주우면 바로 돌려주기다?",
+                "expression": "composed"
             },
             {
                 "speaker": "모라라",
-                "text": "안 그래도 다른 코랄단한테 원래 단장 소식 좀 알아봐 달라고 했거든."
+                "text": "안 그래도 다른 코랄단한테 원래 단장 소식 좀 알아봐 달라고 했거든.",
+                "expression": "default"
             },
             {
                 "speaker": "모라라",
@@ -4885,16 +4889,25 @@ export const script_v11 = {
                 "text": "그럼! 나한테 줘. 잘 전해줄게."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(개복치 키링이 달린 휴대폰을 공주님에게 건넸다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
+                "text": "(이걸로 일주일간의 기사단장 생활도 끝이구나.)"
+            },
+            {
+                "speaker": "narration",
+                "text": "(개복치 키링이 달린 휴대폰을 공주님에게 건넸다.)"
+            },
+            {
+                "speaker": "narration",
                 "text": "(이걸로 일주일간의 기사단장 생활도 끝이구나.)"
             },
             {
                 "speaker": "모라라",
-                "text": "아, 잠깐만. 나 아직 하나 안 물어봤잖아."
+                "text": "아, 잠깐만. 나 아직 하나 안 물어봤잖아.",
+                "expression": "soft"
             },
             {
                 "speaker": "player",
@@ -4906,7 +4919,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "우리 일주일이나 얘기했는데, 나 아직 네 이름도 몰라."
+                "text": "우리 일주일이나 얘기했는데, 나 아직 네 이름도 몰라.",
+                "expression": "default"
             },
             {
                 "speaker": "player",
@@ -4921,19 +4935,43 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "{name}."
+                "text": "{name}?"
+            },
+            {
+                "speaker": "narration",
+                "text": "(공주님이 나와 눈을 맞추며 입꼬리를 살짝 올렸다.)"
             },
             {
                 "speaker": "모라라",
-                "text": "이제야 네 이름을 불러보네."
+                "text": "{name}."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(공주님이 내 이름을 부르는 건 처음인데.)"
             },
             {
-                "speaker": "",
-                "text": "(한 번 더 듣고 싶었다.)"
+                "speaker": "narration",
+                "text": "(…한 번 더 듣고 싶었다.)"
+            },
+            {
+                "speaker": "모라라",
+                "text": "왜, 한 번 더 불러줄까?"
+            },
+            {
+                "speaker": "player",
+                "text": "…아직 아무 말씀도 안 드렸는데요."
+            },
+            {
+                "speaker": "모라라",
+                "text": "그러니까. 표정 관리 좀 하지 그랬어."
+            },
+            {
+                "speaker": "player",
+                "text": "…그렇게 티가 났나요?"
+            },
+            {
+                "speaker": "모라라",
+                "text": "엄청!"
             },
             {
                 "speaker": "모라라",
@@ -4964,8 +5002,16 @@ export const script_v11 = {
                 "text": "나 이제 가봐야겠다. 코랄단이랑 같이 사진 찍기로 했거든."
             },
             {
+                "speaker": "narration",
+                "text": "(공주님이 아까처럼 내 눈을 빤히 바라보며 웃었다.)"
+            },
+            {
                 "speaker": "모라라",
                 "text": "오늘 와줘서 고마워, {name}."
+            },
+            {
+                "speaker": "narration",
+                "text": "(…결국 한 번 더 불러주셨다.)"
             },
             {
                 "speaker": "player",
@@ -4992,29 +5038,29 @@ export const script_v11 = {
                 "text": "좋아. 그럼 또 보자!"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(공주님이 환하게 웃으며 손을 흔들었다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(나도 아까 무대 앞에서 그랬던 것처럼 손을 흔들었다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(일주일 전에는 남의 휴대폰으로 공주님에게 첫 답장을 보냈다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(다음 방송에선 내 이름으로 인사를 건넬 거다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(오늘부터 나도 공주님의 새로운 코랄단이니까.)"
             }
         ],
         "true": [
             {
-                "speaker": "???",
+                "speaker": "모라라",
                 "text": "움직이지 마세요.",
                 "expression": "composed"
             },
@@ -5023,15 +5069,15 @@ export const script_v11 = {
                 "text": "…네?"
             },
             {
-                "speaker": "???",
+                "speaker": "모라라",
                 "text": "산호왕국 특별수사대입니다."
             },
             {
-                "speaker": "???",
+                "speaker": "모라라",
                 "text": "기사단장 사칭 혐의로 체포하겠습니다."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(…진짜 체포 엔딩이 있다고?)"
             },
             {
@@ -5063,7 +5109,7 @@ export const script_v11 = {
                 "expression": "default"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(공주님이 휴대폰에 달린 개복치 키링을 가리켰다.)"
             },
             {
@@ -5128,7 +5174,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "그 말을 나한테 먼저 해준 사람이, 나한테 힌트를 달라잖아."
+                "text": "그 말을 나한테 먼저 해준 사람이, 나한테 힌트를 달라잖아.",
+                "expression": "composed"
             },
             {
                 "speaker": "player",
@@ -5144,7 +5191,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "그날 네가 먼저 연락했을 때, 나 진짜 반가웠어."
+                "text": "그날 네가 먼저 연락했을 때, 나 진짜 반가웠어.",
+                "expression": "soft"
             },
             {
                 "speaker": "player",
@@ -5164,7 +5212,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "원래 단장은 오늘 아침에 다른 코랄단 통해서 연락 왔어. 무사하대."
+                "text": "원래 단장은 오늘 아침에 다른 코랄단 통해서 연락 왔어. 무사하대.",
+                "expression": "composed"
             },
             {
                 "speaker": "player",
@@ -5179,11 +5228,11 @@ export const script_v11 = {
                 "text": "응. 내가 전해줄게."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(개복치 키링이 달린 휴대폰을 공주님에게 건넸다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(이걸로 일주일간의 기사단장 생활도 끝이구나.)"
             },
             {
@@ -5228,7 +5277,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "앞으로도 내 기사단장 할래?"
+                "text": "앞으로도 내 기사단장 할래?",
+                "expression": "default"
             },
             {
                 "speaker": "player",
@@ -5289,12 +5339,12 @@ export const script_v11 = {
                         "text": "기꺼이 공주님의 기사단장이 되겠습니다.",
                         "reply": [
                             {
-                                "text": "오, 벌써 자세가 나왔는데?",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "오, 벌써 자세가 나왔는데?"
                             },
                             {
-                                "text": "역시 일주일 해본 보람이 있다!",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "역시 일주일 해본 보람이 있다!"
                             }
                         ]
                     },
@@ -5302,12 +5352,12 @@ export const script_v11 = {
                         "text": "앞으로도 공주님과 함께하고 싶어요.",
                         "reply": [
                             {
-                                "text": "나도 그래.",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "나도 그래."
                             },
                             {
-                                "text": "그럼 내일 꼭 물어봐 줘. 오늘 뭐가 제일 재밌었는지.",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "그럼 내일 꼭 물어봐 줘. 오늘 뭐가 제일 재밌었는지."
                             }
                         ]
                     },
@@ -5315,24 +5365,24 @@ export const script_v11 = {
                         "text": "정규직 전환인가요?",
                         "reply": [
                             {
-                                "text": "그렇죠! 일주일간의 수습 기간을 무사히 마치셨습니다.",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "그렇죠! 일주일간의 수습 기간을 무사히 마치셨습니다."
                             },
                             {
-                                "text": "그럼 급여는 어떻게 되나요?",
-                                "sender": "player"
+                                "speaker": "player",
+                                "text": "그럼 급여는 어떻게 되나요?"
                             },
                             {
-                                "text": "추후 협의.",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "추후 협의."
                             },
                             {
-                                "text": "…",
-                                "sender": "player"
+                                "speaker": "player",
+                                "text": "…"
                             },
                             {
-                                "text": "아, 표정 풀어!",
-                                "sender": "molala"
+                                "speaker": "모라라",
+                                "text": "아, 표정 풀어!"
                             }
                         ]
                     }
@@ -5344,7 +5394,8 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "크흠. 산호왕국의 새로운 기사단장……"
+                "text": "크흠. 산호왕국의 새로운 기사단장……",
+                "expression": "composed"
             },
             {
                 "speaker": "모라라",
@@ -5375,11 +5426,47 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "{name}. 좋아, 이제 제대로 부를 수 있겠다."
+                "text": "{name}……."
             },
             {
                 "speaker": "모라라",
-                "text": "그럼 맹세도 받아야지?"
+                "text": "아, 그러고 보니까 나 아직 너한테 확답 못 받은 게 하나 있는데."
+            },
+            {
+                "speaker": "player",
+                "text": "어떤 거요?"
+            },
+            {
+                "speaker": "모라라",
+                "text": "내가 내년 공주절에도 함께할 거냐고 물어봤을 때 뭐라고 했는지 기억나?"
+            },
+            {
+                "speaker": "player",
+                "text": "…그럴 수 있으면 좋겠다고 했죠."
+            },
+            {
+                "speaker": "모라라",
+                "text": "맞아. 그럼 이번에는 ‘그럴 수 있으면’은 빼고 대답해 봐."
+            },
+            {
+                "speaker": "narration",
+                "text": "(공주님이 내 눈을 빤히 바라보며 장난스럽게 웃었다.)"
+            },
+            {
+                "speaker": "모라라",
+                "text": "내년에도 내 옆에 있어 줄 거지, {name}?"
+            },
+            {
+                "speaker": "player",
+                "text": "…네. 그다음 해에도요."
+            },
+            {
+                "speaker": "모라라",
+                "text": "오, 거기까지는 아직 안 물어봤는데?"
+            },
+            {
+                "speaker": "모라라",
+                "text": "좋아. 그럼 이참에 맹세도 받아야지?"
             },
             {
                 "speaker": "player",
@@ -5402,7 +5489,7 @@ export const script_v11 = {
                 "text": "나한테 어떤 약속을 해줄 거야?"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(이번에는 힌트를 달라고 할 필요가 없었다.)"
             },
             {
@@ -5414,11 +5501,13 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "…오."
+                "text": "…오.",
+                "expression": "default"
             },
             {
                 "speaker": "모라라",
-                "text": "내가 해보라고 해놓고, 막상 눈 보고 들으니까 좀 부끄럽네."
+                "text": "내가 해보라고 해놓고, 막상 눈 보고 들으니까 좀 부끄럽네.",
+                "expression": "composed"
             },
             {
                 "speaker": "player",
@@ -5430,14 +5519,15 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "…잘 들었어. 기억할게."
+                "text": "…잘 들었어. 기억할게.",
+                "expression": "composed"
             },
             {
                 "speaker": "모라라",
                 "text": "자, 그럼 고개를 숙이시오!"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(고개를 숙이자 공주님이 자기 티아라를 벗어 내 머리에 살짝 씌워주었다.)"
             },
             {
@@ -5446,18 +5536,19 @@ export const script_v11 = {
             },
             {
                 "speaker": "모라라",
-                "text": "당신을 오늘부로 산호왕국의 새로운 코랄기사단장으로 임명합니다!"
+                "text": "당신을 오늘부로 산호왕국의 새로운 코랄기사단장으로 임명합니다!",
+                "expression": "soft"
             },
             {
                 "speaker": "player",
                 "text": "감사합니다, 공주님."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(고개를 들자 공주님과 눈이 마주쳤다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(공주님이 내 머리 위의 티아라를 보더니 키득키득 웃었다.)"
             },
             {
@@ -5482,19 +5573,20 @@ export const script_v11 = {
             },
             {
                 "speaker": "player",
-                "text": "놀리는 게 아닌데요"
+                "text": "놀리는 게 아닌데요."
             },
             {
                 "speaker": "모라라",
                 "text": "아, 그 말을 또 그렇게 진지하게 해."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(공주님은 웃으면서 내 머리에 씌워줬던 티아라를 다시 썼다.)"
             },
             {
                 "speaker": "모라라",
-                "text": "앞으로 잘 부탁해, {name}."
+                "text": "앞으로 잘 부탁해, {name}.",
+                "expression": "soft"
             },
             {
                 "speaker": "모라라",
@@ -5517,27 +5609,27 @@ export const script_v11 = {
                 "text": "공주님, 답장은 제가 할게요."
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(일주일 전, 우연히 주운 휴대폰에서 시작된 이야기.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(그날은 누군가를 대신해 공주님에게 첫 답장을 보냈다.)"
             },
             {
-                "speaker": "",
+                "speaker": "narration",
                 "text": "(이제는 내 이름으로, 공주님과 함께 그다음을 써 내려갈 차례다.)"
             }
         ]
     },
     "diaries": {
-        "1": "오늘은 해변에서 휴대폰을 주웠다가 얼떨결에 기사단장으로 취직했다.\n산호왕국에 공주님, 달빛을 모으는 티아라라니. 아직도 뭐가 뭔지 모르겠다.\n고용주는 생각보다 귀여운 사람이었다. 물론 귀엽다고 하면 혼나는 모양이다.\n그런데 내 급여는 대체 얼마인 걸까?\n…내일은 꼭 휴대폰 주인을 찾아야지",
-        "2": "오늘은 공주님의 다음 방송에 대해 이야기를 나눴다.\n아무래도 코랄단에게 게임은 공주님의 애교를 보기 위한 수단인 모양이다.\n\n어쩌다 보니 마인크래프트 건축 업무까지 맡게 되었다.\n휴대폰 주인은 아직 못 찾았는데 업무 범위만 계속 늘어나고 있다.\n…대체 원래 기사단장은 무슨 일을 하고 살았던 걸까?",
-        "3": "오늘은 공주님과 육지에서 하고 싶은 일에 대해 이야기를 나눴다.\n공주님이 직접 찍은 사진도 처음으로 봤다.\n아무래도 공주님은 공주절에 나를 직접 만날 생각인 모양이다.\n…슬슬 휴대폰 주인을 찾는 일이 급해졌다.",
-        "4": "오늘은 산호왕국의 특별 감사를 받았다.\n공주님의 취향부터 방송에 대한 지식까지 시험을 봤다.\n산호왕국에는 변호사가 없으며, 조사관과 판사도 모두 공주님이다.\n재판 결과는 아직 발표되지 않았다.\n…일단 공주님의 방송부터 열심히 봐야겠다.",
-        "5": "오늘은 코랄기사단이 처음 만들어졌을 때의 이야기를 들었다.\n그리고 코랄기사단장의 의무에 새로운 조항이 추가되었다.\n이제는 딱히 용건이 없어도 먼저 연락해도 된다고 한다.\n가만히 있어도 업무가 늘어나는 신기한 직장이다.\n…그런데 막상 내가 먼저 연락하려니 무슨 말을 해야 할지 모르겠다.",
-        "6": "오늘은 처음으로 내가 공주님에게 연락했다.\n그리고 공주님이 준비한 노래를 들었다.\n누군가를 그리워하고, 그 사람의 대답을 기다리는 노래였다.\n그러고 보니 나도 어느새 공주님의 답장을 기다리는 게 익숙해졌다.\n처음에는 우연히 시작한 대화였는데.\n…이 이야기가 조금 더 오래 이어졌으면 좋겠다.",
-        "7": "내일이면 드디어 공주님을 만난다.\n처음에는 휴대폰 주인을 찾는 것만 생각했는데,\n어느새 공주님을 만나기 위해 입을 옷까지 고민하고 있다.\n\n진짜 기사단장이 아니라는 걸 알면 실망하실지도 모르겠다.\n그래도 내일은 꼭 이야기해야지.\n일주일 동안 정말 즐거웠다고.\n\n…부디 체포되지만 않았으면 좋겠다.",
+        "1": "1월 3일, 공주님을 만난 지 1일째\n오늘은 해변에서 휴대폰을 주웠다가 얼떨결에 기사단장으로 취직했다.\n산호왕국에 공주님, 달빛을 모으는 티아라라니. 아직도 뭐가 뭔지 모르겠다.\n고용주는 생각보다 귀여운 사람이었다. 물론 귀엽다고 하면 혼나는 모양이다.\n그런데 내 급여는 대체 얼마인 걸까?\n…내일은 꼭 휴대폰 주인을 찾아야지",
+        "2": "1월 4일, 공주님을 만난 지 2일째\n오늘은 공주님의 다음 방송에 대해 이야기를 나눴다.\n아무래도 코랄단에게 게임은 공주님의 애교를 보기 위한 수단인 모양이다.\n어쩌다 보니 마인크래프트 건축 업무까지 맡게 되었다.\n휴대폰 주인은 아직 못 찾았는데 업무 범위만 계속 늘어나고 있다.\n…대체 원래 기사단장은 무슨 일을 하고 살았던 걸까?",
+        "3": "1월 5일, 공주님을 만난 지 3일째\n오늘은 공주님과 육지에서 하고 싶은 일에 대해 이야기를 나눴다.\n공주님이 직접 찍은 사진도 처음으로 봤다.\n아무래도 공주님은 공주절에 나를 직접 만날 생각인 모양이다.\n…슬슬 휴대폰 주인을 찾는 일이 급해졌다.",
+        "4": "1월 6일, 공주님을 만난 지 4일째\n오늘은 산호왕국의 특별 감사를 받았다.\n공주님의 취향부터 방송에 대한 지식까지 시험을 봤다.\n산호왕국에는 변호사가 없으며, 조사관과 판사도 모두 공주님이다.\n재판 결과는 아직 발표되지 않았다.\n…일단 공주님의 방송부터 열심히 봐야겠다.",
+        "5": "1월 7일, 공주님을 만난 지 5일째\n오늘은 코랄기사단이 처음 만들어졌을 때의 이야기를 들었다.\n그리고 코랄기사단장의 의무에 새로운 조항이 추가되었다.\n이제는 딱히 용건이 없어도 먼저 연락해도 된다고 한다.\n가만히 있어도 업무가 늘어나는 신기한 직장이다.\n…그런데 막상 내가 먼저 연락하려니 무슨 말을 해야 할지 모르겠다.",
+        "6": "1월 8일, 공주님을 만난 지 6일째\n오늘은 처음으로 내가 공주님에게 연락했다.\n그리고 공주님이 준비한 노래를 들었다.\n누군가를 그리워하고, 그 사람의 대답을 기다리는 노래였다.\n그러고 보니 나도 어느새 공주님의 답장을 기다리는 게 익숙해졌다.\n처음에는 우연히 시작한 대화였는데.\n…이 이야기가 조금 더 오래 이어졌으면 좋겠다.",
+        "7": "1월 9일, 공주님을 만난 지 7일째\n내일이면 드디어 공주님을 만난다.\n처음에는 휴대폰 주인을 찾는 것만 생각했는데,\n어느새 공주님을 만나기 위해 입을 옷까지 고민하고 있다.\n진짜 기사단장이 아니라는 걸 알면 실망하실지도 모르겠다.\n그래도 내일은 꼭 이야기해야지.\n일주일 동안 정말 즐거웠다고.\n…부디 체포되지만 않았으면 좋겠다.",
         "8": ""
     },
     "memo": [

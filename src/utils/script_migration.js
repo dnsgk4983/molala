@@ -110,9 +110,41 @@ function migrate_v111_save(saved) {
     };
 }
 
+// Revision 1.1.2 uses the same story positions but a shorter beach scene.
+// Keep interactive checkpoints and their immediately following steps distinct.
+function migrate_v112_beach_step(ending, step) {
+    const anchors = ending === 'true'
+        ? [[0, 0], [66, 66], [67, 67], [74, 74], [75, 75], [84, 93], [85, 94], [115, 124]]
+        : [[0, 0], [49, 51], [50, 52], [74, 84]];
+    const position = Math.max(0, Math.trunc(Number(step) || 0));
+    const upper = anchors.findIndex(([before]) => before >= position);
+    if (upper <= 0) {
+        return upper === 0 ? 0 : anchors.at(-1)[1];
+    }
+    const [low_old, low_new] = anchors[upper - 1];
+    const [high_old, high_new] = anchors[upper];
+    if (position === high_old) {
+        return high_new;
+    }
+    return Math.min(high_new - 1, low_new + Math.round(
+        (position - low_old) * (high_new - low_new) / (high_old - low_old)
+    ));
+}
+
 export function migrate_script_save(saved) {
     if (!saved || saved.script_revision === script_revision) {
         return saved;
+    }
+
+    if (saved.script_revision === '1.1.2') {
+        const ending = get_ending_type(saved);
+        const beach_choices = Array.isArray(saved.beach_choices) ? saved.beach_choices : [];
+        return {
+            ...saved,
+            script_revision,
+            beach_position: migrate_v112_beach_step(ending, saved.beach_position),
+            beach_choices: beach_choices.map(([step, index]) => [migrate_v112_beach_step(ending, step), index])
+        };
     }
 
     if (saved.script_revision === '1.1' || saved.script_revision === '1.1.1') {

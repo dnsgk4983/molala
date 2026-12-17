@@ -3,12 +3,17 @@ import { story_data } from '../data/story_data.js';
 import { ending_scripts } from '../data/ending_scripts.js';
 import { get_ending_type } from './ending_logic.js';
 
-const prefix = 'MOLALA1.';
-const choice_events = Object.entries(story_data).flatMap(([day, events]) => events.flatMap((event, step) => (
+import { script_v11 } from '../data/script_v1_1.js';
+
+const prefix = 'MOLALA2.';
+const legacy_prefix = 'MOLALA1.';
+const get_choice_events = (story) => Object.entries(story).flatMap(([day, events]) => events.flatMap((event, step) => (
     event.type === 'choice' ? [{ day: Number(day), step, options: event.options }] : []
 )));
-const max_affection = choice_events.reduce((sum, { options }) => sum + Math.max(0, ...options.map((option) => Number(option.affection) || 0)), 0);
-const event_index = new Map(choice_events.map(({ day, step }, index) => [day + ':' + step, index]));
+const choice_events = get_choice_events(story_data);
+const revised_choice_events = get_choice_events(script_v11.story);
+const get_max_affection = (events) => events.reduce((sum, { options }) => sum + Math.max(0, ...options.map((option) => Number(option.affection) || 0)), 0);
+const event_index = new Map(revised_choice_events.map(({ day, step }, index) => [day + ':' + step, index]));
 
 export function get_choice_history(saved) {
     if (Array.isArray(saved?.choice_history)) {
@@ -45,18 +50,22 @@ export function make_result_code(saved) {
 
     const choices = get_choice_history(saved).map(([day, step, option]) => ([event_index.get(day + ':' + step), option]));
     const score = Math.round(Number(saved?.affection) || 0);
-    const code = prefix + btoa(JSON.stringify([get_ending_type({ affection: score }) === 'true' ? 1 : 0, score, choices, saved.beach_choices || []]))
+    const ending_type = get_ending_type({ affection: score });
+    const code = prefix + btoa(JSON.stringify([ending_type === 'true' ? 1 : 0, score, choices, saved.beach_choices || []]))
         .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
     return read_result_code(code) ? code : '';
 }
 
 export function read_result_code(raw) {
     const code = String(raw || '').trim();
-    if (code.length > 4096 || !/^MOLALA1\.[A-Za-z0-9_-]+$/.test(code)) {
+    if (code.length > 4096 || !/^MOLALA[12]\.[A-Za-z0-9_-]+$/.test(code)) {
         return null;
     }
 
     try {
+        const legacy = code.startsWith(legacy_prefix);
+        const code_events = legacy ? choice_events : revised_choice_events;
+        const max_affection = get_max_affection(code_events);
         const payload = JSON.parse(atob(code.slice(prefix.length).replaceAll('-', '+').replaceAll('_', '/')));
         if (!Array.isArray(payload) || payload.length !== 4) {
             return null;
@@ -65,7 +74,7 @@ export function read_result_code(raw) {
         const [ending, affection, path, beach_path] = payload;
         if ((ending !== 0 && ending !== 1) || !Number.isInteger(affection) || affection < 0 || affection > max_affection
             || (get_ending_type({ affection }) === 'true') !== (ending === 1)
-            || !Array.isArray(beach_path) || !Array.isArray(path) || path.length > choice_events.length) {
+            || !Array.isArray(beach_path) || !Array.isArray(path) || path.length > code_events.length) {
             return null;
         }
 
@@ -78,7 +87,7 @@ export function read_result_code(raw) {
             }
 
             const [index, option] = entry;
-            const event = choice_events[index];
+            const event = code_events[index];
             if (!Number.isInteger(index) || index <= previous || !event || !Number.isInteger(option) || !event.options[option]) {
                 return null;
             }
@@ -96,7 +105,7 @@ export function read_result_code(raw) {
             }
 
             const [step, option] = entry;
-            const event = ending_scripts[ending_type][step];
+            const event = (legacy ? ending_scripts : script_v11.endings)[ending_type]?.[step];
             if (!Number.isInteger(step) || step <= previous_beach_step || event?.type !== 'choice'
                 || !Number.isInteger(option) || !event.options[option]) {
                 return null;

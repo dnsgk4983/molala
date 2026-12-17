@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { script_v11, script_revision } from '../src/data/script_v1_1.js';
 import { script_v111_resume } from '../src/data/script_v1_1_resume.js';
 import { migrate_script_save } from '../src/utils/script_migration.js';
+import { make_result_code, read_result_code } from '../src/utils/result_share.js';
 import { get_ending_type } from '../src/utils/ending_logic.js';
 
 const chapters=Object.values(script_v11.story);
@@ -21,12 +22,12 @@ assert(songs.every(o=>o.choice_kind==='correct'&&o.affection>0));
 assert.equal(script_v11.story[6].filter(x=>x.type==='image').length,1);
 assert.equal(script_v11.story[6].filter(x=>x.type==='music').length,1);
 assert.equal(script_v11.story[8].length,34);
-assert.equal(script_v11.endings.normal.length,74);
-assert.equal(script_v11.endings.true.length,115);
+assert.equal(script_v11.endings.normal.length,84);
+assert.equal(script_v11.endings.true.length,124);
 assert.deepEqual(script_v11.endings.normal.filter(x=>x.type).map(x=>x.type),['name']);
 assert.deepEqual(script_v11.endings.true.filter(x=>x.type).map(x=>x.type),['choice','name','oath']);
 assert(script_v11.endings.true.some(x=>x.text==='언제나 공주님의 곁에서 함께 이야기를 써 내려갈 것을 맹세합니다.'));
-assert(script_v11.endings.true.find(x=>x.type==='choice').options[2].reply.some(x=>x.sender==='player'));
+assert(script_v11.endings.true.find(x=>x.type==='choice').options[2].reply.some(x=>x.speaker==='player'));
 
 const saved = {script_revision:'1.1.1',affection:27,wrong_count:1,messages:[{text:'saved'}]};
 let snapshots=0;
@@ -72,3 +73,30 @@ const beach=migrate_script_save({...saved,day:8,step:24,affection:100,beach_posi
 assert.strictEqual(beach.beach_reply,beach_reply);
 assert.deepEqual(beach.beach_choices,[[beach.beach_position,2]]);
 console.log({chatEvents:chapters.flat().length,choices:choices.length,max,comic,snapshots});
+
+assert.equal(script_revision, '1.1.3');
+for (const [ending, controls, previous_length] of [
+    ['normal', [[49, 'name']], 74],
+    ['true', [[66, 'choice'], [74, 'name'], [84, 'oath']], 115]
+]) {
+    let previous = -1;
+    for (let position = 0; position <= previous_length; position++) {
+        const old_save = { ...saved, script_revision: '1.1.2', day: 8, step: 34,
+            affection: ending === 'true' ? 100 : 0, beach_position: position };
+        const migrated = migrate_script_save(old_save);
+        assert.equal(migrated.step, old_save.step);
+        assert.equal(migrated.affection, old_save.affection);
+        assert(migrated.beach_position >= previous);
+        const control = controls.find(([at]) => at === position);
+        if (control) assert.equal(script_v11.endings[ending][migrated.beach_position]?.type, control[1]);
+        if (controls.some(([at]) => at + 1 === position)) assert(migrated.beach_position > previous);
+        previous = migrated.beach_position;
+    }
+    assert.equal(previous, script_v11.endings[ending].length);
+}
+const first_choice = script_v11.story[1].findIndex((event) => event.type === 'choice');
+const legacy_code = 'MOLALA1.' + Buffer.from(JSON.stringify([0, 0, [[0, 0]], []])).toString('base64url');
+assert.equal(read_result_code(legacy_code).choices.length, 1);
+const result_code = make_result_code({ ending_confirmed: true, affection: 0, choice_history: [[1, first_choice, 0]] });
+assert.match(result_code, /^MOLALA2\./);
+assert.equal(read_result_code(result_code).choices.length, 1);
