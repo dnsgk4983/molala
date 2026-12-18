@@ -1291,12 +1291,14 @@ function ChatPage({ on_return_title, on_enter_ending, on_open_settings, on_music
                     }}
                 >
                     <span className="molala_image_viewer__focus" tabIndex={-1} ref={zoom_title_ref}>이미지 확대</span>
-                    <button type="button" aria-label="닫기" onClick={close_zoom}>
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                        </svg>
-                    </button>
-                    <img src={zoom_image.src} alt={zoom_image.alt} draggable="false" />
+                    <div className="molala_image_viewer__media">
+                        <button type="button" aria-label="닫기" onClick={close_zoom}>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            </svg>
+                        </button>
+                        <img src={zoom_image.src} alt={zoom_image.alt} draggable="false" />
+                    </div>
                 </dialog>
             )}
             {easter_open && (

@@ -1608,6 +1608,8 @@
 }
 
 .molala_image_viewer {
+    --viewer_top: max(60px, env(safe-area-inset-top));
+    --viewer_bottom: max(20px, env(safe-area-inset-bottom));
     position: fixed;
     inset: 0;
     box-sizing: border-box;
@@ -1616,7 +1618,7 @@
     height: 100%;
     max-height: none;
     margin: 0;
-    padding: max(60px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    padding: var(--viewer_top) max(12px, env(safe-area-inset-right)) var(--viewer_bottom) max(12px, env(safe-area-inset-left));
     overflow: hidden;
     border: 0;
     background: #251a2aee;
@@ -1632,17 +1634,22 @@
         background: #251a2a;
     }
 
-    > img {
+    &__media {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    &__media > img {
         display: block;
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 100%;
+        max-height: calc(100dvh - var(--viewer_top) - var(--viewer_bottom));
         min-height: 0;
         object-fit: contain;
     }
 
-    > button {
+    &__media > button {
         position: absolute;
         top: max(8px, env(safe-area-inset-top));
         right: max(10px, env(safe-area-inset-right));
@@ -1675,6 +1682,27 @@
     }
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .molala_image_viewer {
+        background: transparent;
+
+        &::backdrop {
+            background: rgb(0 0 0 / 44%);
+        }
+    }
+
+    .molala_image_viewer__media {
+        position: relative;
+
+        > button {
+            top: auto;
+            right: 0;
+            bottom: calc(100% + 4px);
+            background: rgb(25 20 28 / 80%);
+        }
+    }
+}
+
 @keyframes molala_image_viewer_fade {
     from {
         opacity: 0;
@@ -1691,7 +1719,7 @@
     }
 
     .chat_page__image_button img,
-    .molala_image_viewer > button svg {
+    .molala_image_viewer__media > button svg {
         transition: none;
     }
 }

@@ -128,12 +128,14 @@ export default function GalleryPage({ on_back }) {
                         }
                     }}
                 >
-                    <button type="button" aria-label="닫기" onClick={() => dialog_ref.current?.close()}>
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                        </svg>
-                    </button>
-                    <img src={image_map[zoomed_photo.image]} alt={zoomed_photo.title} draggable="false" />
+                    <div className="molala_image_viewer__media">
+                        <button type="button" aria-label="닫기" onClick={() => dialog_ref.current?.close()}>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            </svg>
+                        </button>
+                        <img src={image_map[zoomed_photo.image]} alt={zoomed_photo.title} draggable="false" />
+                    </div>
                 </dialog>
             )}
 
