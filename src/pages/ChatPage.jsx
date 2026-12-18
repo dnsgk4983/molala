@@ -57,7 +57,7 @@ const chat_image_dimensions = {
     'day01_kingdom.png': [1448, 1086],
     'day02_room.png': [1448, 1086],
     'day03_beach.png': [1448, 1086],
-    'day03_selfie.png': [1086, 1448],
+    'day03_selfie.png': [1186, 2048],
     'day04_scrapbook.png': [1448, 1086],
     'day04_tiara.png': [1448, 1086],
     'day05_singing.png': [1086, 1448],
