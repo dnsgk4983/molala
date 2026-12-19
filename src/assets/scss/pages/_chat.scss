@@ -1695,10 +1695,11 @@
         position: relative;
 
         > button {
-            top: auto;
-            right: 0;
-            bottom: calc(100% + 4px);
-            background: rgb(25 20 28 / 80%);
+            z-index: 1;
+            top: 12px;
+            right: 12px;
+            border-radius: 50%;
+            background: rgb(0 0 0 / 55%);
         }
     }
 }
