@@ -1,0 +1,25 @@
+@use '../abstracts/variables' as *;
+
+// 경기천년제목 by 경기도청: https://www.gg.go.kr/contents/contents.do?ciIdx=679&menuId=2457
+@font-face {
+    font-family: 'Gyeonggi Title';
+    src: url('../../fonts/gyeonggi_title_medium.woff') format('woff');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+.prologue_page__memo_heading,
+.prologue_page__memo_sheet,
+.prologue_page__thought_text,
+.prologue_page__notification_message,
+.beach_scene__speaker,
+.beach_scene__line,
+.beach_scene__choices:not(:has(.beach_scene__name_input)) > button,
+.chat_page__bubble,
+.chat_page__narration,
+.chat_page__choices .chat_page__choice > span,
+.chat_page__diary_panel #diary_title,
+.chat_page__diary_text {
+    font-family: 'Gyeonggi Title', $font_default;
+}
