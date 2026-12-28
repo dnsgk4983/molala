@@ -25,14 +25,14 @@ jobs:
             - name: Checkout verified pages-release build
               uses: actions/checkout@v4
               with:
-                  ref: d9fdbc1fbe27e48a11130c0065eb8a0af159c5bd
+                  ref: 2e8eec0e09db346a34380b5d8ee3d0a6e6f1bdf7
                   path: release
                   persist-credentials: false
 
             - name: Prepare only the public game files
               run: |
                   mkdir dist
-                  mv release/index.html release/assets dist/
+                  mv release/index.html release/assets release/MolalaAdmin dist/
 
             - name: Setup Pages
               uses: actions/configure-pages@v5
