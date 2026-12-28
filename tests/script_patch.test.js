@@ -100,3 +100,15 @@ assert.equal(read_result_code(legacy_code).choices.length, 1);
 const result_code = make_result_code({ ending_confirmed: true, affection: 0, choice_history: [[1, first_choice, 0]] });
 assert.match(result_code, /^MOLALA2\./);
 assert.equal(read_result_code(result_code).choices.length, 1);
+
+const tiara = script_v11.story[1].find(scene =>
+    scene.options?.some(option => option.text === '코랄단이 매년 기다릴 만한 날이네요')
+);
+assert.deepEqual(tiara.options.map(o => [o.text, o.choice_kind, o.affection]), [
+    ['내용은 잘 모르겠고, 귀여우시네요', 'wrong', 0],
+    ['그럼 티아라를 받기 전까지는 왕권이 없는 가짜 공주님이셨군요', 'joke', 3],
+    ['코랄단이 매년 기다릴 만한 날이네요', 'correct', 5],
+]);
+for (const affection of [69, 70, 71]) {
+    assert.equal(get_ending_type({affection}), affection < 70 ? 'normal' : 'true');
+}

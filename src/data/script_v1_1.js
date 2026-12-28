@@ -365,8 +365,8 @@ export const script_v11 = {
                                 "text": "이번엔 제대로 들으세요"
                             }
                         ],
-                        "affection": 3,
-                        "choice_kind": "joke"
+                        "affection": 0,
+                        "choice_kind": "wrong"
                     },
                     {
                         "text": "그럼 티아라를 받기 전까지는 왕권이 없는 가짜 공주님이셨군요",
@@ -388,8 +388,8 @@ export const script_v11 = {
                                 "text": "아니 무슨 국민 투표로 공주가 됐냐고ㅋㅋㅋ"
                             }
                         ],
-                        "affection": 0,
-                        "choice_kind": "wrong"
+                        "affection": 3,
+                        "choice_kind": "joke"
                     },
                     {
                         "text": "코랄단이 매년 기다릴 만한 날이네요",
