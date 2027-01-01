@@ -16,9 +16,10 @@ form.addEventListener('submit', async event => {
             if (response.status === 401) return showError('로그인 번호를 확인해 주세요.');
             throw Error();
         }
-        const { script, count } = await response.json();
+        const { script, count, history } = await response.json();
         const root = document.getElementById('root');
         root.dataset.visitors = count;
+        root.dataset.history = JSON.stringify(history ?? []);
         const url = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
         try {
             await import(url);
