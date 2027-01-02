@@ -25,7 +25,7 @@ jobs:
             - name: Checkout verified pages-release build
               uses: actions/checkout@v4
               with:
-                  ref: 4142486d18cd5737f0105f3d989c55fe25f10ac6
+                  ref: cffca6cbefce2ffe11b6f147f09d8ca940320525
                   path: release
                   persist-credentials: false
 
